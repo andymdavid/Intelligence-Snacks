@@ -1,0 +1,630 @@
+Pete Winn (00:01.536)
+All right. Welcome to Intelligence Snacks episode eighty three. Got a guest today, again. We're on a run, run of guests at the moment. So Glen, would you like to introduce yourself?
+
+Glen McIvor (00:14.67)
+Hey Pete, hey Andy, for sure. So yeah, I suppose from a tech and AI point of view, well fifteen, roughly fifteen years ago I started a tech company. I built an online injury management system. It was a system to help large companies capture, track, manage, and report on their workplace injuries and their workers' compensation claims. So mainly aimed at large Australian businesses. Difficult classic tech startup story. I was working
+
+I went unpaid for a couple of years. I had a business partner in the early days. You know, we weren't making any money. He had a wife, kids, mortgage, so he had to sort of leave and get a real job. So I sold my house. Had to sort of pay him out a little bit of money, and then put the rest of the money into the company to keep it all going. I then because I'd sold my house, I started working in a spare bedroom at a friend's house. I think I had three weeks off in the first seven years of the business.
+
+Pete Winn (01:10.2)
+Mm-hmm.
+
+Glen McIvor (01:10.366)
+So you know, it was pretty tough. But at about the seven year mark, things started to go pretty well and we ended up with clients like Bunnings, McDonald's, ANZ Bank and Qantas using my system for injury management. So yeah, at the end I had about fifty staff. So we had quite a reasonable size for a little tech company out of Perth and was fortunate enough to sell to a private equity company out of the US. So
+
+So yeah, so that was sort of the main one that finished up about five years ago, took some time off. And then I got very lucky with the timing of AI sort of really kicked off what three, four years ago. And so I was in just this great headspace of I didn't have anything I was particularly working on. So had the time and capacity to sort of start learning AI. And recently I've actually decided to start a new company. So in the last year, roughly
+
+Pete Winn (01:48.078)
+Please.
+
+Glen McIvor (02:06.266)
+I've started a new company doing very similar thing, but trying to use AI and thinking about how we can be a bit more agentic and deliver sort of more service as software rather than software as a service this time around. So yeah, early days but enjoying the journey so far.
+
+Pete Winn (02:23.917)
+Yeah, nice. All right. So I think we had a little chat beforehand and we're saying, all right, maybe that's the place to start then. Is that right now we're going through a SaaS apocalypse and SaaS is dead. And I think me and Andy have gone backwards and forwards on this issue like a whole bunch on this podcast, but like where do you see that at the moment then? Is SaaS dead?
+
+Glen McIvor (02:42.668)
+I think firstly I think it's a great headline. So, as you both know, right, if you want people to click on things then you need a good headline. So I think it's a wonderful headline and I can see why people are saying that. And then there's some level of it being true. The day that changed everything for me and it was something actually I wanted to ask you guys, was is there a moment where you were using AI and it was like, my god, like I can now see the change? And
+
+The defining moment for me was I got a master's in IT. I used to be a programmer, but haven't done it for a long time because ended up with a big team and a team of developers. And AI allowed me to get back into coding again. And so I was like, you know what I'm gonna do? I've got time. I'm gonna spend a whole day, I'm gonna block out eight hours, and I'm going to build Trello. You know, Trello is a great little task management tool. I'm gonna block out eight hours and I'm gonna see if I can build Trello in a day using AI. Eight minutes later.
+
+I had it deployed to a server. And I was like, it just blew my mind. I was just like, I built the thing, it was working just as good as Trello, and I had it deployed on Vercel and absolutely up and running in eight minutes. And I was like, okay, the you know, I knew something was gonna happen, but when I saw that, I was like, companies like Trello, these sort of things where you can sort of project management tools that are quite spread.
+
+Are really going to struggle in terms of SaaS if they don't do something quite differently. I think that the SaaS companies that, you know, are in a niche, you know, the Google, Facebook's and Claudes are less likely to go after injury management in Australia. Where you're dealing with compliance around, you know, money or regulation, again, they're gonna you still need someone to sign off on these things typically when it comes to compliance. So they're gonna be a bit safer.
+
+It's all about those moats, I suppose, and trying to create those moats for your business. With finance compliance, being quite niche, I think you'll be better off. But a generic task management, project management, those kinds of tools, yeah, you're definitely at risk. You know, playing with Claude a lot these days and just it feels like every month they just destroyed another billion dollar business.
+
+Glen McIvor (05:00.568)
+You know, it's like I'm not I don't use Figma anymore. I loved Figma. I thought it was one of the best tools ever built and now I don't even use it. And you know, companies like Canva and the like, it's like, well, actually, all of a sudden, Claude's starting to do some of the things and it's like if you're not a heavy day to day user of Figma or Canva, all of a sudden Claude might be able to do those things for you, so you don't need it anymore. So I think the real goal for any
+
+Pete Winn (05:04.271)
+Yeah.
+
+Glen McIvor (05:30.476)
+Software company is that agentic side. How can I not just deliver software or be a system of record, but how can I do their job for them? How can I deliver outcomes and make sure the value comes from the outcomes you deliver? So if you're actually doing the job of the human, saving them time, they get a lot more value from the system. They're more likely to stay with you. And that's, you know, the other big one for AI companies is if you're just trying to take money from their
+
+Tech budget, that's one thing. If you can take money from their HR budget, yeah, that's game changing. That's where you sort of get the best of both worlds. So there's a huge pot of money there. You're actually doing the job of humans so that, you know, companies can now grow without having to scale the number of humans in their company as much. So I think that's the big things that I'm starting to think about as I try to grow a new business.
+
+Andy David (06:01.274)
+Yeah.
+
+Pete Winn (06:26.094)
+Feel like there's so many different directions we could pull on there. Like one they just
+
+Andy David (06:28.025)
+Mm.
+
+Glen McIvor (06:30.744)
+For you guys out of interest sorry, was there a moment for you guys like using AI when you went, my God, I can like this is real. This is properly gonna disrupt?
+
+Pete Winn (06:39.601)
+There's you know, there's probably been a lot, right? So the one where it really got me was when I so similar to you, I did coding in university and stuff, like I did all languages from like binary up to Java at the time. And then I just got out of it because I hated syntax and I hated like looking for corrections and stuff. And then round about twenty
+
+No, twenty-three. I had some time on my hands like over that Christmas of twenty-three to twenty-four. And I was like, you know, I'll see if I can code again and I can learn. And I just got through it like that because they and it was the fact that I could get specific answers to any of my problems that I was facing or the debugging. And I was like, this is like Stack Overflow, but it actually answers my question as opposed to answering something else. And then me going, What the hell are you talking about? And it was
+
+Glen McIvor (07:31.951)
+Yeah.
+
+Pete Winn (07:35.331)
+It was that feeling that like, I feel like I can learn anything with this because it takes my exact situation and gives me an answer. Even if it's not perfect, like it's close enough that my momentum now just keeps going. And so I think since then, like I've never like not used AI. There's probably not been a day. Maybe there's like a couple of days where I've been off doing other stuff or something, but I've pretty much used it daily since that, like end of twenty three.
+
+Sort of time period and the tools have just got better and better and I've just done more. But what about you, Andy? What would you say?
+
+Andy David (08:09.955)
+Yeah, I was gonna say I don't feel like there's been one moment. I feel like there's been a series of moments. And every time I think I've had that moment, there's a new one that kind of comes over the horizon. But similarly to Pete, I think it was like back in the day, you know, Pete and I were kind of exploring what are we gonna do next? What where's the big opportunity? And then AI just kind of popped up. And this ability to just start having a conversation with your computer in plain English was like mind-blowing, right?
+
+Glen McIvor (08:35.802)
+Yeah.
+
+Andy David (08:37.433)
+And then I would say the other big one was probably last this time last year. I was messing around over the I think the Christmas break for a lot of people was quite instructive because they had some time off and they could just start playing with these tools meaningfully. And I know I had just started similar to you, Glen, I'd sat down and I was like, Do you know what? I'm gonna just try and like build Miro. Because I wanted like a working canvas and I was like, I don't like chat. I wanna be able to do some work with.
+
+My bots, but I don't want it to just be all in chat. I want them to brainstorm on a canvas. I want to be able to brainstorm on a canvas. I want them to be able to read it. And like it wasn't obvious at that time like if there wasn't a an actual piece of software that could do that. So I was just like, screw it. Let me try and build Miro. And I'd popped it on LinkedIn and I'd had like, you know, guys from the senior leadership team at Miro. I'd had the founder. Like they were all like bombarding my LinkedIn views like every few days.
+
+Pete Winn (09:29.456)
+Yeah.
+
+Andy David (09:30.939)
+So it was obviously like a bit of a stir because it was like, how does this one guy just like replicated a multi-billion dollar product in no time at all? Like that was just over the course of a few days. And it wasn't even like, yeah, I didn't even block out like eight hours. It was just like, I'm gonna come back to this every so often and have a look at seeing where it's at. So that was a big one too. But then I would say that kicked off this feeling of like, okay, what do we actually do? You know, there's nothing defensible here at all. So
+
+Glen McIvor (09:37.028)
+Yeah.
+
+Andy David (09:59.042)
+Which comes back to this question of is SaaS dead? And I really like your framing about competing on the labour budget rather than the software budget. I think a couple of weeks ago it said on the pod like I think the opportunities are in the edge cases now, like the areas where your Anthropics and OpenAIs just don't wanna bother with. There's the Pareto principle, they'll focus on the eighty percent, and then there are these like these niches that still exist, but niches with big labour budgets behind them and I think that's a
+
+That's an interesting place to explore.
+
+Glen McIvor (10:30.648)
+Yeah. I think something both of you said was interesting for those out there listening, wanting to get into AI as well. It's if you've got a normal job and you're busy doing your normal job and you're coming home to maybe you know, kids and life and all the rest of it, you don't have time to go, I'm gonna learn this whole new skill set. So yeah, by finding time at Christmas or that break and for me just yeah, being after selling a company and having a bit of a break, you need that.
+
+Mental headspace to go and absorb all this stuff. And then secondly what you said, Peter, use it every day. It's like just use it for everything. And you'll figure out what it's good at and what it's not so good at. And then through that journey, I think you sort of find exactly how AI is going to fit into your life. And like you, Andy, just the ability now. It's like, I just had a random thought. I can now bounce it off someone who's like PhD level, get instant feedback on is this a good idea or not.
+
+Pete Winn (11:23.366)
+Yeah.
+
+Glen McIvor (11:28.212)
+And just have that quick to and fro before I don't have to interrupt anyone else and even to be able to then flesh out the idea and then create a mock up. Yeah, depending on what it is, of course, but for me a lot of it's software related. And that's the big one for me in the last the last four weeks. I'm always wondering if I've been the happiest I've been in my life in the last four weeks. So I'm really enjoying work. I work with great people, but it's just because
+
+Andy David (11:50.37)
+Mm-hmm.
+
+Glen McIvor (11:56.512)
+I'm using Claude now as effectively as a product manager to create mock ups and I can just do stuff so quickly and so such high fidelity and they're not actually mock ups, they're concept demonstrators. You know, they're clickable, you can work through with representative data. You know, I can connect it to our actual code base so I can sort of say, Hey, here's this section of the system, go and copy that. Now I want to improve it and here's some ideas and give me your ideas and iterate a few times and
+
+Pete Winn (12:01.849)
+Please.
+
+Andy David (12:05.21)
+Mm-hmm.
+
+Glen McIvor (12:25.944)
+Before you know it in ten, twenty, thirty minutes, you've just revamped a whole section of your system. I can then easily share that with my team to make sure we're on the right track, get early feedback, make some changes. Then I can hand it to the sales team and say, hey, go and talk to prospects or clients, show them this new idea, record the meeting, send me the full transcript. I don't need a summary. I you know, send me the transcript because I'm not going to read it. Claude's going read it.
+
+Pete Winn (12:29.08)
+And
+
+Andy David (12:34.937)
+Okay.
+
+Glen McIvor (12:53.06)
+Feed it all in and then say to Claude, Okay, based on you know all this feedback we've got, you know, this process you I think it used to take me about forty hours to build a new idea. And because I had to you know a job during the week, I would get maybe ten hours a week and do it over four weeks. And then I would have to get the developers to build it and then we would have to go and show people, get feedback, feed it back, you know, all that sort of stuff would take probably three months. I reckon I did four of those projects last week.
+
+Pete Winn (13:10.801)
+Mm-hmm.
+
+Andy David (13:22.266)
+Mm-hmm.
+
+Glen McIvor (13:22.874)
+So I'm now doing like four months worth of my work plus the iterations and the feedback is all happening now in under a week and it's just unlocked something massive for me. And so now as a as a person, I just feel so productive and I'm building really good, useful stuff and you know, it's translating through to our clients because it also then the developers can now go, I have got this perfect high fidelity concept demonstrator of what you want.
+
+Pete Winn (13:24.58)
+Yeah.
+
+Glen McIvor (13:50.316)
+It makes it really easy to build it. You know, I love the book The 7 Habits of Highly Effective People and it's begin with the end in mind. It's like, here's the end state I want you to build. They can now build that so much quicker because I'm giving them clear direction on what I want built. But we're doing it with feedback. We're doing it after a few iterations. So the developers aren't starting until I've got a clear plan. Cause it's a big mistake I made in the past was have an idea get a developer to start on it. And I hadn't thought through the idea, I hadn't got feedback.
+
+Pete Winn (14:14.694)
+Yeah.
+
+Glen McIvor (14:19.96)
+Hadn't sort of iterated on it for a little while. So yeah, it's been a huge unlock over the last four weeks in particular and the way I work and it's certainly it's me being ridiculously productive, but also a lot happier because of it.
+
+Andy David (14:33.637)
+So no, I was gonna ask, so what part of SaaS do you think is dying or is dead then? 'Cause we kinda started with that question, that headline. But like what part it's obviously made it a lot easier for us to dive in and generate code. So how are you feeling about what's the answer?
+
+Pete Winn (14:33.841)
+[unclear]
+
+Glen McIvor (14:54.052)
+I certainly think it's gonna be really tough for the ones that are freemium where someone can see everything you're doing because pointing Claude at Trello, Miro, something like that's freemium where you get to see most of what they're doing, it's just not hidden behind any kind of gate. It's really easy to build that. And if you've got like, you know, a thousand people in your company and you're paying ten dollars per month per seat.
+
+All of a sudden it's like, okay, 10 bucks doesn't sound like much, but times a thousand, times twelve months, actually this is worth a developer spending a few days on to build our own version of this we can use internally. So I think any of those sort of widely used, quite simple systems are the ones that are really going to be in trouble. But you know, certainly as I said earlier, like I look at Figma now and I look at Canva and it's like,
+
+You know, they've got some challenges ahead and so you I wouldn't have picked that a year ago. I would have thought, no, they will be fine. But now it seems that you know, many classic SaaS companies they're just gonna have to pivot. They're gonna have to get more into delivering service as software and deliver outcomes to save people a lot of time as opposed to just being a system of record. I think that's where
+
+Pete Winn (15:56.795)
+Mm.
+
+Glen McIvor (16:17.772)
+It's certainly what I'm thinking about as we sort of build our system out and try and introduce this agentic side where it's like, okay, we can actually do things for the user. So these are the things they currently do that's time consuming. How can we remove that off them and still have the human in the loop where required? You know, if there's money involved or compliance involved. But if we can do drafts for them that, you know, used to take them. You know, I'm looking at something in an area where they spend about three hours writing a report.
+
+And it's like, I think we can create a first draft in two minutes. And then if they spend another ten minutes, you know, reading it's a lot easier to read through a draft and make, you know, changes than it is starting something from scratch. So all of a sudden, if we can take a three hour task down to fifteen minutes, that's incredibly valuable to that company and you think about the time saving and all the rest of it. So they're just the value that will come from that is huge. So saving people time is the key, but
+
+Pete Winn (16:57.434)
+Mm-hmm.
+
+Glen McIvor (17:17.526)
+If you're not doing that, if you're just a system of record and you're just a list of things, yeah, you're very open to someone else building it quite quickly and easily. The other one that I think is going to be interesting longer term is smaller companies. So, you know, if you're charging per seat and all of a sudden a company that used to have fifty employees can now do the same thing with twenty employees, all of a sudden paying for twenty seats actually isn't as bad as paying for fifty seats, but
+
+Pete Winn (17:38.086)
+Yeah, that's it.
+
+Glen McIvor (17:44.824)
+The revenue for those companies paying on a seat per seat licence is gonna be lower because the companies coming through in the future will be smaller with less seats in them.
+
+Pete Winn (17:54.139)
+You know, I don't know if there's been a company that's been done as dirty recently as Figma when they had that sale to Adobe which would have been like literally at the top and then they had it all the whole business then got destroyed by one of their board members and Anthropic guys like that's it's pretty harsh, but
+
+Glen McIvor (18:11.936)
+It really is, right? And it was y and yeah, I've forgotten the exact numbers, but yeah, twenty billion or whatever it was and it's you know, it was interesting as well. I you guys probably follow this a lot closer than I do, but that whole sort of acquisitions space, you know, I didn't plan to sell my business necessarily when I did, but with the benefit of hindsight the timing was pretty good to sell sort of five years ago because
+
+Pete Winn (18:37.574)
+Yeah.
+
+Glen McIvor (18:40.366)
+Yeah, selling a classic SaaS business today I can only assume is a lot more difficult and challenging if you don't have a clear AI already and an AI plan for the future. But yeah, I imagine there's a handful of companies out there that just missed a window that they didn't know was closing. And you're right, like it would be pretty hard work inside that company these days because you've got to keep pushing on, right? You've done so much to get it to you know, it's a really incredible product. But the journey's not over.
+
+Pete Winn (18:56.594)
+Mm-hmm.
+
+Andy David (19:09.156)
+What's
+
+Glen McIvor (19:09.534)
+One of the horrifying things I learnt when I was running a business it was a great quote, Do you know what's behind mountains? Other mountains. And I just thought that this whole business journey was climbing to the top of the mountain and then sitting at the top, you know, on your success, looking down over everyone else. And I quickly learnt that no, that's just the top of that mountain and you go down for a bit and it's a little bit easier and then you start up the next one. And it goes on forever. And it's like
+
+Pete Winn (19:33.147)
+Yeah.
+
+Glen McIvor (19:39.314)
+There is no end. Because if you're standing still, your competitors are moving and catching you and overtaking you. So business is not, you know, a finite game, it's an infinite game until the point when you probably exit or die, I suppose. So or the business dies. So yeah, it's really I think it's the other thing when I started mentoring some tech startups here in Perth and
+
+Yeah, you particularly if you ever see someone and they're like, yeah, we're gonna do this and build it up and sell it in four years and it's like yeah, it's a great story. And maybe someone's done that, but you know, most everybody I know who's had a successful exit, and most don't even get the successful exit, right? Like depending on how you look at the stats, it's it you know, maybe it's ten percent, but the ones that do, like ten years is about the earliest. Fifteen's probably the average. So
+
+Yeah, anyone going into this kind of world, it is it's a long journey. It's and you need to sort of be ready for the full long journey and the impact it's gonna it's your life as well, right? It's not it's not a job, it's not a career even. It's it's who you are and it absorbs your whole life. So you need to be ready for it.
+
+Pete Winn (20:52.211)
+I mean, every few months I like to go and binge a bunch of interviews with like Jason Fried and DHH, the Basecamp guys. I always think they've got quite interesting views on this sort of thing. And like one that's hit me a lot recently, I think was listening to Jason Fried talk about like what's happening right now is like the cost of software is kind of like trending. It's not gonna go to zero, but it's trending like way, way down.
+
+Like it's way quicker, it's way cheaper to get this stuff done than we thought before. And it's removed this constraint on a lot of things. And like one point, maybe it's Jason, maybe it was DHH, was something like, you know, we've had some examples of like unconstrained software for quite a while now, which is like Microsoft have had no constraint on their budget and ability to produce software. And Google have had no constraint on their budget and their ability to produce software.
+
+And inevitably what happened is they produced very bad software. It wasn't good for anybody. And I try and like lean into this a bit to think through like, well, where does this go then? Like, why is it that these megalithic companies that get out there can't actually produce they can produce like Teams is slop, you know? Like it's bad software that people use. Like it's we didn't need AI to have slop. We've had slop for years, you know, LinkedIn is
+
+Look, you know, look that's your marketing slop, like Teams is your software slop. We've always had this and we've always kind of just accepted these things, but they're just kinda like bad. Like nobody like goes to a new company and goes, guys, can we get can we get Teams in here? Because we need to start working like a well oiled machine. And you think what is it about somebody like Basecamp that allowed them to create that company against somebody like a Microsoft?
+
+Glen McIvor (22:36.804)
+Mm.
+
+Pete Winn (22:45.288)
+They could take that business and remain that much more focused. And I think it was Jason Fried was saying, like, look, the thing is that we're a much smaller company, right? So we can please way less people and we just build the exact thing that we want. And there's a bunch of people that want that as well, it turns out. And it's easier for them to buy it from us than it is to go and get it themselves. So it's a fact that we've got a valuable business there and that works. And it makes me think, all right, well, maybe it is like more of a scale thing than it is a
+
+Like a it's a dead like zero and one. Like why would everybody go to sort of anthropic for what has to be an almost sloppy version? Because it's gonna be the same kind of everybody with something bolted on, when there can be somebody else can say, All right, I can copy exactly that and then I can care about it for like five hours a day. And it's gonna be inevitably better because of that care and attention and the use and like being in the product.
+
+And caring about the specific problem. So I almost wonder if that's why you where we end up with is these smaller companies that are way more niched around like you're talking about injury management in Australia. You know, like that's that's a niche that most people in the US do not give a shit about. Like Australia is such a small country, but there's tons of money to be made during injury management in Australia. So that's a good sort of defensible area. And you kinda wonder like
+
+I wonder what else are those smaller areas where you just go like, all right, I'm gonna build software for people like me. Turns out there's like one to a hundred thousand people around the world that might like that sort of thing. Like, it turns out that's actually quite a decent business. And it's almost not worth everybody replicating it themselves. That's still the right local maximum, as it were, for with these tools. Somebody needs to care. Not everybody can care for five hours a day. So
+
+There'll there'll be a price and a level at which software settles, which I think is gonna be a lot lower. But I don't think it's free. I don't think it's that everybody does their own things. But it's somewhere around there. I don't know what your thoughts are on that.
+
+Glen McIvor (24:51.896)
+Yeah, I think there's a lot in that. I think it's certainly one thing I'd talk to my development team about is in the old days, you know, I would spend a week writing requirements and then they would spend four weeks building that thing. That four weeks now is like this sliver. So yeah, the actual time to produce the code has come down. So now we're trying to spend more time in getting the requirements right and getting those clear. And because after the build comes the testing. And again, it was sort of these big chunks and now
+
+Middle one's shrunk down, so we're having to spend more time on requirements, more time on testing. But also AI's helping us, and that's probably a big one for us, is AI's helping now with the requirements a lot better. And there's some great testing tools that are coming out. You need to set them up, you need to do the work up front. But the testing tools are much improved in the last year in particular. But I think you're right. I think the future is I think the key is that yeah, these software companies are gonna build some weird niche thing.
+
+Pete Winn (25:22.043)
+Mm.
+
+Glen McIvor (25:50.424)
+Yeah, we do a tracking or billing system for transport companies or for, you know, lawnmower, you know, apps for tradies is a thing, but maybe it's we do apps for electricians or lawnmower guys or whatever, because now I can build something really specific. And to your point there might be a thousand people out there that want it and they're not gonna pay a lot of money, but I only need to have two people in my company.
+
+Pete Winn (25:59.804)
+Mm.
+
+Glen McIvor (26:18.202)
+So I don't have to have this, you know, like Microsoft or Google, I don't have to have thousands of developers. I can now have a one, two, three person company. So all of a sudden it's like, and that's, you know, that's a nice utopia for some people in the world that's going to come out of AI is they get to be a business owner, they get to run their own company, they work on some weird little niche that they've got an interest in for whatever reason. And there's exactly as you say, there's just enough people that are willing to pay enough money for that.
+
+Thing to exist. It will never get massive. It will never be huge. And yeah, because if they go and try and play in other spaces, then it dilutes the product. And yeah, that focus or priorities thing I think is really important. And big part of focus is right. It's not about what you're saying yes to, it's what you're saying no to. And it's like if they can really focus on, you know, a really specific app for a really specific problem, you're just going to find those people who go, you know what, that's worth $10 a month to me.
+
+Yeah, I've been using Wispr Flow a lot lately. Yeah, there's a lot of tools and Fathom and Granola and these things are excellent and their free plans are pretty incredible, really. But I just found Wispr Flow so good. I like, you know what, it adds so much value to my day and my week. I'm happy paying twenty dollars a month or whatever it is. So I think people will pay a smaller a reasonable amount of money when it's ultra valuable.
+
+And so that's probably the key. These people need to build small niche apps that really solve a problem for a reasonable price and it delivers a huge amount of value and keep your costs down. You know, you're not gonna have to be flashy office. Yeah.
+
+Pete Winn (27:56.032)
+Yeah. Well, and the and it then gets maintained, right? Because this is the problem with software. It's like it feels like it shouldn't decay, but it does. Like if you don't keep this thing up, it will get worse over time. And so you need that person not only to have paid attention to it once, but to always pay attention to it, hence the you know, the monetary component of that. But and I
+
+Glen McIvor (28:18.222)
+Yeah, and that's it, that's another interesting one with AI because fifteen years ago we were starting the company, I built my own CRM because I didn't really I was new to businesses, I didn't know CRMs existed. And so I built my own and then my sales team every week were like, can you change this? Can you fix this? And I realized it's like, hang on a minute, we shouldn't be spending time building a better CRM for only us to use. We should focus on injury management and we should pay money for a CRM.
+
+Pete Winn (28:36.533)
+Yeah.
+
+Glen McIvor (28:45.9)
+And so we did that at the time and you know used Pipedrive and HubSpot and things like that over the journey. But now it's like and I actually some of these tools we use, we can build them ourselves. And because of AI, maintaining them is so much easier than it used to be. So all of a sudden building your own CRM, it's like actually I don't need you know, you talk about like Microsoft products, right?
+
+Pete Winn (29:03.957)
+Hmm. Yeah.
+
+Glen McIvor (29:11.682)
+You know, what percentage of Word or Outlook or Excel do people actually use? You know, it's definitely less than twenty percent. I don't know if it's actually five percent, but there's so much stuff in there, it's almost too much. And so and similar with CRMs, but so you know, maybe they can now build something that just does the little bit they need. Again, if they're a small, lean, agile company, we only need these things and then maintaining that with AI, it's like, you know what? Spending fifteen minutes a week
+
+To just do a tweak to our internal CRM is actually achievable now. Whereas, yeah, even two years ago it was like, nah, focus on what you do best. But we started building tools now, reporting's an example. You know, I've always bought very expensive reporting tools to bolt on to systems I've built. We built our own this time around. And it took three days for us to build an incredible reporting solution.
+
+That we used to pay, it's better than the one that I used to pay a hundred thousand dollars a year for. And we had it built in three days. And now we have to maintain it. So there's a bit of overhead there and we need to be aware of that. But at $100,000 a year, it's like, okay, it's worth it. And we can now control it and keep it really specific to what we do in our industry. And so yeah, it's again, if we can keep our overheads low, we can have less people. So you it's just a lot easier to be a profitable company when you
+
+Pete Winn (30:22.901)
+It's worth it.
+
+Glen McIvor (30:37.262)
+When your costs are lower.
+
+Pete Winn (30:38.761)
+Yeah. And a remo sorry, you got
+
+Andy David (30:38.904)
+It also depends how you're delivering that outcome as well. You know, like it often doesn't need to look like software or it could just look like a, you know, one screen. And really the software is built for your internal team to deliver that outcome. And then it doesn't really matter from a client's perspective. They don't really need to maintain it. What they're paying for is the outcome you're delivering. And that's where we were talking about earlier, this like competing on labor budgets. You know, that report that took three hours, that's three hours of someone's time.
+
+You know, now they're doing it in fifteen minutes and maybe you've got such a volume of those reports that you need to hire five people.
+
+Just to manage the flow of that reporting. And all of a sudden it's like, well, we don't need to maintain five people. Or we could now, you know, 5x, 10x the report volume that we can handle over a given period of time. So that changes like the kind of the form and the form factor of the organization as well to some degree. And like from a business perspective, I also think there's this interesting period now where we don't yet know all of the kinds of outcomes that we should be building because we're going to see this emergence of like this process.
+
+Proliferation of like small one, two, five-man bands that have entirely new value propositions and they're gonna have their own needs as well. So they're gonna be delivering value to their markets, but in order to support that value delivery, they're gonna have their own set of needs that they may need to pay for. Right. And so I think we're in this like really interesting, this really interesting space where like we're rewriting all of the rules.
+
+And one of them I also think is maybe goes against what you were saying a little bit, Glen, is that I think we're going to enter this period now where teams will ARB opportunities across much smaller timescales. So in the past I agree with you. I think you would set out on a long-dated journey, and that would be a company. A company was basically agglomerating a group of people to go after a, you know, a long-dated focus. And now I just think like your window of opportunity is so short because
+
+Andy David (32:39.51)
+If you can go and generate outsized returns, you're gonna have an army of competitors come after you with AI to eat away those returns. So you've got to go after it, completely arb the opportunity, then move into the next thing. So I think we'll see these kind of like small, flexible teams that just like arb across different opportunities over a long-dated time horizon. I think that's gonna be super interesting too. And we don't yet know all of the needs and wants that will emerge that you should be building for.
+
+Glen McIvor (32:52.196)
+Yeah.
+
+Glen McIvor (33:07.15)
+Yeah. I'm sure you're right actually. You know, you're right. My experience is the old SaaS world and things took a long time and enterprise sales take a long time. So it takes a long time to build up those businesses and to get the scale and get the sort of momentum that you need to be a really big company. But you know, what we've been able to achieve in the last twelve months, you know, previously probably took five to seven years. So I think you're right. I think the world
+
+Pete Winn (33:35.038)
+There you go, 'cause you said it was seven hard years, so bingo. Like well done, you're out of it.
+
+Glen McIvor (33:37.754)
+Yeah, exactly. Yeah. So no, I think you're right, Andy. I think the world's changing and that's something I hadn't thought about. But and yeah, like it ain't you know, we're in this for a while, but you're right. I think within instead of spending, you know, ten to fifteen years on this, we could do the same amount in probably three to five. And maybe even quicker, just depending on at what level you want to get to. But
+
+Andy David (33:38.187)
+Yeah.
+
+Glen McIvor (34:05.71)
+And then all of a sudden it's like actually, yeah, with everything we learn in that two to three years, taking that learning into another area or space would be a really smart move. Because like we can the growth with what we're doing will yeah, we'll just it'll tick along now. We've got the big growth, but moving into another area where it hasn't been disrupted in the way that we've disrupted our space would actually deliver those outsized returns. So yeah, the smarter play would probably if
+
+But if you've got a solution and you can apply it to different industries, areas, yeah, that's it's a really clever idea.
+
+Pete Winn (34:42.081)
+So one area that I'm like super curious about is like to stick on the like competing on the labor budget piece. So if I think about like my first 15 years of consulting, like I don't think I there was ever a business case that wasn't predicated on it will save you XYZ number of people across these roles. And then it comes several years later, you come to the benefits realization and it never happens. Like nobody is ever removed from a business.
+
+Andy David (34:42.222)
+Mm.
+
+Pete Winn (35:11.84)
+So like what or at least that was the old way. Maybe, maybe it is gonna change. But I'm curious like how real do you think it is to actually get that change? I can certainly see why it's such a big value, but it's always been so hard for companies to ever like make any of the changes and do any of the work to realise the benefits. I'm wondering like what are you seeing, like what's got you convinced that's
+
+That's the way to go about it. I'm like, what's the what's the thing that people are buying? Like what's what works when you tell people this? Hmm.
+
+Glen McIvor (35:43.896)
+Yeah. No, it's a great question and you're right. I think it's gonna take time as well, right? Because we have to everyone is busy, well certainly that's what they say anyway. And so if you give them tools to save ten percent of their time, they're probably, you know, they're just still gonna do the same amount of work. They're just not gonna have to do a little bit less at night, a little bit less will fall through the cracks.
+
+Pete Winn (35:55.83)
+Mm-hmm.
+
+Glen McIvor (36:10.894)
+You know, they often don't get time to do reporting or analyse the reporting because they it's the last thing on the list, so it never gets done. But I think when the if you can find these areas where it's like, you know, a three hour job now takes fifteen minutes. It's like, okay, that's really interesting. It's like, well, over once that sort of solution is in place and is delivering the value or the outcomes.
+
+Pete Winn (36:39.754)
+Mm-hmm.
+
+Glen McIvor (36:39.95)
+Then the businesses are gonna have really big difficult decisions to make. And it's you know, it's gonna affect a lot of white collar people. And so I do wonder if I think for the next year or two, and we've probably seen this a little bit already, people just stop hiring. So it's not that, you know, we're gonna you know, fifty percent of people are gonna lose their jobs the next year. I don't think that'll happen. I think that companies will go, don't hire anyone new. We're not sure how this is going to play out. We're not sure the impact. So let's just
+
+And then a bit of natural attrition, couple of people leave, don't replace them just yet. Let's, you know, use these AI tools to make us a bit more efficient and sort of creep up, you know, get those five, ten percent increases in productivity to cover those gaps. So that will help, but I think it's the next couple of years where it's like, okay, no, these tasks that used to take hours now take minutes or are done agentically by AI and there's no human involved.
+
+That's where the bigger decisions are going to come in over the next couple of years. And I as a I can't see especially it's going to be tough for these white collar workers, you know, doing data entry or whatever it is that you know, I saw a job advertised about six months ago for someone to take court recordings and to take the transcripts at the audio of them and to type them out. And like, how is that still a job?
+
+Like they are actually advertising for this still. So I was like, I was about to apply and then just get you know, Wispr Flow to go and do the work for me. So yeah, so the world government big business is slow to change. So I yeah, I think two, three years from now, it's when we're really gonna see it.
+
+Pete Winn (38:10.218)
+Yeah. Wow.
+
+Andy David (38:13.486)
+Mm-hmm.
+
+Pete Winn (38:30.967)
+So there's another topic I kind of want to dig into. I think it's just occurred to me, I think maybe is related to this, right? Which because like you, I feel like I've had the most fun in the last sort of two, three years because it felt like all the frustrating blockers and things that I would be constantly waiting on as a product manager have just disappeared for me. Like I feel like I can just move forwards at like this.
+
+Pace that I've never been able to do before and it feels like so rewarding. And then one of the other aspects that's come up quite a few times, I've been discussing backwards and forwards with Andy, is like, it's all the timings are wrong, is the way I say it. It's like all the stuff that used to take forever doesn't take forever anymore. All the stuff that feels like it should be straight away isn't quite as quick as I want it to be. And so like, and then like and then you interact with more people around you and it's like, well, how do we like
+
+Rearrange like all of these like new loops and timelines because all of the methodologies are wrong, all of the timings are wrong, like all the estimates and stuff is wrong. And I feel like maybe the so I was occurred to me maybe you link this into the last question, right? How do you what does it do to people is that the shape is wrong. Like we were built for like our businesses were built for this shape of organization that worked in specific methodologies and ways with tools that
+
+Just aren't the tools we're using anymore. And so it's all it's all wrong and it all kind of has to get thrown out and like reshaped into something else. And I find that kind of like super interesting. But also like kind of scary because I'm like, I feel like there's no foothold anywhere at the moment. It's like it's like what does remain at the end of this? Like, you know, we making software is this is this like the most ridiculous thing to be doing?
+
+At this point in time, and really I should just have a hardware store or something. What am I doing? But that there's something in this, I think, where I think the gains come from the shape of like all organizations changing. I think that could take that could take 10 years, I'm now convinced. I've done enough change big change management projects. I'm like, this is not quick and it won't flow that quickly. But I think that's the only way you get the
+
+Glen McIvor (40:31.937)
+Yeah.
+
+Andy David (40:56.89)
+You're back.
+
+Pete Winn (40:58.165)
+Okay, cool. As you yeah, you can speed up like this one person, but then all of a sudden like everyone else around them has to adjust to what's what's going on and you just think, Yeah, like th there's something there. It's scary, it's kind of fun in a way. I don't know where the chips are gonna land with the whole thing. I don't know. How do you how do you feel about that? Like what's the
+
+Glen McIvor (41:21.86)
+Yeah. I think if you're not scared you don't understand what's coming. Firstly. So, you know, it is scary and I think about people every now and again you'll see someone, I hate AI or whatever and it's like they're standing in the middle of the road and their truck's about to hit them and they're facing the wrong way. So they're not even gonna see it coming. [unclear]
+
+Pete Winn (41:25.785)
+Mm.
+
+Glen McIvor (41:48.398)
+You've said is interesting is I think people like us like, well, AI is making me so much more efficient. So I'm now at least fifty percent more efficient. So I should have fifty percent of my week free. But the thing is, yeah, people like us are not doing that. It's like, okay, cool. Now I can cram five hundred percent of the work into a normal week now and just do three, four, five times as much as I used to.
+
+So I think for us, the people that embrace AI and use it and change the shape of the way they work, they just become more productive. They just do so much more work and get so much more done. And then it's those who don't adopt AI, don't see what's coming, don't adjust the shape of their work. They're the ones that are gonna they won't have a job, basically, because it's like, well
+
+Andy David (42:24.164)
+Mm.
+
+Glen McIvor (42:39.124)
+You know, you may not lose your job to AI, but you're gonna lose your job to the person who uses AI. And those people are gonna be more efficient and be able to do the work of two people now. And that's where it's scary. And you're right, there's no foothold. We don't see how exactly this is gonna shake out. And you know, some people are you know, you talk about the in you know the agricultural revolution and the industrial revolution and you know everyone was a farmer and then they worked in factories and all that sort of stuff.
+
+Those things took decades and so governments and business had time to adjust. AI is moving too fast. Governments can't keep up with this. Like big business can't keep up with this. Only the small agile ones can and that's what makes it really interesting. Because it's also, yeah, some new jobs will fall out of this, but not as many as that could be replaced. Yeah, i you think about like
+
+Pete Winn (43:09.986)
+Yeah.
+
+Glen McIvor (43:33.842)
+Even at a country level. Like a lot of people in the Philippines are customer support representatives and with Intercom and all these tools and as AI gets better at that, that's interesting. And India, a lot of software developers, outsource software developers in India and countries like Vietnam and others as well. But it's like actually [unclear] And that's the thing, it's not like I don't need support people. I don't need developers anymore. I just need a lot less of them.
+
+'Cause one support person with the right tools can probably do the work of five. One developer with the right tools can probably do the work of five. So all of a sudden it's just that I can hire a lot less, we can bring our prices down, we can be more competitive because our costs are lower and we can still have a very profitable business. Yeah, that delivers a really clever outcome, you know, to that more smaller niche of people.
+
+Andy David (44:24.334)
+I would say
+
+I would take that a step further as well and go like the bit you're paying for is judgment. It's like if you're a business and you can drive off in a million different directions simultaneously, like that feels like it's too broad a dispersion. You need to know which path to take. And just delivering a tool is probably secondary to it's this tool at this moment with this impact with these people.
+
+And it's like all of that like built up judgment and wisdom, if you want to call it that, over years and years of operating. So Pete and I can build whatever we want, but we probably won't go and build something in injury management because I don't know, maybe Pete has like a background in injury management that I'm not aware of. But I'm not gonna go and build something in injury management, right? Because that is something that I have no real understanding or experience in. And the bit you'll go and pay for is, you know what?
+
+Pete Winn (45:12.865)
+No. No.
+
+Andy David (45:25.57)
+I could go off in so many different directions here. I need to go and talk to Glen. I know, I trust Glen, I trust his business. They're gonna do right by us. And this is where I also see a dispersion with like traditional companies, because some have very strong brands because they have exercised good judgment and others just have brands and because everyone knows them. And I think those are two different things.
+
+And I think like the size almost doesn't matter so much. It's like what are you actually known for? Do you have like this track record of delivery? I think that makes things really important. So it's like I'd go a step further and say it's not just someone using AI, it's someone that has like very deep expertise and understanding of you know the scenario they're playing in with AI. And those are the guys you need to watch out for now. Because technically they wouldn't have been able to make the most of the of the tooling in the past and now they can.
+
+Glen McIvor (46:13.626)
+Yeah.
+
+Glen McIvor (46:20.77)
+Absolutely. It's a great point. And you're right. Like, you know, two random girls in Venezuela could probably build a, you know, better accounting system than Xero, perhaps, right? But our Australian company, yeah, they still need that trust in the brand, that still needs to be a company behind it. And I think that's probably another good point is I used to always say when I was mentoring, it's not about building a great product, it's about building a great business.
+
+And a business, a big part of it's having a great product makes it easy to get good staff, easy to retain your staff, easy to win clients, retain clients, all these sorts of things. So product's really important, something that solves a problem that they'll pay for. But you actually have to build a business and you have a culture and you have how do we do marketing and sales and onboarding and support and retention and all these other parts that make a great business and make a profitable business long term. So those kind of
+
+Business principles are still going to exist in the future. Supply and demand still exists, right? AI is not changing like the laws of gravity. Those things can't be changed. So yeah, I think that's the other part of this is and that's probably the opportunity for existing businesses. It's like, yeah, you spent this time building your brand and the trust and all the rest of it. Hopefully, sorry, those with a good brand have built that up over time and
+
+If they can pivot that into hey, you had our trust for the last ten years and now we're going to deliver these other solutions more, we're going to deliver more value, we're going to deliver outcomes. I think those companies will be able to pivot and do well. And so those SaaS companies aren't dead. The SaaS companies that try to keep doing what they're doing and don't change and don't pivot, who yeah, just deliver the same old yeah, yeah, it's gonna be much more difficult for them, that's for sure.
+
+Pete Winn (48:01.296)
+Mm.
+
+Andy David (48:14.776)
+Yeah, we were chatting to Lincoln Elliott last week. I don't know if you've ever met Lincoln in Perth, but we're talking about consulting. And so a great example of like brands that have like track records of delivery versus brands that everyone knows is like, you know, your big four accounting firms. Like everyone knows big four accounting firms. And to be honest, like big companies trust them. Like you're
+
+Pete Winn (48:15.205)
+Yeah.
+
+Andy David (48:36.398)
+Basically paying an insurance premium when you when you go and hire them, right? But I mean, most of them have been caught out recently around the way they use AI and their service delivery. And so like the value prop is being like quite badly eroded for them, to the point where they're losing some pretty big contracts over it. So I think that is like that is the key thing. It's just it's not enough to have a brand. Like I feel like a lot of brand guys will talk about like our brands
+
+Brand's good, brand's the moat, right? But it's like it's not enough. It's you need to be constantly exercising good judgment and proving it. And proving it is to some degree going and building a company that is durable, I think. In this age, if you can do that, there's no greater like status proof that you know what you're doing. 'Cause it's hard.
+
+Glen McIvor (49:27.938)
+It is.
+
+Pete Winn (49:28.465)
+I think this is where I come back to shape as this like non it's almost like a nonsense word, but like we've not been thinking about in business for years. But it's kind of like it's there's something more fundamental where it's not that like brand is now the thing that's important or product is the thing that's important or delivery is the thing. It's like it's all it's all just kind of wrongly sized is how it feels. Like all the really big companies are probably too big, like all the mid-sized companies are probably too big and could be doing either
+
+Going up into the next level or like being smaller and staying like where they are sort of thing. Like Nothing feels like the right size and shape, as it were. So like when I like project forwards, like there's like I feel like I can go like five, ten years in the future and go like, it's gonna be fine. Like I don't really buy into like there's not going to be any like there's so much stuff that we can we can do and focus on.
+
+That there's gonna be so much work and so much things to pay attention to using AI and like working alongside it once we've figured it all out. I think that will become more obvious and people will start to reskill in those areas. I find the incredibly like scary bit is the now component of like, yeah, how do you go from like the agricultural to the industrial society? And like that was like horrible. And like some people win big and other people it's just gonna be the end of them. Like it's just like that's
+
+That's the tricky bit for me is trying to figure out like if everything's just kind of the wrong size, which feels like the sort of transition you had in that industrial revolution was like, everybody's in the wrong place. Guys, like we all need to go over there. Like and just huddle together in a city. And you're like, shit, are you sure? Like that seems weird. It's quite dark and smelly. Like, do we have to go? He's like, Yeah, guys, this is just what it is. And you kind of wonder, like, what's the like because I also do wonder sometimes, like, is it actually
+
+Glen McIvor (51:08.132)
+Yeah.
+
+Glen McIvor (51:18.18)
+Yeah.
+
+Pete Winn (51:24.058)
+Worse or is it just that it's happening to us if you know what I mean? Like is AI it's come up on the podcast before and I'm not sold either way, but it's like is it just super quick? Like was the Industrial Revolution not like just super quick to everybody that lived for it and they're like, fuck, I used to just I used to milk a horse and okay, you're doing it wrong but then you were really good in the factory like, you know, it's just mess up in there. Somebody gets like paid to milk a horse. That's a specialist vet job, I think. But there's you wonder like was it always this fast? And like the speed of it is actually just there's an amount of time it takes humans to just adjust to some new reality and then like reshape ourselves as a an organizing system because like move like that was such a huge change. Like just going from like no electricity to like guys, we've got electricity in cars and you're like, fuck, that's different. Like I can I can move around, I can go over there, I've never been over there, like what the hell?
+
+Glen McIvor (52:19.844)
+Yeah.
+
+Pete Winn (52:23.921)
+It's such a big change. You think like maybe it's maybe it's no worse than it ever was. It's just this is our version of that thing. And it is still scary as fuck. You know, like it's there's nothing comfortable about that move. But I wish I knew how to play every step of that. But it's not it's really not obvious.
+
+Glen McIvor (52:35.311)
+Yeah.
+
+Glen McIvor (52:43.502)
+Yeah. It feels yeah, I think that's interesting, you know, you ask someone older your parents or, you know, their parents. It's like about buying a house. And, you know, young people these days, it's impossible to buy a house and all the rest. And you hear someone like, Yeah, back in our day it was hard too. But then yeah, yeah, you look at the statistics and you go, Well, actually no, you know, I remember my uncle once saying, you know, it was hard for us to buy a house as well. It's like, Yeah, but it was like
+
+You needed twenty percent of the average income to pay off the average mortgage. And now it's thirty or probably these days forty percent or whatever it is. I haven't looked at the stat in a long time. So, yeah, statistically it is a lot harder today. And I think it's just that pace of change. I think the amount of change was probably similar in moving the world from farmers to working in a factory to working behind a desk when the you know, the information age came along. Yeah, they were all very big changes, but
+
+Just the time taken to move those people from farmers to factories was probably you know, when it was you know, yeah, not a question for us to answer. We'd actually just ask Claude, but it probably took thirty years, right? For more than, you know, most people to be farmers, for most to be here. And then it probably took twenty years for most people to be hands on workers to information age workers. But now it feels like it's gonna be within five years this disruption will happen.
+
+Pete Winn (53:54.043)
+Could see.
+
+Glen McIvor (54:11.606)
+So it does feel like the iteration or the cycle's happening quicker this time around. But I think your question's fair. When you're in the middle of the you know, the hurricane, it feels like the worst one there's ever been because you're the one in the middle of it. So yeah the
+
+Pete Winn (54:27.014)
+Well, and you wonder when did it start, right? Would they would you look back in history and say that this started in like 2022, for instance? Like was this like a early late 22, early 2023? Is that like GPT 3.5 was getting consolidated? Is that like the moment that it kicked off, or did it kick off in like December 2025 when everybody had a break over Christmas and went, shit, this has moved and all of a sudden coding got good? Like it's hard to find that.
+
+Glen McIvor (54:51.108)
+Mm. Yeah.
+
+Yeah, and there's no right answers to that, right? 'Cause it's probably for a lot of people it's individual when they discovered it. So yeah, certainly for me it was when that you know, first quite public version of ChatGPT came out and was like, my god, this is really interesting. This is I can't believe a computer can do something that quickly in particular. And that you know, that was a few years ago now and so yeah, but yeah, I remember listening to a podcast recently of one of the
+
+Grandfathers of AI. And you know, they're talking about AI in the sixties and seventies and what they were the decisions they made then that sort of got us to the place we're at. And yeah, it wasn't until sort of they had access to GPUs that were much faster and all of a sudden the things they were trying to do back then that weren't possible were now possible. And so yeah, just the speed of the research and development and the delivery just sped up so much that it became mainstream popular. So
+
+Pete Winn (55:29.298)
+Mm-hmm.
+
+Pete Winn (55:54.844)
+Yeah.
+
+Glen McIvor (55:55.13)
+Yeah, it's the speed of change I think that it does feel faster. You know, you think about, you know, our parents as an example of like, you know, when they grew up, their family may not have had a car. They were right on that cusp of whether they had you know, definitely probably not two cars. And then we get to the internet and then iPhones and now AI. It's like yeah, the change they've seen in their lives has been huge. And the kids growing up today, it you know, they're gonna think AI is God.
+
+Pete Winn (56:11.186)
+Mm-hmm.
+
+Glen McIvor (56:24.526)
+You're brought up to think that a God is something you can ask any question and it very quickly gives you the perfect answer and that's kind of what AI does. So yeah, kids, it's hard to fathom that for a kid today at in year one at school. What does year twelve look like? What a job opportunity what advice would you give to that person about career and jobs? That's really difficult. Well it's maybe it's not, it's being an electrician or a plumber because if you can if you can only touch something with your hands then you've you've
+
+Pete Winn (56:35.644)
+Yeah.
+
+Andy David (56:40.282)
+Mm-hmm.
+
+Andy David (56:48.75)
+Mm-hmm.
+
+Glen McIvor (56:53.742)
+Got a better chance for a while until the robots come along. So
+
+Pete Winn (56:58.419)
+I mean, I think in some ways it's just the same old advice, which is you have to find something where you can be uniquely useful to other people. And then that's that's your business. It and ideally find something that you enjoy that other people like. Like that's your that's your sort of ikigai. But like it's yeah, it's hard it's hard to see like where it's going. I am with you, like I do feel like this is a massive like
+
+Point of change. And I you know, you think back to your parents' generation, you go like, Yeah, there was probably a lot of new tech, but it was kind of on the same it felt like it was the same like linear progression. Like it wasn't too different. Maybe the step change is just like the impact on a job. So maybe like I can imagine saying the industrial you know, if you were a farmer and then you had to go to the city, that's like the moment you make that decision. It's very quick, like, all right, I can't sell crop. I've got to go over there or I die.
+
+And then maybe it takes a while to figure out what that is. And it feels it does feel more like that level of dislocation where it's like, there's a bunch of jobs are going to stop. A new bunch of jobs will exist at some point in the future. We're not clear on what those are yet. And there's this huge dislocation in between. And that's something that I think the last sort of 80 years hasn't really done. You could have started a job 50 years ago and just retired this year, and that was just your career.
+
+Glen McIvor (57:53.978)
+Mm.
+
+Pete Winn (58:23.889)
+Whereas it feels like a lot of careers are about to get just step changed in the middle, which is feels really disconcerting. I mean, like I feel like I've kind of voluntarily thrown myself into it to go like, I can see this coming, so I need to go figure out the new one and get ahead of the game. But sorry, Andy.
+
+Andy David (58:32.184)
+It's also everything.
+
+Andy David (58:41.24)
+No, I was gonna say it's the what's unique about it is it's practically everything all at once. I mean we talk about blue collar, right? But blue collar's not immune. You know, like the advances in robotics, like the form factors changing. And it's not even just humanoid, it's you know, it's like purpose built, which is purpose built robotics is just immense. I honestly think we're still scratching the surface on this, but the rate of change is just so immense. I don't know, like
+
+Do you just get a bunch of people going and doing apprenticeships in blue collar? Like that will just collapse the price of blue collar anyway. So it you kind of almost don't need the technology to do anything. If everyone starts trying to get like fewer number of jobs, then yeah, the price of it's gonna come right down. So I don't know that's the answer either. So I think that's the big difference this time around is it's everything all at once. I don't I don't think anything is particularly immune from it.
+
+Glen McIvor (59:36.078)
+Absolutely. And you're right, Pete, I think it's that the core, you know, core economics is if you can solve a problem, right? That's the thing to be doing. It's like how do I solve a problem that someone has that they're willing to pay money for it to be solved? And whether that's fixing their leaking tap or and yeah, 'cause that will change over time, or giving them software or you know, providing some kind of service.
+
+You know, the core fundamentals of business will probably stay the same. But no, it's a scary future, right? Because, you know, when all those you know, a lot of those middle income earners start to slowly lose their jobs, they start spending less money. And so then the impacts on the economy when well, okay, well if everyone's spending less money, it's like they're not going to the butcher as much, they're not getting as many haircuts. It's like it the flow on impacts for society. Yeah, that's where I'm
+
+You're most scared of. It's like, yeah.
+
+Pete Winn (01:00:34.93)
+So it feels like it goes back to that shape thing. It's a real like complex systems theory problem where you like, I just don't know you can't know how this shapes out beyond the fact that it probably looks different afterwards. And you probably want to be pretty flexible inside it. I feel like the only bit that I feel I can hang my hat on is that I think most stuff is too big.
+
+Glen McIvor (01:00:40.538)
+Mm.
+
+Glen McIvor (01:00:52.654)
+Yeah, for sure.
+
+Pete Winn (01:01:00.39)
+And we end up in a world of like smaller businesses, smaller institutions, smaller, like more niche communities and things like that. And I think that's probably good because that gets stuff closer to like what's the meaningful thing inside that community institution business, whatever. And more of them, more choice.
+
+Glen McIvor (01:01:08.066)
+Mm.
+
+Glen McIvor (01:01:11.428)
+Yeah.
+
+Andy David (01:01:16.645)
+Yeah. I think.
+
+Glen McIvor (01:01:18.095)
+Yeah.
+
+Andy David (01:01:21.07)
+That also answers the question we started the podcast with to some degree. It's like not so much that SaaS is dead, but the venture model that supported SaaS for the last couple of decades might be. And like small can be good because you now don't need to chase venture returns to appease a bunch of venture capitalists that plowed money into your company and all of your competitors as well. So, you know, like that I think changes the animus for what business building is. That could be
+
+That could be quite a nice thing to just return to the needs of your customers and not have this kind of I guess more like this dispersion effect where you have to go and build an inch deep and a mile wide in order to get as many people as possible using your product or your service in order to be valuable in the eyes of venture capitalists. So I think that's like quite a positive thing.
+
+Pete Winn (01:02:11.769)
+That was nice.
+
+Glen McIvor (01:02:11.982)
+Yeah, I talk to my team sometimes about maybe the goal is to build a lifestyle business. It's like, you know what, maybe this is not gonna be you know, it's not gonna be a billion dollar business and that's okay. That's not the goal and yeah, to do that used to take a lot of venture capital and a lot of going international and a lot of other challenges that come with it if you want to go on that journey. But
+
+It's like, hang on, maybe with a really small group of people that you love working with can build a really great solution for a really niche target audience, that could be fun. And all of a sudden it's like, okay, yeah, maybe there is some light at the end of this tunnel that is a happier story where you know we don't need these big companies with thousands of employees. We want a hundred companies with five employees. And they just all have a slightly different niche that they serve and it would be a you know, fun place to work, right? With a smaller group of people who are like minded and wanna just get on with the job. So yeah, maybe there is a happy path.
+
+Pete Winn (01:03:16.21)
+All right, that's too good a note to ask another question, I think. So like Glen, is there like if I'm interested in injury management, like where do I find you? Like how do I reach out?
+
+Glen McIvor (01:03:26.57)
+No, most people aren't, so you don't have to worry about it. But the new company is called Safer, so Safer dot app is our website. So yeah, but it's a pretty weird niche space, so wouldn't expect a lot of people to head along, but it's okay.
+
+Andy David (01:03:29.745)
+Ha ha.
+
+Pete Winn (01:03:33.586)
+Mm-hmm.
+
+Pete Winn (01:03:43.487)
+How about how about if I'm just interested in hot takes social media? None of that. Yeah.
+
+Glen McIvor (01:03:48.824)
+No, I don't do a lot of this sort of stuff, right? I enjoy the mentoring side but more for the helping the individuals and you know, I've met you guys through the journey with some people we've interacted with. So no, look this has been fun and glad to chat to you both again. It's been great. And yeah, we'll definitely keep in touch.
+
+Pete Winn (01:04:06.254)
+Nice.
+
+All right. Available only on Intelligence Snacks. There you go. All right. Thank you for joining us today. Cheers. Bye.
+
+Andy David (01:04:13.188)
+There you go.
+
+Glen McIvor (01:04:13.355)
+Exactly. Exactly.
+
+Glen McIvor (01:04:18.116)
+Thanks, guys. Talk soon.
