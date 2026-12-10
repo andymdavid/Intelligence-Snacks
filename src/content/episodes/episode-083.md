@@ -12,6 +12,7 @@ themes:
   - ai-coding
   - business-markets
   - software-systems
+youtubeUrl: "https://www.youtube.com/watch?v=0ibgGokUsAI"
 transcript: episode-083
 featured: false
 fixture: false
