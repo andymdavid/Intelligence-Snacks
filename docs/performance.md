@@ -2,7 +2,7 @@
 
 The December 2026 homepage regression was reproduced at mobile Lighthouse 74 (FCP 2.7s, LCP 6.1s). The 6688×3764 hero was delivered as a 661KB JPEG under a `.png` filename, discovered only after CSS, and became the largest paint. The Google Fonts CSS added a blocking external dependency.
 
-The hero now uses four full-composition WebP sizes, a responsive HTML image and high fetch priority. Regenerate after changing its source with `node scripts/optimize-hero.mjs` (Sharp is provided by Astro). Keep the original as the source, not a rendered URL. The mobile browser should request a 480px or 960px image, not the original. Sizes remain `80vw` to match the existing artwork framing.
+The hero now uses four full-composition WebP sizes, a responsive HTML image and high fetch priority. Regenerate after changing its source with `node scripts/optimize-hero.mjs` (Sharp is provided by Astro). Keep the original as the source, not a rendered URL. The mobile browser should request a 480px or 960px image, not the original. Desktop uses `80vw`; phones up to 620px use a centered `190vw` image clipped to the viewport so the characters/table have more presence. Keep the responsive `sizes` hint aligned with those CSS widths. The mobile hero reserves space below the signup instead of stretching the copy and scene across a full tall viewport.
 
 Fonts are self-hosted with the same families, weights and fallback behavior; sources and licenses live in `public/fonts`. Small stylesheets are inlined in the static build to remove blocking CSS round trips. This slightly increases each compressed HTML response in exchange for earlier rendering on a cold mobile visit.
 

@@ -35,7 +35,7 @@ const jsonLd = {
     <div class="home-intro__artwork" aria-hidden="true">
       <img src="/images/hero-conversation-1600.webp"
         srcset="/images/hero-conversation-480.webp 480w, /images/hero-conversation-960.webp 960w, /images/hero-conversation-1600.webp 1600w, /images/hero-conversation-2400.webp 2400w"
-        sizes="80vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async" />
+        sizes="(max-width: 620px) 190vw, 80vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async" />
     </div>
     <div class="home-intro__content">
       <h1>Big Ideas Compound</h1>
@@ -171,6 +171,9 @@ const jsonLd = {
   .home-intro .home-intro__signup :global(.email-signup button span) { display: flex; align-items: center; margin-left: 0; }
   .home-intro .home-intro__signup :global(.email-signup input[type='email']) { height: 2.375rem; padding: .375rem .75rem; font-family: var(--font-mono); font-size: .75rem; }
   @media (max-width: 620px) {
-    .home-intro.page-shell { justify-content: flex-start; padding-block: 4rem 8rem; }
+    .home-intro.page-shell { min-height: 0; justify-content: flex-start; padding-block: 3rem clamp(17rem, 72vw, 28rem); }
+    .home-intro__artwork { overflow: hidden; mask-image: linear-gradient(to bottom, transparent 15%, black 40%); }
+    /* Keep this rendered width aligned with the image's mobile sizes hint. */
+    .home-intro__artwork img { left: 50%; width: 190%; max-width: none; transform: translateX(-50%); }
   }
 </style>
