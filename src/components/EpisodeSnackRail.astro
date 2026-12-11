@@ -38,8 +38,8 @@ const contributors = (await Promise.all(episode.data.participants.map((person) =
         const topic = topics.get(snack.data.theme.id);
         return (
           <article class="rail-card">
-            <a class="rail-card__visual" href={`/snacks/${snack.id}/`} tabindex="-1">
-              <SnackVisual {snack} label={snack.data.editorialTitle ?? topic?.data.name ?? 'Intelligence Snack'} colour={topic?.data.colour ?? '#c4f256'} index={index + 1} compact />
+            <a class="rail-card__visual" href={`/snacks/${snack.id}/`} aria-label={`Read ${snack.data.title}`} tabindex="-1">
+              <SnackVisual sizes="(max-width: 620px) calc(84vw - 2rem), (max-width: 900px) calc(50vw - 2rem), (max-width: 1600px) calc(33.333vw - 2.5rem), 485px" {snack} label={snack.data.editorialTitle ?? topic?.data.name ?? 'Intelligence Snack'} colour={topic?.data.colour ?? '#c4f256'} index={index + 1} compact />
             </a>
             <div class="rail-card__body">
               <div class="rail-card__meta">
@@ -60,35 +60,59 @@ const contributors = (await Promise.all(episode.data.participants.map((person) =
 </section>
 
 <script>
+  const renderers: Array<() => void> = [];
+  let frame: number | undefined;
+  const scheduleUpdate = () => {
+    if (frame !== undefined) return;
+    frame = requestAnimationFrame(() => {
+      frame = undefined;
+      renderers.forEach(render => render());
+    });
+  };
   document.querySelectorAll<HTMLElement>('[data-snack-rail]').forEach((rail) => {
     const viewport = rail.querySelector<HTMLElement>('[data-rail-viewport]');
+    const track = rail.querySelector<HTMLElement>('.episode-snacks__track');
+    const card = rail.querySelector<HTMLElement>('.rail-card');
     const previous = rail.querySelector<HTMLButtonElement>('[data-rail-previous]');
     const next = rail.querySelector<HTMLButtonElement>('[data-rail-next]');
     const progress = rail.querySelector<HTMLElement>('[data-rail-progress]');
-    if (!viewport || !previous || !next || !progress) return;
+    if (!viewport || !track || !card || !previous || !next || !progress) return;
+    const count = track.children.length;
+    const geometry = { scrollLeft: 0, width: 0, step: 0, total: 0 };
 
-    const updateButtons = () => {
-      previous.disabled = viewport.scrollLeft < 8;
-      next.disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 8;
-      const visibleRatio = Math.min(1, viewport.clientWidth / viewport.scrollWidth);
-      const travelRatio = viewport.scrollWidth === viewport.clientWidth
-        ? 0
-        : viewport.scrollLeft / (viewport.scrollWidth - viewport.clientWidth);
-      progress.style.width = `${visibleRatio * 100}%`;
-      progress.style.transform = `translateX(${travelRatio * ((1 - visibleRatio) / visibleRatio) * 100}%)`;
-    };
-
-    const move = (direction: number) => {
-      const card = viewport.querySelector<HTMLElement>('.rail-card');
-      viewport.scrollBy({ left: direction * (card?.offsetWidth ?? viewport.clientWidth * 0.8), behavior: 'smooth' });
-    };
-
+    // Observer entries arrive after layout. Derive the equal-width grid's scroll range
+    // without forcing startup clientWidth/scrollWidth/offsetWidth measurements.
+    const observer = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === viewport) geometry.width = entry.contentRect.width;
+        if (entry.target === card) geometry.step = entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width;
+      }
+      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+      geometry.total = Math.ceil(geometry.step * count + gap * Math.max(0, count - 1));
+      scheduleUpdate();
+    });
+    observer.observe(viewport);
+    observer.observe(card);
+    renderers.push(() => {
+      const { scrollLeft, width, total } = geometry;
+      previous.disabled = scrollLeft < 8;
+      next.disabled = scrollLeft + width >= total - 8;
+      const visibleRatio = total > 0 ? Math.min(1, width / total) : 1;
+      const travelRatio = total <= width ? 0 : scrollLeft / (total - width);
+      const progressWidth = `${visibleRatio * 100}%`;
+      const transform = `translateX(${visibleRatio > 0 ? travelRatio * ((1 - visibleRatio) / visibleRatio) * 100 : 0}%)`;
+      if (progress.style.width !== progressWidth) progress.style.width = progressWidth;
+      if (progress.style.transform !== transform) progress.style.transform = transform;
+    });
+    const move = (direction: number) => viewport.scrollBy({ left: direction * geometry.step, behavior: 'smooth' });
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
-    viewport.addEventListener('scroll', updateButtons, { passive: true });
-    window.addEventListener('resize', updateButtons);
-    updateButtons();
+    viewport.addEventListener('scroll', () => {
+      geometry.scrollLeft = viewport.scrollLeft;
+      scheduleUpdate();
+    }, { passive: true });
   });
+  scheduleUpdate();
 </script>
 
 <style>
