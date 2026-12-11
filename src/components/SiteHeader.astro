@@ -1,4 +1,5 @@
 ---
+import ResponsiveImage from './ResponsiveImage.astro';
 const { active = '' } = Astro.props;
 const isHome = Astro.url.pathname === '/';
 const links: Array<readonly [string, string]> = [['Latest', '/'], ['Snacks', '/snacks/'], ['Episodes', '/episodes/'], ['Topics', '/topics/'], ['Contributors', '/contributors/']];
@@ -7,7 +8,7 @@ const explore: Array<readonly [string, string]> = [['About', '/about/'], ['Graph
 
 <header class:list={['trial-header', { 'trial-header--home': isHome }]}>
   <a class="trial-brand" href="/" aria-label="Intelligence Snacks home">
-    <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" fetchpriority="high" />
+    <ResponsiveImage sizes="(max-width: 700px) 32px, 52px" src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" fetchpriority="high" />
     <span>Intelligence Snacks</span>
   </a>
   <div class="trial-header-actions"><a class="trial-search" href="/search/" aria-label="Search Intelligence Snacks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4.5 4.5" /></svg></a><button class="trial-menu-button" type="button" data-menu-open aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" /></svg><span>Menu</span></button></div>
@@ -15,7 +16,7 @@ const explore: Array<readonly [string, string]> = [['About', '/about/'], ['Graph
 
 <dialog class="trial-menu" id="site-menu" aria-label="Site navigation">
   <div class="trial-menu-top">
-    <a class="trial-brand" href="/" aria-label="Intelligence Snacks home"><img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" /><span>Intelligence Snacks</span></a>
+    <a class="trial-brand" href="/" aria-label="Intelligence Snacks home"><ResponsiveImage sizes="(max-width: 700px) 32px, 52px" src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" /><span>Intelligence Snacks</span></a>
     <div class="trial-header-actions"><a class="trial-search" href="/search/" aria-label="Search Intelligence Snacks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4.5 4.5" /></svg></a><button class="trial-menu-button" type="button" data-menu-close autofocus><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg><span>Close</span></button></div>
   </div>
   <div class="trial-menu-grid">
@@ -34,18 +35,21 @@ const explore: Array<readonly [string, string]> = [['About', '/about/'], ['Graph
   const header = document.querySelector<HTMLElement>('.trial-header');
   const hero = document.querySelector<HTMLElement>('.home-intro');
   if (header && hero) {
-    // Switch as the hero's bottom reaches the lower edge of the persistent header.
-    const observeHero = () => {
+    // ResizeObserver supplies the header geometry after layout, without forcing a sync read.
+    let observer: IntersectionObserver | undefined;
+    let headerHeight = 0;
+    const headerObserver = new ResizeObserver(([size]) => {
+      if (!size) return;
+      const height = size.borderBoxSize[0]?.blockSize ?? size.contentRect.height;
+      if (height === headerHeight) return;
+      headerHeight = height;
       observer?.disconnect();
       observer = new IntersectionObserver(([entry]) => {
-        if (!entry) return;
-        header.classList.toggle('trial-header--solid', entry.boundingClientRect.bottom <= header.offsetHeight);
-      }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px`, threshold: 0 });
+        if (entry) header.classList.toggle('trial-header--solid', entry.boundingClientRect.bottom <= height);
+      }, { rootMargin: `-${height}px 0px 0px 0px`, threshold: 0 });
       observer.observe(hero);
-    };
-    let observer: IntersectionObserver | undefined;
-    observeHero();
-    window.addEventListener('resize', observeHero);
+    });
+    headerObserver.observe(header);
   }
   const menu = document.querySelector<HTMLDialogElement>('#site-menu');
   const trigger = document.querySelector<HTMLButtonElement>('[data-menu-open]');

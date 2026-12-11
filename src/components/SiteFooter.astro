@@ -1,4 +1,5 @@
 ---
+import ResponsiveImage from './ResponsiveImage.astro';
 import EmailSignup from './EmailSignup.astro';
 ---
 
@@ -6,7 +7,7 @@ import EmailSignup from './EmailSignup.astro';
   <div class="footer-main">
     <div class="footer-brand-column">
       <a class="footer-wordmark" href="/" aria-label="Intelligence Snacks home">
-        <img src="/images/intelligence-snacks-logo.webp" alt="" width="960" height="640" loading="lazy" decoding="async" />
+        <ResponsiveImage sizes="86.4px" src="/images/intelligence-snacks-logo.webp" alt="" width="960" height="640" loading="lazy" decoding="async" />
         <span>Intelligence Snacks</span>
       </a>
       <p>Long conversations about AI, software and business, developed into useful ideas for people building and running modern businesses.</p>
@@ -38,7 +39,7 @@ import EmailSignup from './EmailSignup.astro';
           <p class="footer-label">Follow</p>
           <div class="founder-profile publication-profile">
             <a class="founder-profile__person" href="/">
-              <img src="/images/intelligence-snacks-logo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <ResponsiveImage sizes="40px" src="/images/intelligence-snacks-logo.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
               <span><strong>Intelligence Snacks</strong><em>Podcast and publication</em></span>
             </a>
             <div class="founder-profile__social" aria-label="Intelligence Snacks social links">
@@ -53,7 +54,7 @@ import EmailSignup from './EmailSignup.astro';
           </div>
           <div class="founder-profile">
             <a class="founder-profile__person" href="/contributors/pete-winn/">
-              <img src="/images/pete-winn-voxel.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <ResponsiveImage sizes="40px" src="/images/pete-winn-voxel.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
               <span><strong>Pete Winn</strong><em>Host and co-founder</em></span>
             </a>
             <div class="founder-profile__social" aria-label="Pete Winn social links">
@@ -64,7 +65,7 @@ import EmailSignup from './EmailSignup.astro';
           </div>
           <div class="founder-profile">
             <a class="founder-profile__person" href="/contributors/andy-david/">
-              <img src="/images/andy-david-voxel.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <ResponsiveImage sizes="40px" src="/images/andy-david-voxel.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
               <span><strong>Andy David</strong><em>Host and co-founder</em></span>
             </a>
             <div class="founder-profile__social" aria-label="Andy David social links">
@@ -79,7 +80,7 @@ import EmailSignup from './EmailSignup.astro';
   </div>
 
   <div class="footer-bottom">
-    <p>Produced by <a class="producer" href="https://otherstuff.ai" aria-label="Other Stuff"><img src="/images/other-stuff-mark-white.webp" alt="" width="24" height="24" /><span>Other Stuff</span></a> in Perth, Western Australia.</p>
+    <p>Produced by <a class="producer" href="https://otherstuff.ai" aria-label="Other Stuff"><ResponsiveImage sizes="24px" src="/images/other-stuff-mark-white.webp" alt="" width="24" height="24" /><span>Other Stuff</span></a> in Perth, Western Australia.</p>
     <p>© {new Date().getFullYear()} Intelligence Snacks</p>
   </div>
 </footer>

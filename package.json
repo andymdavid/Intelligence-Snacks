@@ -21,7 +21,8 @@
     "graph:browser": "node scripts/graph-explorer-browser.mjs",
     "graph:preview:package": "node scripts/package-graph-preview.mjs",
     "agent:evaluate": "node scripts/evaluate-agent-retrieval.mjs",
-    "agent:compare-archive": "node scripts/compare-archive-retrieval.mjs"
+    "agent:compare-archive": "node scripts/compare-archive-retrieval.mjs",
+    "performance:browser": "node scripts/performance-browser.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -31,7 +32,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/bun": "^1.3.14",
-    "typescript": "^6.0.3",
-    "playwright-core": "1.51.1"
+    "playwright-core": "1.51.1",
+    "sharp": "0.35.3",
+    "typescript": "^6.0.3"
   }
 }

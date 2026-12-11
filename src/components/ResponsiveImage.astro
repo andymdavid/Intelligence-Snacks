@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { responsiveImages } from '@/lib/responsive-images';
+interface Props extends HTMLAttributes<'img'> {
+  src: string;
+  alt: string;
+  sizes: string;
+}
+const { src, sizes, ...attributes } = Astro.props;
+const image = await responsiveImages(src);
+const fallback = image?.variants.find(variant => variant.width >= 640) ?? image?.variants.at(-1);
+---
+<img {...attributes} src={fallback?.url ?? src} srcset={image?.variants.map(variant => `${variant.url} ${variant.width}w`).join(', ')} sizes={image ? sizes : undefined} />

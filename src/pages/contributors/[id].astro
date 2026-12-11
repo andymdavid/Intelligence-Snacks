@@ -89,7 +89,7 @@ const jsonLd = [{
       {visibleSnacks.map((snack, index) => {
         const topic = topics.get(snack.data.theme.id);
         return <article>
-          <a href={`/snacks/${snack.id}/`} tabindex="-1"><SnackVisual {snack} label={snack.data.editorialTitle ?? topic?.data.name ?? 'Intelligence Snack'} colour={topic?.data.colour ?? '#fe7141'} index={index + 1} compact /></a>
+          <a href={`/snacks/${snack.id}/`} aria-label={`Read ${snack.data.title}`} tabindex="-1"><SnackVisual sizes="(max-width: 600px) calc(100vw - 2rem), (max-width: 900px) calc(50vw - 2rem), (max-width: 1600px) calc(33.333vw - 2rem), 485px" {snack} label={snack.data.editorialTitle ?? topic?.data.name ?? 'Intelligence Snack'} colour={topic?.data.colour ?? '#fe7141'} index={index + 1} compact /></a>
           <p class="eyebrow">{topic?.data.name}</p><h3><a href={`/snacks/${snack.id}/`}>{snack.data.title}</a></h3><p>{snack.data.standfirst}</p>
         </article>;
       })}

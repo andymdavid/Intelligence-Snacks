@@ -44,6 +44,8 @@ export default defineConfig({
   integrations: [subscriptionDevRoute],
   build: {
     format: 'directory',
+    // Media endpoints encode independent variants; limit parallel work to four images.
+    concurrency: 4,
     // Small stylesheets belong in the first response, without another blocking round trip.
     inlineStylesheets: 'always',
   },

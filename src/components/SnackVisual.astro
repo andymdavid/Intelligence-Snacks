@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import StoryVisual from './StoryVisual.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
 
 interface Props {
   snack: CollectionEntry<'snacks'>;
@@ -8,13 +9,14 @@ interface Props {
   colour: string;
   index: number;
   compact?: boolean;
+  sizes?: string;
 }
 
-const { snack, label, colour, index, compact = false } = Astro.props;
+const { snack, label, colour, index, compact = false, sizes = '(max-width: 1600px) calc(100vw - 2rem), 1488px' } = Astro.props;
 ---
 
 {snack.data.thumbnail
-  ? <img class="snack-thumbnail" src={snack.data.thumbnail} alt="" loading="lazy" width="1536" height="1024" />
+  ? <ResponsiveImage {sizes} class="snack-thumbnail" src={snack.data.thumbnail} alt="" loading="lazy" decoding="async" width="1536" height="1024" />
   : <StoryVisual {label} {colour} {index} {compact} />}
 
 <style>
