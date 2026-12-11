@@ -44,5 +44,7 @@ export default defineConfig({
   integrations: [subscriptionDevRoute],
   build: {
     format: 'directory',
+    // Small stylesheets belong in the first response, without another blocking round trip.
+    inlineStylesheets: 'always',
   },
 });
