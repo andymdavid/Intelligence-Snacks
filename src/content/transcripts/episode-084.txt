@@ -1,0 +1,1151 @@
+Pete Winn (00:01.302)
+All right welcome to Intelligence Snacks episode 84 today we've got a new guest. I was gonna say around the campfire, but we don't do that little animation anymore, so that's kinda that's kinda wrong. All right, Brian, do you wanna do you wanna say hello and tell us who you are
+
+Brian Foody (00:10.097)
+Andy David (00:10.233)
+Brian Foody (00:15.633)
+Hello hello hello. Yeah, I'm Brian Foody. So I'm CEO of Vertical AI. So yeah, we're a Perth-based company who have built our own sort of voice orchestration platform. So yeah, we started about eighteen months ago. It's been a grind technically, but now we're in the commercialization phase. So yeah a lot of the voice solutions you see around are built on the U.S. ones, so we thought it was important to have a an Australian one so yeah.
+
+Pete Winn (00:42.862)
+So you got a voice voice model that does like the full yeah nah sort of approach to stuff or?
+
+Andy David (00:46.937)
+Brian Foody (00:47.505)
+Actually, we don't have a voice model, our own voice model yet that's a bit too much money, but yeah, that's the idea. Eventually we'll be able to plug in our own parts in the orchestration layer Yeah, we just have a crow sound effect.
+
+Andy David (01:03.737)
+Pete Winn (01:04.206)
+Just a crow in the background, it's going
+
+Brian Foody (01:05.585)
+Yeah yeah yeah exactly yeah just give the.
+
+Pete Winn (01:09.966)
+Yes, yes. So wha- what's on your mind at the moment then? How's how's vertical AI going, like how are people responding to this?
+
+Brian Foody (01:17.489)
+Yeah, it's going really well actually, yeah. It's probably I think Australia is a bit slower on the uptake on voice AI than America. So I don't know if you've seen like there's like companies in America that are like reaching 30, $60 billion values now because things are moving so fast. I think we've had to be a bit more patient with the Perth companies, but now really meeting people in person has been key for us like as a trust signal. So like we try doing like things like Meta ads and stuff but
+
+It's been a lot of like meeting people in person and doing live demos and then when people actually see it like even when we'd pitch like show it to developers they're like that's not how I thought it was gonna be I thought it would be a robotic voice they just don't realize how good it is now so yeah that's been the key learning for us really is like meeting people in person doing a live demo like showing parts of their business and the systems they use that it's not just a gimmick that it can like run their whole operations and do real work.
+
+So yeah, it's definitely ending the year really strong for sure. It's just been like we're probably engineer heavy too, so just learning the ropes of commercialization has been yeah a learning experience.
+
+Pete Winn (02:25.934)
+Andy David (02:30.871)
+Nice. Yeah, I don't I don't think that experience is limited to just voice. I think I think we tend to be a little bit slower to adopt things over here just in general Yeah, it's interesting. So I you kind of came back onto my radar, like I don't know if it was like eighteen months ago, maybe it was a year ago, I saw you put a post on LinkedIn and it was something along the lines and I think this might have been before you'd started vertical AI, but
+
+Brian Foody (02:35.153)
+Yeah, yeah, true.
+
+Brian Foody (02:51.441)
+Yeah.
+
+Andy David (02:56.599)
+It was something along the lines of like, does anyone have like a small cash-flowing business you know I'd be keen to have a look and it kind of like signaled to me something that like Pete and I spoke about a lot on the pod early on. I mean we still speak about it a lot. And that's whether or not you should like buy or build. And like we'd spend a little bit of time around this like question as well of like do you just go and try and find a good cash-flowing company and then you know bring the tools across and
+
+Brian Foody (03:03.345)
+Yeah yeah yeah.
+
+Andy David (03:25.305)
+Do all of the change management and just like own a stake in that business? Is that is that the path? And it felt like certainly eighteen months ago, two years ago, like that was that was maybe the kind of the leading thing to do. And I just kind of thought this might be a good space to like just dive into with you and see how like how you were thinking about it then, how you're thinking about it now. Obviously, you have like vertical AI, so you haven't gone down that down that route. But like how are you thinking about this whole like buy versus build
+
+Brian Foody (03:35.505)
+Yeah, yeah.
+
+Andy David (03:54.585)
+Equation in the in the age of AI.
+
+Brian Foody (03:56.753)
+Yeah, I mean it's still kind of top of my mind for sure I mean it's such a lot by the time you go in and integrate with people you've done a lot of the work so like last week we flew to Brisbane and we met this business who do plant hire but like there's years of relationship behind it but like having to integrate with all their systems and they had six people running phones and then when people called in sick like they just lost cash flow because they couldn't like get the machinery out fast enough so just being able to go in there.
+
+Pete Winn (04:24.91)
+Yeah.
+
+Brian Foody (04:26.578)
+Put a voice AI in the front like we start off with after hours and overflow and just being able to take the calls constantly. Like we're just gonna improve their cash flow across the board because they don't have to worry about sick days and things like that So yeah it's definitely like I can see how much more cash flow positive it can make people. And I like starting with like the front like you know you can spend a lot of time transforming the back too. But like when I was at Bamboo running customer support gave me so much
+
+Because I was the developer and I was running customer support, anytime something popped up I automated it. So you see a lot of the time customer support has become really heavy. You might have like companies that have 40 people in customer support, and it's a lot of just going in and being able to like make that a lot more scalable, I guess. And you can make businesses a lot more cash flow positive. And so yeah.
+
+Andy David (05:20.473)
+Yeah, there's like a I know the way we've kind of spoken about it a little bit on the pod is like there's y- you can do more with the same amount of labor in the business now, but there's like a it's almost like you're applying elasticity to the labor in the business because I know like if you take customer support, I think you might have spoken about this before if you take customer support like there's like variability because you have peak times and you have like down times, but you have to hire for the average almost because
+
+Brian Foody (05:30.865)
+Yeah.
+
+Brian Foody (05:46.321)
+Yeah. Yeah.
+
+Andy David (05:49.273)
+You can't like hire for peak times because then you've just got all of this like latency in the system. So I think that is quite a nice opportunity for business because it's not just customer service like that applies across like every domain in the business. And like you can never really hire for the peak times. But I know with customer service it's like you tend to learn more in the peak times or you cou- you have the potential to learn more during the peak times because of the volume of increased customer feedback.
+
+But you're too busy to action anything or really like properly learn those lessons and then apply them in the business because you've hired for the average, so you're always under the pump. So I think that is just that's a really nice opportunity, I think, to be able to then apply these kind of like packets of intelligence where where you kind of need them when you need them, which is quite nice.
+
+Brian Foody (06:22.225)
+Yeah yeah yeah yeah yeah.
+
+Brian Foody (06:38.161)
+Yeah. Yeah, and it's you've seen with NAB, like the alternative is that you find cheaper labor in offshore and then you start for the peak but then like that's just like we'd rather keep things in Australia like the there's a offshoring solution or a technological solution and I think the technological solution is much superior, much more scalable because the people you offshore to don't care about your business either. They're never gonna you offshore and that's where your business is stuck at, you know what I mean?
+
+They're gonna just do what you told them to, whereas if you automate then people are free and you can go okay, what's the next thing we do So yeah yeah.
+
+Andy David (07:14.713)
+Yeah. Like it was it was never meant to be a cost center. Like it shouldn't in theory have been a cost center like customer support because then you're like you're relinquishing your relationship with your customer and you're just like going yeah we don't really care. You know we're not really gonna learn anything because we've got a bunch of people that are set offshore that are just gonna answer phone calls. We're not gonna have like any kind of like viable touch point with that customer to learn anything from at all. Whereas like if you take your experience with Bamboo you're like
+
+Pete Winn (07:15.63)
+Yeah.
+
+Brian Foody (07:27.441)
+Yeah.
+
+Andy David (07:41.015)
+You are the coalface, right? You're like every every complaint that comes through is an opportunity to improve the product. And in my mind it's like why would you wanna give that up? Like it's mental but it doesn't scale.
+
+Brian Foody (07:46.609)
+Yeah.
+
+Brian Foody (07:51.922)
+Yeah, I think no, I think even putting engineers on customer support is a real hack for a business especially if you're gonna release a new product, like if you're gonna release a product on customer support the day afterwards, like deal with it like you're gonna definitely the next feature you release you're gonna think about differently and you're gonna be like, okay, that's like customers are affected.
+
+Pete Winn (08:01.038)
+Yeah.
+
+Pete Winn (08:13.55)
+So I'd I'd be curious then, because what one of the reasons that like and this is what we talked about as a bunch was like it's like how do you take advantage of this AI thing? Is it that like you go into tech and you build like AI solutions? Or is it or is that dead because SaaS is all dead now and it's all gonna go away? Or is it that you kind of go into like a more physical real world business and then you bring everything you know about AI and tech to that business and figure it out. And I know like we've been backwards and forwards on this like so many times and I mean for me it's like the thing is that I don't understand.
+
+The physical business I've never done. So I would be like going from zero trying to get myself up to speed on that. And even if I thought that I had this great edge where I could automate all the stuff, there's gonna be so many gotchas that I'm just not seeing before I buy that business. I was like, you know what, I think the thing to do is what I know and what I care about, but just try and be better at it using these tools and like that's sort of like I mean, how did you go through that sort of process?
+
+Brian Foody (08:50.065)
+Yeah.
+
+Brian Foody (09:00.913)
+Brian Foody (09:11.89)
+Yeah yeah yeah. Yeah. Well, to be honest, the other side to it was being honest. When I looked at it, I was like the real low hanging fruit in acquiring a business would be like relentless automation and like probably reducing head count, and it didn't seem like a nice way to live a life I'd rather like add value for people So yeah, when I thought about it, I thought I'm not really that person and I'd be very unhappy if I just like my job is like
+
+Pete Winn (09:30.414)
+Yeah, yeah.
+
+Brian Foody (09:40.69)
+Okay, I'm gonna go in and make this business completely lean by just like seeing how many people I can get rid of to increase profit margins. It's like doesn't really appeal to me Like the other way, like anytime someone comes to me as well, I'm like how can we add revenue to your business because it just triggers another thinking for people. But the e- the low hanging fruit is everyone thinks of the work that's there and how to automate it. But when you ask that question, like people really slow down and go,
+
+So like for us it's we brought out a product for people which was speed to lead. So if someone contacts your business you call them straight away because usually the first person to get back to you is the one that gets the business So things like that generate more revenue I'm a lot more keen on But yeah like you said there's a huge opportunity cost too. You buy a business now you're like I don't know whatever the business is it's probably more
+
+Pete Winn (10:32.238)
+Yeah, it could take you three years to learn it, like who knows, like it's.
+
+Brian Foody (10:34.192)
+Yeah yeah and like all this while your friends are posting cool AI stuff and you're like are you gonna it's almost like trading isn't it? Cause you'd be like am I gonna stick on to that trade and or will I panic sell because I think something else is there so yeah.
+
+Pete Winn (10:48.014)
+I mean I had a similar vibe to you as well whereas like I it doesn't like there's some guys we were working out in the States and it was that was kind of the strategy was just buy businesses, roll them up, super efficiency, like good backing and money and it's like I just I don't I can't be that person in Australia like it's just it doesn't fit. I also don't think it works that well just legislatively in Australia like I
+
+Brian Foody (10:59.185)
+Yeah.
+
+Brian Foody (11:05.681)
+Yeah yeah yeah yeah.
+
+Brian Foody (11:14.13)
+Yeah.
+
+Pete Winn (11:14.446)
+We're not set up as a country that you can just walk in, automate a bunch of business and then go out. Hence why like I think a lot of the value is going to accrue in a more small business area. It's like it's all the people that are constrained and don't have enough people that can't afford them have got the room to grow all of a sudden. So I kind of like that it does reset that balance a little bit. I'm not I'm less interested in helping massive companies these days
+
+Brian Foody (11:35.217)
+Yeah.
+
+Yeah yeah there is that thing I don't know if you heard of like the doorman fallacy where it's you look at a guy who opens the door and it's like okay we'll get rid of him and just get automatic doors because you think his only function is opening the doors but it's actually provides trust, it provides like relationships for people, it provides like yeah makes the building feel more welcoming. So yeah you can go in and be like very technological and then like the business just slowly dies because it's got no soul so yeah.
+
+Pete Winn (11:44.654)
+The McKinsey one, yeah.
+
+Pete Winn (11:54.606)
+Yeah.
+
+Andy David (11:55.352)
+Pff.
+
+Brian Foody (12:10.289)
+Definitely something.
+
+Pete Winn (12:10.638)
+I think that was the other risk was just like how would you even know like what all those things are without that experience, if you know what I mean. So like it's okay if you've got someone you can partner with and go on that journey with maybe but like to just come in from the outside it's that classic outsider's perspective where like on the one hand you're probably gonna be able to make a bunch of changes because you have that beginner mind but on the other one is you're gonna just fall for all the stuff that you would know if you had the experience so it's kind of
+
+Brian Foody (12:16.817)
+Yeah. Yeah.
+
+Brian Foody (12:26.833)
+Yeah.
+
+Brian Foody (12:33.49)
+Yeah.
+
+Brian Foody (12:38.833)
+Yeah yeah yeah I think kind of empowering the businesses with what AI can do and like that's probably more important I think that's what you guys are doing where it's like empowering the business owners to grow their business to be able to handle those down times and then I think for us guys it's like how do we do something new how do we add value rather than just replacing people. It's a good challenge to set yourself right like how can I create something new how can I add value rather than just being this automation guy so yeah.
+
+Pete Winn (12:40.174)
+Yeah.
+
+Pete Winn (13:06.958)
+Yeah. It's a thief. Sorry, Uganda.
+
+Brian Foody (13:07.953)
+Definitely a better way to do it.
+
+Andy David (13:08.427)
+I mean, I would take it a step, I'd take my criticism of that approach a step further in that like I almost don't know why you'd want to try and automate a lot of that stuff. Because if you really believe in the power of the thing that you're selling, like why would you go through the effort? Why wouldn't you just stand up a competitor from like first principles? Because I so if I were to steelman that, I'd say there's a lot of like retained knowledge in businesses that are based on process.
+
+Brian Foody (13:18.481)
+Yeah, yeah.
+
+Andy David (13:38.081)
+And many of those processes don't need to exist. It's like how we apply labor in a constrained way to execute. And you know like y- you just kinda need to re- rewrite those things from scratch now. But there is competency and wisdom that you can't buy. And I think like you could partner with someone who has them and then go and try and like build something from first principles. But yeah, you like would you see it through? Are you like fully committed to it? I don't know. But yeah, I think that's my like
+
+Brian Foody (13:44.913)
+Yeah.
+
+Brian Foody (13:54.258)
+Yeah.
+
+Andy David (14:07.576)
+My base criticism of that approach.
+
+Brian Foody (14:09.905)
+Yeah, yeah, no, I get it. So.
+
+Pete Winn (14:10.094)
+That's that's a good point. This this would be interesting to get your view on then, because this has come up a bunch in the most recent podcast where we said, like, it feels like the problem is that, like, everything is the wrong shape and size, where we say, like, all all the organizations are probably too big, all the methodologies are wrong, like, all the cadences and the timings are wrong, like, all the stuff that used to take two weeks can now take, like, about two hours, and all the stuff that you kind of hope is instant also takes two hours, so that's wrong as well, like
+
+Brian Foody (14:25.905)
+What are.
+
+Brian Foody (14:38.865)
+Yeah, yeah.
+
+Pete Winn (14:39.542)
+I d- it just like it's really been a bit of a head fuck for the li- I could probably swear by now, come on. Like I remember when I was giving my my Aussie impression earlier, I was like you know I had to really hold back. But it was and you get that you get a vibe that just like it's been like really difficult to figure out like how is work supposed to happen with these tools because all of the like there's a level of planning. It's not zero, it's not
+
+Brian Foody (14:45.553)
+Yeah yeah yeah.
+
+Andy David (14:47.768)
+Be rude not to.
+
+Brian Foody (14:52.241)
+Andy David (14:53.304)
+Brian Foody (15:09.073)
+No no.
+
+Pete Winn (15:09.102)
+Like a week's planning, it's somewhere and like we're trying to find all these maximums. How have you found like a ju- is that does that ring true with you and like if so like how are you finding adjusting to that?
+
+Brian Foody (15:18.897)
+It feels. But then I was thinking about today, like I have a lot of people in tech who complain about meetings and talking about things. But then like if AI does the work, I'm like, is that not what we should be doing as well? What are we gonna do with our time? Like are we not gonna be like Greeks sitting around debating democracy? I don't know. Like is it a waste of time to like spend four hours in meetings chatting about something if the work is done so quick So I don't know. I d- I don't think anyone has answers right now
+
+Andy David (15:29.464)
+Yeah.
+
+Brian Foody (15:47.474)
+I think for us it's very frustrating to be in meetings when we know we can do it. But at the same time I'm like maybe we should get better at having long conversations and debating things and then at the end of the day it's like okay we've transcribed all of that action it So yeah I don't know it's I definitely find in like with vertical AI it's giving people a lot of autonomy is giving huge value for sure. It's going just run with things like let so we don't debate things that much people run with things and
+
+Do a lot of experiments But in larger companies, I just don't know what the answer is to that I could see like the val- maybe meetings are what the future is discussions, I don't know. Yeah.
+
+Pete Winn (16:30.862)
+I mean I think it makes sense, like you want your humans to be doing human things, like talking to each other and trying to figure stuff out. Do you want to jump in on it?
+
+Andy David (16:31.032)
+Well, I mean, not gonna.
+
+Brian Foody (16:35.537)
+Yeah yeah exactly yeah yeah.
+
+Andy David (16:39.32)
+Yeah, I was just gonna say like I don't know that I don't know that aug- it just goes back to Pete's point about shape. Like I think those businesses are just fundamentally the wrong shape. They're all way too large. And f- you know it's not even a headcount thing. I think it's mostly process and bureaucracy and like you can have a lot of bureaucracy and a relatively small headcount. So I think that is that is partly the problem. And so when you are constrained so much by that
+
+Brian Foody (16:49.521)
+Yeah, yeah.
+
+Brian Foody (16:58.193)
+Yeah.
+
+Brian Foody (17:02.257)
+Yeah, true, true, yeah.
+
+Andy David (17:09.049)
+bureaucratic process or bureaucratic approach to work. It's very hard to then go and try and reverse course and go like, hey, what are the things we should be doing? Because everything is built around like what what things you have to be doing. You know, those are very different questions. They're very different approaches to work. They require very different mindsets. So I'd even argue that like maybe there's not enough of that kind of fluid thinking that you'd need in those bigger organizations. I think they are like
+
+Brian Foody (17:12.657)
+Yeah.
+
+Brian Foody (17:17.713)
+Yeah.
+
+Andy David (17:38.393)
+massive targets for disintermediation. And this kind of like we've got this like thesis that like the main the primary beneficiaries of AI in the long term will be more and more small businesses. Small in terms of like small teams going after very specific problems, not necessarily small in like revenue terms. They could have like you know stupidly outsized returns but you know ver- relatively lean approaches to these things but also somewhat local.
+
+Brian Foody (17:51.185)
+Yeah.
+
+Andy David (18:05.624)
+Because as you were saying, like you wanna kind of build relationships with people around you and that's kind of your edge, that's your moat. And I think, yeah, I think we keep seeing more and more of that. And I think progressively those kinds of businesses will just you know gobble away market share from from the bigger behemoths that aren't able to adapt.
+
+Brian Foody (18:11.537)
+Pete Winn (18:22.51)
+I mean to add to that, I think there is a paradox here that like whilst those big businesses are bad, I think what we're probably gonna end up adopting is a bunch of their
+
+Brian Foody (18:24.241)
+Yeah.
+
+Pete Winn (18:34.478)
+tools and methods in a way. In the in the sense that I would say like if you're Tim Apple and you've got like a hundred thousand pe- I'm never gonna learn his surname, we're not doing that but if you're Tim Apple and you've got like 100,000 people, you already had this problem where you had so many people that you could do anything and there were no cost constraints on you and there haven't been for a long time and you could engineer any product. And so your entire job became
+
+Brian Foody (18:42.385)
+Andy David (18:42.744)
+Pete Winn (19:01.71)
+Thinking and talking and trying to like understand shit. Like I doubt that he gets out his sits at his MacBook every day and just hammers away on like writing stuff down. It's probably a lot more like trying to understand what the fuck is going on and like how do I direct this resource or something. And then underneath that is this structure of like how do we tell Tim Apple like what's going on inside the business so that he can make these things. And I almost feel like that's what
+
+Brian Foody (19:10.097)
+Yeah.
+
+Brian Foody (19:18.897)
+Yeah.
+
+Pete Winn (19:28.974)
+Your five person company becomes or your two person company is like there's this huge like capacity to do stuff and reporting. It's kind of there and automated and flows back up to you. But then you end up more like that. All right, what the hell do I do with all of this capacity? Like where's the problem?
+
+Brian Foody (19:45.458)
+Yeah. Yeah, and having restraint. Yeah. Having restraint is gonna be the hard part for sure. Like when you can do anything. Like Apple happens they've been criticized a lot for not doing stuff right but at the same time. Yeah yeah exactly yeah. Yeah. No I definitely like even for us with vertical AI like I think our voice platform when I measure it against these companies that have that raise like 65 mil like it's just as good and there's only three engineers working on it so.
+
+Pete Winn (19:56.782)
+Yeah. Tim Apple's not as good as a Steve Apple, like that seems to be the problem.
+
+Andy David (20:01.336)
+Brian Foody (20:15.409)
+I do think the cost of human collaboration as it goes up like the productivity can definitely drop But then I guess what do we all do after if we bring all these companies down in headcount to match up Yeah. What?
+
+Pete Winn (20:31.438)
+I mean, I think we just have more companies and more niches than you end up with. Like it's more division of labor.
+
+Brian Foody (20:34.61)
+Yeah yeah that's what you see yeah yeah yeah it's not just like
+
+Pete Winn (20:40.718)
+I can't believe the division of labor dies because of this, like it's cuz I think even if the AI does most of the work, like at the point that it interfaces back with the human, that's a human experience and the AI can't have that human experience. So if nothing else, there's like a human sat there just paying attention to what that experience is.
+
+Brian Foody (20:44.369)
+Yeah.
+
+Brian Foody (21:02.001)
+Yeah, I can.
+
+Pete Winn (21:02.892)
+And you n- and if you do that, you get a better product. And you see people that will slop out like a new CRM over on the weekend or something, and it may do the stuff you want, but it's not as good as the one where somebody sat there while it was being built and they thought about it. So that attention makes a huge difference in the eventual product where if just one person is needed to pay attention and it's better, then you're probably gonna go with that one as opposed to the one that had no people. So there's it feels like, yeah.
+
+Brian Foody (21:14.962)
+Yeah, yeah.
+
+Brian Foody (21:28.113)
+Yeah, true. Yeah, I can.
+
+Andy David (21:28.121)
+Mm-hmm. There's also like I think this is something that you were talking about, Brian, like there's an opportunity cost that exists in work that you're not currently able to do, like and if we anchor this to you know customer support, I think you'd publish some numbers around calls that occur after hours and that is like a cost for a business in the sense that they can't do anything about it because there's no one like staffing the phone. So if you could then go into I can't remember the numbers but it was pretty substantial by memory but if you could go and all all of a sudden like you can act on the opportunities that tend to emerge after hours when you don't have like human staff support lines. Well all of a sudden those are opportunities for the business that you might have squandered. You might not have been able to act on in the past and I think that can be applied through literally like every domain like sales and quoting and like proposals like all of this stuff.
+
+Brian Foody (22:19.601)
+Andy David (22:23.545)
+Like you generally have like some breakdown of like customers who are like these guys are bang on gonna be customers. These guys are kind of on the fence. These guys require like quite a lot of work to kind of shift into our camp. And I just wonder like you know if those opportunity costs start like breaking down a little bit, we can go after more of those opportunities. Whole businesses could form around you know those edge cases as well. And I thi- I think this is where like there there is just like
+
+Brian Foody (22:35.409)
+Brian Foody (22:48.209)
+Yeah.
+
+Andy David (22:51.224)
+You that la- to make Pete's point again for him is like that labor is kind of continuing to divide even finer. And there are like you know really big like opportunities that exist in all of those wedges that we previously just couldn't explore.
+
+Brian Foody (22:57.841)
+Yeah yeah sure.
+
+Brian Foody (23:04.946)
+Yeah. Yeah, we've seen like it's amazing when you go into a business so much the phone is a bottleneck for so many businesses. It's just such a huge bottleneck. Like you go in and it's yeah it's like one business their calls have gone up by 55% since we installed it. So it's just like there was like so much business coming in the door. So again you get on to the next phase like now that the calls are coming in what's the next bottleneck in the business? But yeah you can see that for sure. And most people outsource after hours. The after hours people just answer the phone.
+
+And they don't actually integrate with systems. So like they pay can be like $5 just to pick up the call and just to give some basic information. And then the person comes in the morning and has to like type in the results of that. So yeah, having a system that's integrated I think one of the big things for us was when the guys did a lot of work to get the call time down that it answers. So it's now one second. So just the fact that like within one second you know you can chat to someone like someone.
+
+But like it really changes your relationship you know and okay I can just call and instantly it's almost like a walkie-talkie experience where you're like okay I can get on to the business do this Like a couple of times I wanted to book an appointment today and I was like I'll have to ring and be on hold and then I was like couldn't be bothered. I don't know I was in a rush whereas it was just like okay I know it's like and I don't have to download an app just like a phone number it's quite a nice like some new ideas definitely come.
+
+We come there and create more business for people.
+
+Pete Winn (24:34.415)
+It's interesting, right, because I when I think about this, like I'm not that into the idea of being rang by an AI necessarily, personally. But if but if I'm ringing somebody, I don't mind at all if like an AI. It's interesting like how we draw the lines sometimes. I know like with my dictation stuff, for instance, like I'm perfectly happy to dictate to an AI for like half an hour, but I don't wanna hear it talk back. I'm like, no, no, you
+
+Brian Foody (24:42.033)
+Yeah yeah, no that's no.
+
+Brian Foody (24:54.321)
+Yeah.
+
+Pete Winn (25:00.942)
+Do the work, send me like a nice short transcript and a picture, like don't try and talk to me.
+
+Brian Foody (25:02.865)
+Andy David (25:03.32)
+Yeah.
+
+Brian Foody (25:06.258)
+Yeah yeah yeah a lot of people I think don't even well if we disclose it's an AI but I can tell like when we're like supporting people there's a lot of people don't even know it's an AI they're chatting away they're happy out I haven't actually had anyone react badly to it. But the bad reaction would be just like yes no when they detect it but most people it was one of those things that people thought was gonna be a bigger problem than it is. And like I said I think outbound would trigger a bad reaction but
+
+We would only do outbound in case of like appointment changes and things like that. We're very careful like especially with our customers. There's like a few golden rules we have with them. Yeah.
+
+Pete Winn (25:35.982)
+I yeah.
+
+Pete Winn (25:42.03)
+I think as you said, the context matters, right, because you mentioned like the speed to lead, and when you said that I was like, I j- I probably wouldn't mind that, because I actually asked for this. So what I'd appreciate is that I'm getting a response that I want, whereas in my head I'm just associating so much like of this stuff with like I'm gonna get calls from people that I just do not want to hear from like if yeah.
+
+Brian Foody (25:49.937)
+Yeah, exactly, yeah. Yeah.
+
+Brian Foody (26:02.641)
+Yeah yeah yeah yeah. And the more people that do it, the less you want it, and then eventually you'll have an AI answering your phone. It's how all AI companies make money, like Anthropic. You just create so much insecurity that you have to get AI to mix. Yeah, it's like warfare. But yeah, I think outbound is definitely one companies need to be very careful with inbound, people are fine with it, they just want an answer usually but yeah, outbound, I don't mind getting like, if it was an outbound saying, hey, your appointment has changed, blah blah blah, you'd be fine with it.
+
+Andy David (26:15.288)
+Brian Foody (26:32.082)
+Because it's contextual But yeah and also companies who have tried to pretend not to be AI, like that's a really golden rule not to break with it And never like try and block the path to a human, always be like they're bit they're out of hours at the moment, they'll call you back immediately Yeah I think the people who've got really slammed company wise are the ones who try to either pretend to be human or just block it like just keep blocking people from getting transferred to a human.
+
+Pete Winn (26:34.478)
+Yeah.
+
+Andy David (26:57.464)
+Brian Foody (27:02.129)
+Yeah.
+
+Pete Winn (27:02.5)
+Well, I've been pretending to be human for 40 odd years now, so it's going on. This is it's tough, you know.
+
+Brian Foody (27:05.745)
+Andy David (27:10.333)
+How do you guys manage the like data, the customer data stuff? Like do you are they full transcriptions and like what are what are the clients actually get out of that data as well? Are they able to mine that and go okay there are opportunities here we should be looking at and
+
+Brian Foody (27:21.113)
+Yeah.
+
+Brian Foody (27:25.297)
+Yeah, so we've full MCP into Claude, so most people come in and use it that way, just like review their calls from the night before An example would be like, say you're doing Meta ads and you're running a new campaign, you could also create a voice agent that's that's what people connect to, and then you're able to like have the Meta MCP plugged in and you're able to have a VerticalAI MCP and you're able to like get it in a loop where like you get the feedback.
+
+people and then that updates the Meta ad. So it's sort of like hill climbing towards like aligning those things So yeah, it depends on what people want. You get transcripts and you can get full recordings, but you have to disclose that upfront. And all the data stays in Australia by default. We have some enterprise customers now where the data layer is in their AWS account, for example. So all the data stays in their account just like cross-account access. And then there's one there's a couple of enterprises where it's to deploy into their AWS account so we can deploy our entire stack into their business so it all stays with them Well yeah you do get a lot out of it a lot of metrics out of it a lot of you get the whole transcripts We use decision models quite heavily now so you get a lot of results from the decision models Yeah it's quite fun but it's definitely usually like a big question for people.
+
+and that's where like being able to put the data layer in their system makes a big difference. Yeah.
+
+Pete Winn (28:56.334)
+No, I could imagine. I mean, what what's your take on so I w- it's probably a bit of a sideways question for the podcast, but like I data sovereignty has always been a bit of an odd one for me because I
+
+Andy David (28:56.536)
+Brian Foody (29:08.369)
+Pete Winn (29:08.43)
+I mean, as we see at the moment with everything on the internet is just getting hacked left, right and center I don't think it makes that much difference whether your data is in Australia or Singapore or America. Like it's sort of gone like the only way it's sovereign is if it's encrypted in something that you own the key to and almost nothing is. So I don't know, how do you how do you think about that?
+
+Brian Foody (29:13.298)
+Yeah.
+
+Brian Foody (29:20.561)
+Gone and lost.
+
+Brian Foody (29:27.793)
+Yeah. Yeah.
+
+Honestly, I think about it from a legal perspective, just like you just cr- like a lot of it is you just want to not be liable for it. So doing the best you can is all we can do. Like no one can predict that AI is gonna hack encryption and go in and get your data. But I think it's better to keep it onshore where we can for sure I don't like the idea of going to a random company off- offshore I do think everyone's data is probably gone at this stage.
+
+Like you said, well, like we can do our best for sure So yeah, I'm quite keen on keeping things in Australia. I think even if it's only just to like show that we can do it, I don't know. There's sort of like a giving up if you say we're just gonna off like offshore, let the data go I think it sort of can be a bit of a cop out for people if you try and own it and like keep it onshore sort of putting a flag in the ground.
+
+Pete Winn (30:25.358)
+I think that's fair.
+
+Pete Winn (30:29.582)
+Yeah, I.
+
+Brian Foody (30:29.842)
+It's definitely a good big selling point for us, to be honest, with enterprises and businesses but they definitely care about it and yeah.
+
+Pete Winn (30:38.062)
+Yeah, there's definitely a compliance aspect there where it's like, okay, you just have to be able to do it. I mean, I think one of my my core points is just that like the problem is the honeypot. It's not necessarily like it doesn't necessarily even matter where it is so much as it's just if you put it all in one place then it's gone. Like so I mean as we see with Woolworths and Australia Post in this last week is like
+
+Brian Foody (30:42.801)
+Yeah.
+
+Brian Foody (30:52.529)
+Yeah yeah yeah yeah yeah yeah yeah.
+
+Pete Winn (30:58.828)
+So it's like why is Woolworths has got 40 million? Is there even 40 million people in Australia for God's sake? Like, what have you how have you lost so many people's data? Just don't do you need all that live in one place, but yeah.
+
+Brian Foody (31:03.505)
+Yeah yeah that's true.
+
+Brian Foody (31:09.617)
+Yeah.
+
+Andy David (31:09.624)
+Brian Foody (31:12.338)
+That's crazy, isn't it?
+
+Andy David (31:14.329)
+So so I was gonna I was gonna change change track here a little bit. Like I'm I'm curious like how you're working with AI, like your kind of personal experience, what you're doing, how you're like interacting. What what's your like what's your what's your approach to working with AI?
+
+Brian Foody (31:32.626)
+Yeah, it's funny. I've had so many experiments with working with AI so one of the ones that I really was keen on and I haven't had time to get back to was I don't know if you've seen the app I created called Woodpecker, which was so I think a lot of it, like you said, Pete, was like keeping your own like cognitive thoughts clear. I think it's easy to get run ragged. So I quite I read the Da Vinci biography and I really liked like that he was just sitting down every day writing and scribbling and like the things he came up with.
+
+Andy David (31:45.4)
+No.
+
+Pete Winn (31:52.878)
+Yeah.
+
+Brian Foody (32:02.801)
+I was like, how can we do this in an AI era? So I was playing around with an iPad app where you could write and then you could trigger the AI with gestures and I still really like that idea, like for the future, which is like the idea that you're like the act of writing is so like engraving things in your brain and being able to have like a canvas where you can bring things back to So that's like where I wanna get to in the future. But right now it is we're heavily on Tthree
+
+Andy David (32:23.096)
+Brian Foody (32:32.498)
+At the moment we're heavily in the Claude ecosystem. It's me trying to keep up with the young lads at the moment because like it's just such a change. Even like I thought I was ahead on AI and then you bring these young lads in and the way they're working it's just insane So recently we were in so we're moving into a hardware play at the moment So the team went to Shenzhen last week and Luke had
+
+30 Claude sessions managing conversations with suppliers in Shenzhen. And so the boys were on the ground in Shenzhen and like we were looking for a very specific piece of hardware and they were in a DiDi and like en route Claude had them redirect the DiDi to a different factory that had the thing we needed. But like just being able to rethink how we do things like the fact that it can do procurement of pieces in China like being able to run 30 different conversations with manufacturers
+
+Look at the photos, look at the specs of what we had. Like I think it's this constant recalibration of what's possible Like just it's just insane that I can do that and like keep it all clear So yeah I think I really this Christmas I really need to like sit down again and like level myself up. Because I feel like I'm more of a vanilla Claude Code user and I need to get to that more multi-agent level when I see people just like being able to yeah.
+
+I'm definitely more like thinking deep about features and like re- specing them out a bit more But I have to level up on the multi-agent side. The Shenzhen experience for me was just like mind-blowing, like just to see that happening. And also the Chinese really loved like ha- chatting to an AI assistant. They thought it was brilliant. You know the way over here you'd be like this is rude, like why am I chatting to their AI assistant? They were all like, can you set this up for me also
+
+Andy David (34:19.416)
+Yeah.
+
+Brian Foody (34:25.904)
+And they also had no idea what Claude was, which was really strange. It's obviously been completely locked down in China. They were like, Claude? What is Claude? Which was very strange to hear.
+
+Andy David (34:26.232)
+Pete Winn (34:36.142)
+Remember getting a brief from like a Chinese like guy this hacker congress type thing I was at and he was he was showing me like this Chinese website where you can just buy like Claude Max subscriptions for basically like $5 and so they're just like so this this is how I get my Claude it's like just goes on here like walks us through it and it's like what is this website like how the hell do I find my way around this but maybe that's what we should be getting our agents to go out and do
+
+Brian Foody (34:48.045)
+really
+
+Brian Foody (34:54.097)
+Yeah, yeah, yeah.
+
+Brian Foody (34:58.257)
+Yeah.
+
+Brian Foody (35:03.089)
+Yeah, well man, it is wild like watching it just like speak Chinese and do all these things for you so yeah my next.
+
+Pete Winn (35:10.062)
+So are they doing that through the voice model as well? So you kind of like hand them the phone and it tells them what to do or?
+
+Brian Foody (35:14.865)
+No, I was doing all through WhatsApp and WeChat just chatting then I started posting boards on what's the name of that place where you ask for things? Check my email. But I started posting requests on the on boards and then factories started reaching out and then it would have Alibaba request for quotation and then it was managing all of those and it found like I think it was Luke said, please, we really need this piece, try harder. And like I literally just went into like
+
+Pete Winn (35:17.582)
+Yeah, okay.
+
+Andy David (35:32.638)
+Alibaba, yeah.
+
+Brian Foody (35:44.53)
+And I managed to find like exactly what we were looking for Like just that was like just like pushing it that little bit harder at times It's very easy to play with it and just go it didn't work.
+
+Pete Winn (35:52.206)
+Pete Winn (35:57.196)
+Yeah, yeah. Well, I think having it in that li- live fire experience where you're in a different country, it's time critical, like it's just as you said, it kinda has to work. But
+
+Brian Foody (35:58.397)
+yeah.
+
+Brian Foody (36:04.273)
+Yeah.
+
+Brian Foody (36:08.945)
+Yeah, like what that was the boys had three days there, four days, so it was like a rapid fire thing, which is like a sort of start-up act, you know, it's like set a really crazy time constraint see what happens. But that was probably like that could have been a few months of work easy in the real world, you know, like meeting suppliers and stuff like that Yeah, it was a crazy experience So yeah, trying trying to think of those new use cases, but
+
+Andy David (36:24.376)
+Brian Foody (36:34.353)
+Yeah, I'm definitely more of a Tthree was a big uplift for me in getting like the AI and my everything in my own VM, being able to do it on my phone I think recently like I would be with the kids on the weekend and then I'd have to come home and head off for a couple hours because I'd have things to do. Whereas now I kind of love and hate this. I'm out and I'm like tending the sessions. So I don't have to go off for a couple hours anymore, but I'm also never fully present with the kids because I'm always like yeah yeah yeah yeah.
+
+Pete Winn (37:01.134)
+Perfect. No, I'm kidding.
+
+Brian Foody (37:04.753)
+yeah, do you guys use T three or what are you guys using?
+
+Pete Winn (37:08.91)
+we have our own stack. So it's I moved to like mobile session management like a year and a half ago probably. And then I it's been going through like various iterations since then. So ours is called Ambulando which is off the old saying, Solvitur ambulando, so solved by walking. So our whole the whole conceit was like you have to be able to use this from anywhere.
+
+Brian Foody (37:10.193)
+You don't yeah, good.
+
+Brian Foody (37:24.785)
+Brian Foody (37:33.265)
+Yeah yeah yeah.
+
+Pete Winn (37:34.382)
+And so like you know we'll run a computer in the cloud or at home and then that does the work. But I think it was at one point I remember like driving over to meet Andy somewhere in like I don't know North Perth for a coffee at that place and I had my laptop like open in the van next to me coding away in Roo code and I was like but
+
+Brian Foody (37:37.361)
+Yeah yeah.
+
+Brian Foody (37:50.641)
+Yeah.
+
+Pete Winn (37:55.374)
+This this fucking robot doing the work, like why at some point I was like why the hell am I sat here answering to a robot? This is bullshit. Like I should be I should be walking like you know along Cottesloe Beach or something. What the hell is going on here? And then that inspired me Yeah. But it's interesting because I think the you go
+
+Brian Foody (37:57.745)
+Yeah.
+
+Brian Foody (38:04.337)
+Yeah.
+
+Andy David (38:08.088)
+Yeah.
+
+Brian Foody (38:14.705)
+Good on you Yeah, it's such a game changer, isn't it? Like it's such a huge.
+
+Andy David (38:18.772)
+It is.
+
+Pete Winn (38:22.83)
+It'd be interesting to see how you react when we s- put our stuff out, because like I we've very much been through that path of going like okay, well you have the session is on the machine and then you r- sort of remote into the session and you manage the sessions. But then you really just that gets overwhelming as well at another number and then you're like okay well how do I come up a level from there and then how do I come up a level from there and so we're a few levels up now and where I think we've got
+
+Brian Foody (38:30.641)
+Yeah.
+
+Brian Foody (38:34.45)
+Yeah, yeah.
+
+Brian Foody (38:41.521)
+Yeah, yeah, yeah.
+
+Brian Foody (38:46.961)
+Pete Winn (38:47.95)
+Like we have this a saying it's on the website at the moment it's just like work with AI stay sane. It's just that like it's so hard to just remain in like a nice frame of mind while you're working with these things and figure out correctly like how to pay attention to the right things at the right time that it's been a lot of the experiments with this but
+
+Brian Foody (38:53.585)
+Yeah yeah yeah yeah.
+
+Brian Foody (39:06.513)
+Yeah, yeah. I'm excited to see it. Yeah, yeah. My writing canvas was a really fun experiment, but I couldn't peel away just all of it at scale I do wanna get back to it. But that's cool I'm definitely keen to explore it. Yeah. Yeah, I think building a product, I've been so deep in the weeds on voice, I definitely like have to spend some time to circle back on my like, yeah, my poor AI skills, I think.
+
+Andy David (39:18.392)
+Yeah. I was gonna say like the.
+
+Andy David (39:30.169)
+Yeah, I was g- I was gonna say like there's a there's a productivity aspect to it as well where I felt like for a while almost like I was burning out because like I think we've got a good conceptual understanding of like AI being a benefit in terms of like taking work away from us. But I don't necessarily think we've got we've necessarily explained that work that AI can just create a bunch of work as well and you need to kind of stay on top of that.
+
+Pete Winn (39:30.254)
+Brian Foody (39:41.297)
+Yeah, yeah.
+
+Pete Winn (39:56.718)
+Andy David (39:59.35)
+And so I felt like I was I often joke on the pod like it's just like this is like an a- ADHD response where I just spin up the like another side project and just be like side-questing off in different directions and trying to manage like 30 different things at the same time while I wait for one agent over here to finish something and that was just bad like that experience was just too much cognitively and so managing that cognitive load and
+
+Brian Foody (40:13.585)
+Yeah.
+
+Brian Foody (40:18.865)
+Yeah yeah yeah.
+
+Andy David (40:28.696)
+I think this is like maybe one of the really big benefits of ambulando is that it's just helped me manage the cognitive load of working with agents being able to stay on top of what they're doing, why they're doing certain things and not just like yoloing into like 20 different sessions. And I think that there there is like there is this like you know how we had like technical debt or we still have technical debt. It's like you know the consequences of decisions you've made in the past like manifesting in the future and
+
+Brian Foody (40:52.305)
+Yeah, yeah.
+
+Brian Foody (40:56.753)
+Yeah yeah yeah yeah yeah yeah.
+
+Andy David (40:58.775)
+I think cognitive debt probably operates in the same way. It's like you just you just have this sense that like there's a bunch of things the AI is doing and you're just gonna YOLO it and back it in and you don't yet know what the cost of those decisions or indecision is gonna be like in a couple of months down the line. So you kinda need a good framework for staying on top of this stuff. And I think that is like
+
+Pete Winn (41:02.574)
+Good word.
+
+Pete Winn (41:24.078)
+Yeah.
+
+Andy David (41:25.944)
+Gonna be one of the superpowers for something like ambulando.
+
+Brian Foody (41:28.017)
+Yeah yeah I can definitely see that yeah yeah. So what level do you come up how many levels have you come up? What can you give away to me? I'm curious about this stuff.
+
+Pete Winn (41:30.254)
+I mean I.
+
+Pete Winn (41:35.726)
+It's probably more akin to something like do y- I was I was asking about this today but you kn- do you know David Allen's like getting things done framework like methodology? If you use this but it's in some ways it's more it's kind of arriving at something at like that sort of level for working across AIs and then as as a group and how you combine all of that.
+
+Brian Foody (41:57.009)
+Yeah.
+
+Pete Winn (42:01.166)
+That stuff together where it's a little bit more, but it's a kind of an opinionated view of like look you can't you can't do everything at once. So when you're doing stuff you need a process for how stuff comes in, how it gets assigned. You don't see any of the work like I sometimes I have to restart the machine with my agent so I'm always going to have a look how many are running and there'll be like 50 sessions I'm like I just didn't even know like I just okay all right okay I have to wait like monitor these sessions and shut down when it's done like go
+
+Brian Foody (42:07.953)
+Yeah, yeah.
+
+Brian Foody (42:14.993)
+Yeah, yeah, yeah.
+
+Brian Foody (42:21.521)
+Yeah yeah yeah yeah.
+
+Brian Foody (42:29.329)
+Yeah, yeah.
+
+Andy David (42:30.328)
+Pete Winn (42:30.638)
+But you know like I've I've kind of detached from a lot of that stuff and then generally it's about saying okay well what what's the work and like what are the themes and the goals and like how are we working towards these goals what am I forgetting because so much stuff gets forgotten in the way and then I think you have this issue where you need some constraints around attention because the easy thing to do is to kick off a lot of work
+
+Brian Foody (42:44.529)
+Yeah yeah for sure yeah yeah.
+
+Pete Winn (42:56.052)
+So you can kick off 10 things and then 10 things come back at you and you're like well I can't test them so I'll just it's probably fine. And then it gets away from you and it goes off in a direction that's just too far from where you are and then all of a sudden you're like that is gone. So there's a bunch of constraints in there around like what you're working on at any particular time and how you pay attention to it and how the work sort of flows back in but it's
+
+Brian Foody (43:07.377)
+Yeah, yeah.
+
+Brian Foody (43:15.761)
+It's a good time of year to be rolling it out because it's the time of year where people refine their work. Yeah, yeah. Yeah, yeah.
+
+Pete Winn (43:22.414)
+Th- this is the idea is to get stuff out for Christmas so people have got that opportunity to play with a new setup all of a sudden. So just all hands on deck at the moment.
+
+Andy David (43:22.472)
+Brian Foody (43:31.071)
+So how is it working from a business model perspective?
+
+Pete Winn (43:34.91)
+I mean for this aspect of it, this has been our internal tools and it's not really in place of anybody else at the moment, so let's say probably next week we'll have the sort of core like data stack that everything lives on. It's gonna get open-sourced.
+
+Brian Foody (43:39.761)
+Yeah. Yeah.
+
+Pete Winn (43:50.54)
+So that's gonna be that's ma- well I mean it's already there, it's all open source if you know where to look but I've now got it to a point where you can hit you know you run one script and it installs everything and then it walks you through the setup so it's easy enough for people to play with. And then once you've got that
+
+Brian Foody (43:50.577)
+Side.
+
+Andy David (43:55.609)
+Brian Foody (44:04.113)
+So you guys would be a replacement for T three for me.
+
+Pete Winn (44:07.788)
+possibly. I d- I don't know enough about exactly what Tthree does to know, but it there would probably be some setup for it is my guess, cuz it's not deliberately about coding, but I use it for coding, so it does the job. Mm. Yeah. And then it has like built into it you have
+
+Brian Foody (44:15.057)
+Yeah, yeah. Yeah, it sounds perfect for me for the way I work. Yeah.
+
+Pete Winn (44:27.182)
+You know, like, we do a lot because you've got because we know exactly what your data stack is behind it. You've already got, like, Postgres databases. You've already got graphs. You've already got S three storage, like, all just sat in this package. So that if we suddenly wanna go like, all right, well, it'd be great if this app also had, like, a projects register that I could look at. You can just ask it and say, give me a projects register, and now you've got a new app just pops up and you hit the button and it just runs inside that app. So it has its own app run time inside the app. So you can just extend it for, like, any piece of data that's missing
+
+You just say, all right, just go and give me an app that tracks that and now it's in your database and that can be used all over the app and by all the different AIs and workflows and stuff. So there's it's a there's a lot you can sort of build into it to make it run run easier. Yeah. But I think overwhelmed, like we just like maybe like nine months ago this used to be the key thing that we had was like, fuck me, this is just too much.
+
+Brian Foody (45:11.25)
+Yeah. It sounds perfect for where everyone is at right now. Yeah.
+
+Brian Foody (45:22.833)
+Yeah, yeah.
+
+Pete Winn (45:23.712)
+And it's interesting to hear because I feel like I've I'm not having that problem anymore. And I've this is how I've solved it. But I do I kind of forget now that as soon as I don't have the problem, I just assume it's solved for everybody. But maybe everybody's still got that problem, so maybe that is worth leaning in. I mean, one thing I think voice, I'm curious for you is one of the things I like to do is I would be an annoying aspect of AI is I say, all right, let's talk about this. And I give it a prompt and a question, right? Here's where we're gonna go
+
+Brian Foody (45:35.857)
+Yeah.
+
+Pete Winn (45:52.982)
+In this dialogue and it'll go, great, here's 10 things I need to know. And it's responded in like 2 minutes. I'm like, for fuck's sake, that's too much. And so so I have a bunch of skills to say like, look, you're gonna you're gonna ask me like one or two things at a time. We're gonna go slowly and we go backwards and forwards on it and that slows it down and it's better. But that feels like that would be something that I could do with voice kinda nicely is that like I don't
+
+Brian Foody (46:00.145)
+Yeah yeah yeah.
+
+Brian Foody (46:05.713)
+Yeah.
+
+Brian Foody (46:13.905)
+Yeah, yeah. Yeah.
+
+Pete Winn (46:18.038)
+I w- I just want a dialogue on something. I'm gonna say stuff out loud. As I say stuff out loud, I will just go that's stupid. I will move my direction and I want the interaction backwards and forwards. Do you do you ha- have any of that in your products at the moment
+
+Brian Foody (46:26.641)
+I did.
+
+Brian Foody (46:29.841)
+Yeah.
+
+Brian Foody (46:33.468)
+something we've been playing around with for sure is like that Yeah. You know the way you do slash by the way in Cloud as well? I often wanna like just have a vertical AI work logged in. Yeah. Which is like just like they get me in the chat, what's going on here? Like where are we thinking? What's going on Yeah. It's just that managing multiple sessions via voice, I'm not sure it wouldn't overwhelm the brain But it's definitely like as an interview strategy like even just you know you use whisper flow or whatever you use.
+
+Pete Winn (46:42.376)
+you go off on a s little side quest sort of thing.
+
+Brian Foody (47:03.121)
+Like your own version of it, like just the ability to dump text talking would have been a huge win Yeah but that's definitely been a big win. But we have toyed around with things, we just happened to manage to figure out how to manage multiple things by a voice if you were to do it that way, it would be a bit of overwhelm.
+
+Pete Winn (47:08.878)
+Yeah.
+
+Pete Winn (47:20.27)
+It's I feel like it's that.
+
+What I want is that experience where like so so I went across to this sovereign engineering place like a year ago where you go to Madeira for two months more or less and you just hack on stuff every week and then a lot of it is just walking around and talking to people so there's like you know there'll be 10K hikes, 12K hikes there's yeah in the evenings everyone's up for a walk so you'd just be wandering around the island and just chatting about stuff and then that's how the ideas come out and I kinda want something like that where I get that human experience like when I'm talking to
+
+Brian Foody (47:25.457)
+Yeah, yeah.
+
+Brian Foody (47:29.521)
+Yeah.
+
+Brian Foody (47:38.225)
+Yeah.
+
+Yeah, yeah.
+
+Brian Foody (47:45.521)
+Yeah.
+
+Pete Winn (47:53.388)
+it's just sat there listening and thinking about stuff and then we stop and it'll be like, have you thought about this? And in the background it's creating an image of it but it doesn't say it all back if you know what I mean. Like that's like a human is kind of you've got a model of something in your head they're hearing something and forming a model and they ask like clarifying questions and they s- develop their model and then that gets better and like
+
+Brian Foody (47:56.913)
+Yeah.
+
+Brian Foody (48:05.809)
+Yeah yeah yeah.
+
+Brian Foody (48:14.641)
+Yeah, yeah.
+
+Pete Winn (48:18.51)
+Like I this I'd love something like this that I could talk to like I don't think it exists anywhere. Like cause you can talk to like chat GPT or something in voice mode is it's got a good voice mode for kind of like asking and answering questions but it can't do that like it's not you don't get that feeling that in the background it's like developing like a model of the thing that you're talking about and taking an interest in it and understanding it.
+
+Brian Foody (48:23.793)
+Yeah, okay.
+
+Brian Foody (48:29.361)
+Brian Foody (48:40.241)
+Yeah yeah yeah. I think it's the level of model voice needs right now too and being able to delegate that, because it has to be like a haiku level model really So it would need to be haiku delegating to something better to be able to be like refining the model underneath it There is some work we're doing where it is that's dispatching and being able to do deeper work behind the theme with the fact The frameworks are definitely developing around it
+
+Well yeah, we haven't got a core product. We did have a couple of people use like who want to use our platform as a an assistant. So they're like they don't want they just wanna have their standard burner phone but they wanna have the AI do things So we've done a custom build few custom builds for people like that where it's like doing real work for them under the hood. One guy wanted to do his music so he wanted to work on his music and he could like be out in the woods and call up and he was able to like work on his tunes so he could send it off to do work and it would come back and play the song.
+
+Pete Winn (49:21.678)
+Yeah.
+
+Brian Foody (49:40.113)
+And then you'd be able to. So it's kind of similar to that Yeah, it's something for us to think about, I think There is some stuff we're doing with the hardware side that can't disclose just yet, but that we'll be doing some deeper stuff under the hood.
+
+Pete Winn (49:54.27)
+It's got a special piece from China.
+
+Brian Foody (49:56.913)
+Yes, yeah, especially so. Yeah, yeah, I'm excited to do some more hardware stuff in the new year. It's gonna be exciting. Yeah. Yeah. But
+
+Andy David (49:57.016)
+Pete Winn (49:58.798)
+Very special widget.
+
+Andy David (50:07.385)
+I'm kind of curious about the like voice in this like product feedback loop as well. Like I feel like agents are just do you r- you remember like the lean the lean lean startup methodology that book that everyone kept on their desk? Yeah I kinda wonder I don't know if anyone actually read it but it was certainly on everyone's desk. But I kinda wonder like the voice like the role of voice in like developing better
+
+Brian Foody (50:21.969)
+Yeah yeah yeah.
+
+Andy David (50:35.992)
+Like product feedback loops. You know like with software you'd always have to like put out new releases and see how customers like react to it and see how they're using it and I mean it was relatively quick but I kinda wonder if like we just strip all the latency out of all of this stuff and we just get like really fast feedback loops because people are just chatting with agents agents are doing shit and it's like near real time because it's largely voice.
+
+Brian Foody (50:37.777)
+Brian Foody (50:43.633)
+Yeah.
+
+Brian Foody (50:55.249)
+Yeah.
+
+Brian Foody (51:04.657)
+Yeah yeah. Yeah we have. Yeah yeah we've been around with an interface which is like you come on a website and you just like you know when you're use the like the Whisper Flow sort of UX where you press function and talk but we have played around where you come on a website and you press to talk and you go hey where is the where is this and it like instantly navigates you through the website. And then you're like how do I find this So like this sort of more native feel to a product where there's an always-on assistant there that like
+
+Andy David (51:05.974)
+I think that's quite exciting.
+
+Brian Foody (51:35.442)
+And when you use things like decision models as well, like the speed on those, you're able to quickly decide what the customer needs So yeah, one that's something we have been playing around with in the background. It's just not a core product right now we wanted to support. But it definitely felt really good this ability to just press a button and like ask something and you're instantly navigated. So even like audio navigation being able to pull different parts of your site down and like bring it into a page where the customer has it
+
+Andy David (51:42.296)
+Yeah.
+
+Andy David (52:04.896)
+I think this is why I was asking about data earlier, cause it just feels like we like the rate at which the business actually learns and like is able to like pull in feedback but then actually act on it as well. Like all of this stuff has just been super compressed but equally it goes back to my point about like cognitive debt as well. It's like how much leash do you give these agents to just be like I'm now responding
+
+Brian Foody (52:05.867)
+yeah.
+
+Brian Foody (52:13.713)
+Brian Foody (52:18.225)
+Yeah yeah.
+
+Andy David (52:30.456)
+To like a cohort of customers that will have a similar problem. I could probably solve this by like changing the messaging on the landing page. Should I just go and do it and I you know like how do you how how do you just let these things run and just assess like the outcomes and the outputs? I don't know this this feels like it's contributing to that cognitive load where you're trying to like navigate navigate your way through
+
+Brian Foody (52:34.833)
+Yeah yeah yeah yeah.
+
+Brian Foody (52:48.497)
+Yeah.
+
+Yeah, it's a lot. Yeah, because you've seen people like I don't know if you've seen people do where people submit feature requests and the agent just implement them. So people basically build the product how they want it. But yeah, like different people are gonna have different feelings about how a product should run. So it'll probably work really well at the start and then over what time you'll have a Frankenstein. But then you do also change your mindset where you can have like 20 different versions of your product. So it's like personalized to each person. So
+
+Pete Winn (53:10.318)
+I think it'll be a complete mess, but like.
+
+Andy David (53:12.408)
+Yeah.
+
+Brian Foody (53:21.233)
+I was like, yeah, I can't. I think it was Phil Phil George who founded Bamboo said to me, it's like people think of an in an AI age that you have a single block of marble and you're like you're rapidly like transforming that whereas the reality is you like have infinite amount of marble and you can like shape those i- like you can have infinite amount of them. But that then comes back to cognitive load where you're like okay someone has had a bug, what the hell do we do? It's a different version of the product
+
+But then maybe that's okay for now. Mm.
+
+Pete Winn (53:50.51)
+I think this is like the root of like what I was terming a few weeks ago the slop horizon where like the reason something is slop is because nobody paid attention to it. And so it's like you could have infinite amounts of things but you haven't paid attention to infinite amounts of things, you paid attention to three. And so the three things are probably all right, the rest of it
+
+Brian Foody (53:56.721)
+Yeah, yeah, yeah.
+
+Andy David (53:56.856)
+Brian Foody (54:00.497)
+Yeah, yeah.
+
+Pete Winn (54:13.39)
+It's not gonna feel nice for anybody and they'll find a better version of that thing. And I think similarly with the multiple like customer requests, you end up in that position where it's just messy and it won't feel nice because it doesn't solve anyone's need. And I like I almost think in this age that maybe the only thing you can build is the thing that you want. That's kind of how I'm approaching it is like you know this is like what I want and then I and that the other person is Andy, right? And if anybody else the needs
+
+Brian Foody (54:17.937)
+Brian Foody (54:23.409)
+Yeah.
+
+Brian Foody (54:28.657)
+Yeah.
+
+Brian Foody (54:34.514)
+Yeah. Yeah, that's a nice way to think about it. Yeah.
+
+Brian Foody (54:42.385)
+Yeah.
+
+Pete Winn (54:43.344)
+needs that, then come to us. Like if you want something that steals all your data and doesn't give a fuck, like go to Anthropic, that's fine. Like but for this sort of thing, we can we can help you. And I but it's but it's there's care and there's attention and it'll for anybody that's like us, it'll be the right product because they're like, shit, yeah, you've you've thought about this and it works and I can I can sort of feel that in the product. It just won't have that mass appeal. But I just kind of wonder if that those days of mass appeal are dead
+
+Brian Foody (54:50.449)
+Andy David (54:51.672)
+Brian Foody (54:54.289)
+Yeah, yeah.
+
+Brian Foody (55:02.353)
+Yeah, yeah.
+
+Pete Winn (55:13.134)
+It's like, well, you know, if I don't need to raise like a squ- billion dollars and like go and have a company of 10,000 people for fucking DocuSign or something, and you're like, well, you know, but I'm writing on paper, surely I need 10,000 engineers and salespeople, and you're like, well, maybe you don't, maybe you need like half an AI in like 20 minutes, like it's just
+
+Brian Foody (55:18.769)
+Yeah.
+
+Brian Foody (55:27.185)
+Yeah yeah yeah.
+
+Yeah. Yeah, we had this with us, because like it's ironic I called the company Vertical AI because it was like I thought about it from this angle of like you start at the customer and work your way vertically back, but like it's become a different phrase and like everyone tells me you need to pick a vertical, you need to be like the a voice AI for dentists or the voice AI for a thing, and I'm like for us we just don't like like we don't really have like a vertical we care about that much, we just like working with people and like helping their businesses.
+
+So it's probably a similar thing where it's like you could be the voice AI for dentists and like have a scalable product, I suppose. But yeah, you do have to do what feels right for you at the end of the day. And for us, it's like we just like finding nice companies, working with them, like diving into their businesses and like building it that way. So it's not as scalable, supposedly, but it actually works really well for us because we like to be more deeper and like thoughtful. Like once we get our hands on a company, like when we're working with them, we wanna help them a lot more
+
+Pete Winn (56:22.894)
+Yeah.
+
+Brian Foody (56:30.193)
+And we're already seeing like companies who have done this shallow voice AI. Companies don't really like it. It's like they just wanna swap it around. Whereas if you go in and you're like, okay, yeah, we can answer the phone, but we can also like do this for you and we can change this around we think you should change this system over because this doesn't work, then you've got like a much longer like customer relationship So yeah.
+
+Pete Winn (56:51.128)
+I mean you could probably just say that it's like you're not choosing a vertical with AI. It's like you are you come in and you help the company do vertical integration with AI, so it's just a different sort of frame, yeah.
+
+Brian Foody (56:58.385)
+Yeah. Exactly, yeah. Yeah, that's what I have to explain to people, yeah. But anyone who is like an investor mindset is like, you gotta go vertical. What are you doing like not picking a vertical? Cuz they just like that's the VC way of going about things, for sure.
+
+Andy David (57:02.328)
+Pete Winn (57:11.566)
+Yeah. I mean I think this is just another one of those areas where like all the shapes and sizes are wrong. And like we don't yet know what the right sort of size and shape of these companies is that are really gonna survive. And there'll be a bunch of things that take off and then fail. There'll be a bunch of stuff where they just have their you know lunch eaten and then it's like what matters. I suspect it's gonna be exactly what you're saying which is being close to your customers and
+
+Brian Foody (57:23.665)
+Yeah. Yeah.
+
+Brian Foody (57:28.657)
+Yeah.
+
+Brian Foody (57:38.961)
+Yeah yeah I think that survives regardless. Like we're finding that already like we have such good relationships with our customers like we know their businesses when we listen to the calls so like the ticket size is a bit higher but not as many but like we know their business intimately like I think one voice agent went live and it had 23 updates in two weeks. It was just constantly like listening to the calls like we know how the business works. It's a lot more satisfying too because you're like you like you meet the people and you can like
+
+Pete Winn (57:40.974)
+So yeah.
+
+Brian Foody (58:05.809)
+Even in my head, I know the office they're working in, it just feels a lot nicer and more human Yeah, it's something we couldn't have done before AI as well yeah.
+
+Pete Winn (58:14.926)
+Yeah.
+
+Andy David (58:15.576)
+What's your what's your plan then? Is it to remain bootstrapped? Are you gonna like entertain some VC at some point or
+
+Brian Foody (58:22.266)
+yeah so potentially this hardware idea that we're discussing we may we may look for VC funding in the new year Yeah we're like you guys have a big few weeks coming up we have a big few weeks coming up so we're trying to get so next the next week will be assembly here in Perth and we'll be handing out our hardware to about 50 people and I think the feedback on that will probably decide
+
+Because to be honest, a lot of we don't even really need to raise capital for money. What we need to raise it for is like you've either raised capital or your business has been around for a long time. We just find this time sometimes with enterprises like you're a new company and you haven't raised capital therefore slightly risky. Whereas like we're almost profitable now, I think that's less risky. Using a company that's like profitable and doesn't have any debt but it's this perception like the perception of people who have raised money opens doors.
+
+So we probably think about raising just for that Yeah, if there's a sort of brand effect it has. So even if we raise and put it in a bank account at a nice high interest rate it's not something we are considering But yeah, the hardware opportunity does seem pretty pretty big. So I'll I'll let you know in January. Yeah. Yeah Yeah. How about you guys? I presume it's not. Are you going to VC anyway or
+
+Andy David (59:31.96)
+Yeah.
+
+Pete Winn (59:44.472)
+Do I have to ever play?
+
+Brian Foody (59:50.513)
+Do you think bootstrap?
+
+Pete Winn (59:50.542)
+It's not something that we want and I don't know if it fits and like my I think my experience is just it just changes a bunch of incentives and kind of that payoff I don't I feel like I'm trying to like dance around it but on the other hand there's like eight eighty-two episodes where we've had to decide quite bluntly but I just don't know if the payoff's there. I wouldn't be against like having
+
+Brian Foody (59:54.578)
+Yeah.
+
+Brian Foody (01:00:01.201)
+Yeah. That's the thing. Yeah.
+
+Andy David (01:00:10.936)
+Yeah.
+
+Brian Foody (01:00:14.257)
+Yeah yeah yeah for me it's like yeah yeah.
+
+Pete Winn (01:00:19.478)
+You know, what you're describing is almost like having like a rich mate or something like this, like like just give me the money and like I'll put it in the bank account and it could sit there and that'll be great sort of thing, but like something like that would be fantastic, but
+
+Brian Foody (01:00:23.345)
+Yeah, yeah, yeah.
+
+Brian Foody (01:00:28.209)
+Yeah, it's a bit of a yeah. Yeah, yeah. I was thinking about it last night, like if people want to give me money, why wouldn't I put it there in a high interest account that would be stupid not. But the thing I don't want to do is like I could position Vertical AI as hand us your contact center and we'll run it for you. And like it's a very VC thing, it sounds good capitalism wise, but it's like doesn't really resonate with me and I don't want to be forced to have to do that and I would have
+
+Pete Winn (01:00:45.934)
+Yeah.
+
+Brian Foody (01:00:55.089)
+When you take VC you're often forced to do things you don't wanna do, so that's where I have reservations around it.
+
+Pete Winn (01:00:58.83)
+I've yeah that would be my my issue is like it's probably just like what incentive does this apply and then like this is kind of a bet as well at the moment of just like like
+
+Brian Foody (01:01:02.385)
+Yeah, same thing.
+
+Pete Winn (01:01:11.694)
+We think we're trying to get ahead of like the mass like layoffs and unemployment and stuff. So we go, we'll make ourselves unemployed and poor. Fantastic. All right. Job done. Right. Okay. Now, like how do we build the thing that is going to respond? And maybe we get there like a few years ahead of everybody else and that'll be the big payoff. But it's kind of like I don't think we know what that future looks like and being like married to an incentive of like, no, this is how we'd raised money, so we've kind of got to like run this path through for the next few years. I f- it feels like
+
+Brian Foody (01:01:14.962)
+Yeah.
+
+Andy David (01:01:20.248)
+Brian Foody (01:01:28.657)
+Yeah.
+
+Brian Foody (01:01:36.017)
+Yeah.
+
+Pete Winn (01:01:42.088)
+Risky at the moment. Maybe if we had more clarity around like okay this is settling I think we know exactly what's gonna happen and like this is how we'd cost it out it would make sense.
+
+Brian Foody (01:01:45.457)
+Yeah.
+
+Brian Foody (01:01:50.353)
+Yeah, yeah. It's weird. Some people just wanna raise capital. Like I know we I created this product called Bedtime Story back in the day when GPT-3 came out and it was like bedtime stories for your kids with images and things. Now it sounds really horrible but like we were we went viral and we got offered two mil from a16z and I said no I don't wanna like do bedtime stories for kids as a like a VC-funded product. That sounds horrible like I'm forced to like
+
+Andy David (01:01:58.52)
+Pete Winn (01:02:15.95)
+Yeah.
+
+Brian Foody (01:02:18.034)
+Pump AI content into kids. I was like, Yeah. But people thought Yeah, people thought I was insane. It's like it's a16z, you gotta take their money. But I was like I'm so happy I didn't. Like so happy. What is like Yeah. Imagine like to happen to do that. Sounds horrible.
+
+Pete Winn (01:02:19.932)
+It's like, how do we like steal all these kids' data? Like, how can we market bedtime to people?
+
+Pete Winn (01:02:32.462)
+Yeah.
+
+Andy David (01:02:36.568)
+Pete Winn (01:02:36.814)
+I think that's it. It's, as I said, you can only build the products that you want to build, I think. They're the only ones that will work, so it wouldn't have worked. Yep.
+
+Brian Foody (01:02:42.481)
+Yeah, yeah, if you wanna have a happy life but anyway, yeah, good job boys so when am I gonna see your products, next week?
+
+Pete Winn (01:02:50.382)
+Alright, well.
+
+Andy David (01:02:50.808)
+Yeah.
+
+Andy David (01:02:54.68)
+Pete Winn (01:02:55.212)
+the first the f- the backend components will be out next week. I'm pretty comfortable on that and the rest of it hopefully before Christmas.
+
+Brian Foody (01:02:55.761)
+Exciting.
+
+What's the launch strategy? Is it a silent launch or is there a big bang one or pretty j-
+
+Pete Winn (01:03:06.382)
+Nah, it'll be pretty low. It'll be you on Nostr. It's gonna it's gonna be going hard on Nostr. This is called Nostr tech, but. So this is a public key-based social network. So it's made by a bunch of Bitcoiners. It's very very big for the Bitcoin community, but. So we'll go on there and we'll probably move stuff over to Twitter and start pumping it, but we just wanna start off with like a core group of
+
+Brian Foody (01:03:10.993)
+No.
+
+Brian Foody (01:03:15.729)
+Yeah.
+
+Brian Foody (01:03:20.369)
+Okay, nice.
+
+Brian Foody (01:03:25.681)
+Okay. Cool.
+
+Pete Winn (01:03:33.774)
+Like solid hobbyists that have there's like a bunch of people that listen to the show that have been asking for it, so I'm going to be going back to all of those as well. So it's we'll get out the end stack stuff first, which is like the back end for your agents. Like it's an AI native cloud that you can run on your Mac mini sort of thing, right? Bang. Now you've got all your data, you can speak apps into existence with your current agents, and then we'll release like ambulando for controlling
+
+Brian Foody (01:03:38.545)
+Yeah, yeah, yeah.
+
+Brian Foody (01:03:50.129)
+Wow. Mm-hmm.
+
+Pete Winn (01:03:57.294)
+That sort of stuff, which is almost like that team workspace environment, and then we'll have like the cloud agent stuff that comes afterwards, which is like and this is how you can then plug in agents that understand all of this and can do the work on your behalf. And then All right. Well, let's let's give you that then.
+
+Brian Foody (01:03:57.329)
+Yeah.
+
+Brian Foody (01:04:09.565)
+Hmm. Exciting. Sounds exactly like what I need. So, maybe we could work on it. All right. Good chatting, boys. I might see you around. Hopefully, I'll see you in person soon. Be good. All right.
+
+Andy David (01:04:14.648)
+Pete Winn (01:04:19.566)
+All right, cool. All right, well that's the Intelligence Snacks.
+
+Andy David (01:04:20.248)
+Yeah. Awesome.
+
+Brian Foody (01:04:25.009)
+That letter.
