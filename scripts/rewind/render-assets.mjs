@@ -1,5 +1,5 @@
 // Renders the pre-made Rewind assets: voxel glyph sprite sheets and the tape ribbon loops.
-// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|ribbons]`.
+// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|loops|ribbon|warp|floaters]`.
 // Needs Chrome for Testing (set REWIND_CHROMIUM) and ffmpeg on PATH.
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
@@ -82,36 +82,43 @@ if (!only || only === 'glyphs') {
   await writeFile(join(outDir, 'glyphs', 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-// ---------- Ribbons ----------
-const RIBBON_SECONDS = 10;
-const RIBBON_FPS = 30;
+// ---------- Backdrop loops ----------
+const LOOP_FPS = 30;
+// Soft glow with sharp glints, like a shallow depth of field; grain is added live in CSS so it stays crisp.
+const SOFT = 'format=gbrp,split[a][b];[a]gblur=sigma=16[bl];[b]gblur=sigma=2.5[sh];[bl][sh]blend=all_mode=lighten,format=yuv420p';
+const GLOW = 'format=gbrp,split[a][b];[a]gblur=sigma=10[bl];[b]gblur=sigma=1.2[sh];[bl][sh]blend=all_mode=lighten,format=yuv420p';
+const LOOPS = [
+  { name: 'ribbon', seconds: 10, filter: SOFT },
+  { name: 'warp', seconds: 4, filter: GLOW },
+  { name: 'floaters', seconds: 16, filter: 'gblur=sigma=0.6,format=yuv420p' },
+];
 
-if (!only || only === 'ribbons') {
-  for (const [name, width, height] of [['landscape', 1920, 1080], ['portrait', 1080, 1920]]) {
+for (const loop of LOOPS) {
+  if (only && only !== loop.name && only !== 'loops') continue;
+  for (const [orientation, width, height] of [['landscape', 1920, 1080], ['portrait', 1080, 1920]]) {
+    const name = `${loop.name}-${orientation}`;
     const dir = join(tmpDir, name);
     await rm(dir, { recursive: true, force: true });
     await mkdir(dir, { recursive: true });
-    const page = await open({ mode: 'ribbon', w: width, h: height }, width, height);
-    const total = RIBBON_SECONDS * RIBBON_FPS;
+    const page = await open({ mode: loop.name, w: width, h: height }, width, height);
+    const total = loop.seconds * LOOP_FPS;
     for (let i = 0; i < total; i++) {
       await writeFile(join(dir, `${String(i).padStart(4, '0')}.png`), await frame(page, i / total));
     }
     await page.close();
-    // Soft glow with sharp glints, like a shallow depth of field; grain is added live in CSS so it stays crisp.
-    const blur = 'format=gbrp,split[a][b];[a]gblur=sigma=16[bl];[b]gblur=sigma=2.5[sh];[bl][sh]blend=all_mode=lighten,format=yuv420p';
-    const input = ['-y', '-framerate', String(RIBBON_FPS), '-i', join(dir, '%04d.png'), '-vf', blur];
+    const input = ['-y', '-framerate', String(LOOP_FPS), '-i', join(dir, '%04d.png'), '-vf', loop.filter];
     for (const args of [
-      [...input, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', '-movflags', '+faststart', '-an', join(outDir, `ribbon-${name}.mp4`)],
-      [...input, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '38', '-row-mt', '1', '-an', join(outDir, `ribbon-${name}.webm`)],
+      [...input, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', '-movflags', '+faststart', '-an', join(outDir, `${name}.mp4`)],
+      [...input, '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '38', '-row-mt', '1', '-an', join(outDir, `${name}.webm`)],
     ]) {
       const result = spawnSync('ffmpeg', args, { stdio: ['ignore', 'ignore', 'pipe'] });
       if (result.status !== 0) throw new Error(result.stderr.toString().slice(-800));
     }
-    // Poster comes from the encoded loop so it matches the video's soft focus.
+    // Poster comes from the encoded loop so it matches the video's treatment.
     const poster = join(dir, 'poster.png');
-    spawnSync('ffmpeg', ['-y', '-i', join(outDir, `ribbon-${name}.mp4`), '-frames:v', '1', poster], { stdio: 'ignore' });
-    await sharp(poster).webp({ quality: 80 }).toFile(join(outDir, `ribbon-${name}-poster.webp`));
-    console.log(`ribbon ${name}: ${total} frames encoded`);
+    spawnSync('ffmpeg', ['-y', '-i', join(outDir, `${name}.mp4`), '-frames:v', '1', poster], { stdio: 'ignore' });
+    await sharp(poster).webp({ quality: 80 }).toFile(join(outDir, `${name}-poster.webp`));
+    console.log(`${name}: ${total} frames encoded`);
   }
 }
 

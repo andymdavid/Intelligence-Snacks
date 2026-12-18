@@ -301,8 +301,196 @@ function setupRibbons() {
   };
 }
 
+// ---------- Fast-forward: tape streaks rushing past ----------
+
+const streakVertex = /* glsl */`
+  varying vec2 vUv;
+  varying float vDepth;
+  void main() {
+    vUv = uv;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vDepth = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
+const streakFragment = /* glsl */`
+  uniform vec3 uColor;
+  uniform float uStrength;
+  varying vec2 vUv;
+  varying float vDepth;
+  void main() {
+    // Bright head nearest the camera, long fading tail, soft edges.
+    float along = pow(vUv.y, 2.2);
+    float across = smoothstep(0.5, 0.15, abs(vUv.x - 0.5));
+    float far = smoothstep(70.0, 30.0, vDepth);
+    float near = smoothstep(0.5, 4.0, vDepth);
+    float a = along * across * far * near * uStrength;
+    gl_FragColor = vec4(uColor * a, a);
+  }
+`;
+
+function setupWarp() {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(62, W / H, 0.1, 200);
+  const random = rng(4242);
+  const L = 72;
+  const palette = [
+    [new THREE.Color('#fc2f04'), 0.5],
+    [new THREE.Color('#ff7a2e'), 0.2],
+    [new THREE.Color('#f5f4ef'), 0.18],
+    [new THREE.Color('#8fe3ff'), 0.06],
+    [new THREE.Color('#a993ff'), 0.06],
+  ];
+  const pick = () => {
+    let x = random();
+    for (const [colour, weight] of palette) { if ((x -= weight) <= 0) return colour; }
+    return palette[0][0];
+  };
+  const streaks = [];
+  const aspect = W / H;
+  for (let i = 0; i < 340; i++) {
+    const length = 6 + random() * 22;
+    const width = 0.05 + Math.pow(random(), 3) * 0.6;
+    const geometry = new THREE.PlaneGeometry(width, length);
+    geometry.rotateX(-Math.PI / 2); // lie along z, facing the axis
+    const material = new THREE.ShaderMaterial({
+      vertexShader: streakVertex,
+      fragmentShader: streakFragment,
+      uniforms: { uColor: { value: pick() }, uStrength: { value: 0.5 + random() * 1.1 } },
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    });
+    const mesh = new THREE.Mesh(geometry, material);
+    const holder = new THREE.Group();
+    holder.add(mesh);
+    const angle = random() * Math.PI * 2;
+    // Keep the centre dark: streaks live on a tunnel wall, stretched to the frame's shape.
+    const radius = 2.4 + Math.pow(random(), 0.7) * 9;
+    holder.rotation.z = angle;
+    mesh.position.y = radius;
+    holder.scale.set(aspect > 1 ? 1.35 : 0.8, aspect > 1 ? 0.85 : 1.4, 1);
+    scene.add(holder);
+    streaks.push({ mesh, z0: random() * L, speed: random() < 0.7 ? 1 : 2, length });
+  }
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setClearColor(new THREE.Color('#0b1017'), 1);
+  window.renderFrame = (t) => {
+    for (const s of streaks) {
+      // Whole laps per loop keep it seamless.
+      const z = ((s.z0 + t * L * s.speed) % L);
+      s.mesh.position.z = -L + z + s.length / 2;
+    }
+    renderer.render(scene, camera);
+  };
+}
+
+// ---------- Floating voxel cassettes ----------
+
+async function cassetteCells() {
+  const image = new Image();
+  image.src = '/public/images/intelligence-snacks-cassette-transparent.webp';
+  await image.decode();
+  const GW = 48, GH = 32;
+  const c = document.createElement('canvas');
+  c.width = image.width; c.height = image.height;
+  const x = c.getContext('2d');
+  x.drawImage(image, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data;
+  const cells = [];
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const px = Math.floor((i + 0.5) * c.width / GW);
+    const py = Math.floor((j + 0.5) * c.height / GH);
+    const k = (py * c.width + px) * 4;
+    if (d[k + 3] < 140) continue;
+    cells.push({ i, j, colour: new THREE.Color(`rgb(${d[k]},${d[k + 1]},${d[k + 2]})`) });
+  }
+  return { cells, GW, GH };
+}
+
+async function setupFloaters() {
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog('#0b1017', 38, 62);
+  const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
+  camera.position.set(0, 0, 30);
+  scene.add(new THREE.HemisphereLight('#fff4ea', '#2a1208', 1.6));
+  const key = new THREE.DirectionalLight('#fff1e2', 2.4);
+  key.position.set(-8, 10, 12);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight('#fc2f04', 4.0);
+  rim.position.set(10, -4, -6);
+  scene.add(rim);
+  const cool = new THREE.DirectionalLight('#8fb8ff', 0.6);
+  cool.position.set(-10, -6, 4);
+  scene.add(cool);
+
+  const { cells, GW, GH } = await cassetteCells();
+  const geometry = new RoundedBoxGeometry(0.94, 0.94, 0.94, 2, 0.12);
+  const material = new THREE.MeshStandardMaterial({ roughness: 0.5 });
+  const DEPTH = 4;
+  const template = [];
+  for (const cell of cells) for (let z = 0; z < DEPTH; z++) {
+    template.push({
+      position: new THREE.Vector3(cell.i - GW / 2, GH / 2 - cell.j, -z),
+      // Both faces carry the label so a spinning cassette never shows a blank back.
+      colour: z === 0 || z === DEPTH - 1 ? cell.colour : cell.colour.clone().multiplyScalar(0.28),
+    });
+  }
+
+  const halfH = 30 * Math.tan(THREE.MathUtils.degToRad(20));
+  const halfW = halfH * (W / H);
+  const portrait = H > W;
+  // Positions in frame units around the edges; the centre stays clear for type.
+  const layout = portrait ? [
+    [-0.7, 0.74, 6, 0.42], [0.72, 0.5, -4, 0.26], [-0.6, -0.6, 0, 0.32], [0.7, -0.8, 8, 0.44],
+    [0.15, 0.95, -14, 0.2], [-0.95, 0.1, -10, 0.18], [0.9, 0.0, -16, 0.16], [-0.1, -0.98, -12, 0.2],
+  ] : [
+    [-0.74, 0.6, 6, 0.36], [0.7, 0.68, -4, 0.24], [-0.66, -0.64, 0, 0.28], [0.78, -0.55, 8, 0.4],
+    [-0.12, 0.9, -14, 0.16], [0.32, -0.92, -12, 0.15], [-0.97, 0.0, -16, 0.15], [0.97, 0.12, -18, 0.13],
+  ];
+  const random = rng(777);
+  const items = layout.map(([fx, fy, z, size]) => {
+    const mesh = new THREE.InstancedMesh(geometry, material, template.length);
+    template.forEach((cube, i) => {
+      const m = new THREE.Matrix4().makeTranslation(cube.position.x, cube.position.y, cube.position.z + DEPTH / 2);
+      mesh.setMatrixAt(i, m);
+      mesh.setColorAt(i, cube.colour);
+    });
+    const depthScale = (30 - z) / 30;
+    const group = new THREE.Group();
+    group.add(mesh);
+    group.scale.setScalar(size * Math.min(halfW, halfH) * 2 / GW * depthScale);
+    scene.add(group);
+    return {
+      group,
+      base: new THREE.Vector3(fx * halfW * depthScale, fy * halfH * depthScale, z),
+      phase: random() * Math.PI * 2,
+      spin: random() < 0.5 ? 1 : -1,
+      tilt: (random() - 0.5) * 0.8,
+    };
+  });
+  renderer.setClearColor(new THREE.Color('#0b1017'), 1);
+  window.renderFrame = (t) => {
+    const w = t * Math.PI * 2;
+    for (const item of items) {
+      item.group.position.set(
+        item.base.x + Math.sin(w + item.phase) * 0.6,
+        item.base.y + Math.cos(w + item.phase * 1.3) * 0.8,
+        item.base.z,
+      );
+      // One full turn per loop, so the loop is seamless.
+      item.group.rotation.set(item.tilt + Math.sin(w + item.phase) * 0.25, item.spin * w + item.phase, Math.cos(w + item.phase) * 0.15);
+    }
+    renderer.render(scene, camera);
+  };
+}
+
 if (mode === 'glyph') window.setupInfo = await setupGlyph(params.get('char'));
 else if (mode === 'cells') window.setupInfo = await glyphCells(params.get('char'));
+else if (mode === 'warp') setupWarp();
+else if (mode === 'floaters') await setupFloaters();
 else setupRibbons();
 window.ready = true;
 </script>
