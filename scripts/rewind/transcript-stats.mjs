@@ -5,8 +5,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dir = new URL('../../src/content/transcripts/', import.meta.url).pathname;
-// Episode 72's transcript has no guest label, so the guest's words land on Pete; leave it out of airtime.
+// Airtime counts speaking turns (how often each host got a word in) across the episodes since we
+// started filming, from 73. Episode 72's transcript has no guest label, so it's left out either way.
 const AIRTIME_EXCLUDE = new Set(['072']);
+const AIRTIME_FROM = 73;
 const WORD = /\bagent(s|ic)?\b/gi;
 const MENTIONS_FOR_EPISODE = 5;
 
@@ -42,7 +44,6 @@ const host = (speaker) => {
   return name === '?' ? 'Unlabelled' : 'Guest';
 };
 
-const words = (text) => text.split(/\s+/).filter(Boolean).length;
 const files = readdirSync(dir).filter((name) => name.endsWith('.txt')).sort();
 let wordCount = 0;
 const episodes = [];
@@ -56,12 +57,12 @@ for (const file of files) {
   const mentions = text.match(WORD)?.length ?? 0;
   wordCount += mentions;
   episodes.push({ episode: Number(episode), mentions, counts: mentions >= MENTIONS_FOR_EPISODE });
-  if (AIRTIME_EXCLUDE.has(episode)) continue;
+  if (AIRTIME_EXCLUDE.has(episode) || Number(episode) < AIRTIME_FROM) continue;
   const local = { Pete: 0, Andy: 0 };
-  for (const turn of all) { const who = host(turn.speaker); if (who in local) local[who] += words(turn.text); }
+  for (const turn of all) { const who = host(turn.speaker); if (who in local && turn.text.trim()) local[who] += 1; }
   airtime.Pete += local.Pete;
   airtime.Andy += local.Andy;
-  if (local.Andy > local.Pete) andyWins.push(Number(episode));
+  if (local.Andy >= local.Pete) andyWins.push(Number(episode));
 }
 
 const share = (n) => Math.round((n / (airtime.Pete + airtime.Andy)) * 100);
@@ -69,5 +70,5 @@ console.log(JSON.stringify({
   transcripts: files.length,
   wordOfTheYear: { word: 'agent', times: wordCount },
   ideaEpisodes: { idea: 'agents', episodes: episodes.filter((e) => e.counts).length, of: episodes.length, list: episodes.map((e) => [e.episode, e.counts]) },
-  airtime: { pete: share(airtime.Pete), andy: share(airtime.Andy), andyOutTalkedPete: andyWins, excluded: [...AIRTIME_EXCLUDE] },
+  airtime: { measure: 'speaking turns', fromEpisode: AIRTIME_FROM, pete: share(airtime.Pete), andy: share(airtime.Andy), andyMatchedOrBeatPete: andyWins },
 }, null, 2));
