@@ -1,5 +1,5 @@
 // Renders the pre-made Rewind assets: voxel glyph sprite sheets and the tape ribbon loops.
-// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|loops|ribbon|warp|floaters]`.
+// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|loops|ribbon|warp|floaters|reel]`.
 // Needs Chrome for Testing (set REWIND_CHROMIUM) and ffmpeg on PATH.
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
@@ -91,6 +91,7 @@ const LOOPS = [
   { name: 'ribbon', seconds: 10, filter: SOFT },
   { name: 'warp', seconds: 4, filter: GLOW },
   { name: 'floaters', seconds: 16, filter: 'gblur=sigma=0.6,format=yuv420p' },
+  { name: 'reel', seconds: 6, filter: GLOW },
 ];
 
 for (const loop of LOOPS) {
