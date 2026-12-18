@@ -1,7 +1,7 @@
 {
   "draft": false,
   "period": "1 Jan to 18 Dec 2026",
-  "totalScreens": 24,
+  "totalScreens": 29,
   "screens": [
     {
       "kind": "intro",
@@ -408,41 +408,105 @@
       "source": "Transcripts of episodes 53 to 84, five or more mentions"
     },
     {
+      "kind": "topics",
+      "id": "top-topics",
+      "act": "Side B",
+      "label": "Top topics",
+      "backdrop": "ribbon",
+      "lead": "Your top topics",
+      "topics": [
+        {
+          "name": "Business & Markets",
+          "colour": "#f4bf58",
+          "ideas": 39
+        },
+        {
+          "name": "Agents",
+          "colour": "#d1ddd3",
+          "ideas": 29
+        },
+        {
+          "name": "Software Systems",
+          "colour": "#cdabfe",
+          "ideas": 20
+        },
+        {
+          "name": "AI Coding",
+          "colour": "#fe7141",
+          "ideas": 19
+        },
+        {
+          "name": "AI Models & Infrastructure",
+          "colour": "#75c9c8",
+          "ideas": 12
+        }
+      ],
+      "note": "Ranked by the big ideas we pulled out of this year's episodes.",
+      "source": "Site knowledge graph, idea themes"
+    },
+    {
       "kind": "versus",
       "id": "pete-vs-andy",
       "act": "Side B",
       "label": "Pete vs Andy",
       "backdrop": "studio-close",
-      "lead": "Who did the talking?",
+      "lead": "Who got a word in?",
       "hosts": [
         {
           "name": "Pete",
-          "share": 66,
+          "share": 57,
           "avatar": "/rewind/people/pete.webp"
         },
         {
           "name": "Andy",
-          "share": 34,
+          "share": 43,
           "avatar": "/rewind/people/andy.webp"
         }
       ],
       "trail": "Andy disputes this.",
-      "note": "Andy out-talked Pete exactly once. Episode 74.",
-      "source": "Words spoken by each host across the transcripts, excluding episode 72"
+      "note": "Since we started filming. Andy held his own in four of those episodes.",
+      "source": "Speaking turns per host, episodes 73 to 84 (transcripts)"
     },
     {
-      "kind": "quote",
-      "id": "hottest-take",
+      "kind": "takes",
+      "id": "hottest-takes",
       "act": "Side B",
-      "label": "Hottest take",
+      "label": "Hottest takes",
       "backdrop": "paper",
-      "lead": "Hottest take of the year",
-      "quote": "SaaS isn't dead, but… I think VC SaaS is dead.",
-      "speaker": "Andy",
-      "avatar": "/rewind/people/andy.webp",
-      "episode": 82,
-      "title": "The Slop Horizon",
-      "source": "Episode 82 transcript"
+      "lead": "The hottest takes of the year",
+      "takes": [
+        {
+          "quote": "Right now we're going through a SaaS apocalypse, and SaaS is dead.",
+          "speaker": "Pete",
+          "avatar": "/rewind/people/pete.webp",
+          "episode": 83
+        },
+        {
+          "quote": "SaaS isn't dead, but… I think VC SaaS is dead.",
+          "speaker": "Andy",
+          "avatar": "/rewind/people/andy.webp",
+          "episode": 82
+        },
+        {
+          "quote": "For any product that has AI in it… the per-seat model is dead.",
+          "speaker": "Jarrad Grigg",
+          "avatar": "/rewind/people/jarrad-grigg.webp",
+          "episode": 82
+        },
+        {
+          "quote": "The industry is wrong and doomerism is wrong, but the benefits are real and they're here right now.",
+          "speaker": "Paul Itoi",
+          "avatar": "/rewind/people/paul-itoi.webp",
+          "episode": 71
+        },
+        {
+          "quote": "It feels like within five years this disruption will happen.",
+          "speaker": "Glen McIvor",
+          "avatar": "/rewind/people/glen-mcivor.webp",
+          "episode": 83
+        }
+      ],
+      "source": "Episode transcripts"
     },
     {
       "kind": "predictions",
@@ -486,6 +550,358 @@
       "author": "@domebuilder",
       "video": "Good Stuff 62 · AI for Freedom Tech",
       "source": "YouTube comments on 2026 videos"
+    },
+    {
+      "kind": "guests",
+      "id": "featuring",
+      "act": "Liner notes",
+      "label": "Featuring",
+      "backdrop": "warp",
+      "lead": "Featuring",
+      "trail": "Just some of the people around the table this year.",
+      "guests": [
+        "fips",
+        "mark-suman",
+        "paul-itoi",
+        "piers-cockram",
+        "jarrad-grigg",
+        "shawn-yeager",
+        "anthony",
+        "yo",
+        "kane-leersen",
+        "dpc",
+        "rod-bishop",
+        "skyler-westby",
+        "mitch-catterall",
+        "lincoln-elliot",
+        "glen-mcivor",
+        "brian-foody"
+      ],
+      "source": "Site contributors with 2026 episodes"
+    },
+    {
+      "kind": "guest",
+      "id": "top-guest-3",
+      "act": "Liner notes",
+      "label": "Top guest No. 3",
+      "backdrop": "floaters",
+      "rank": 3,
+      "guest": "paul-itoi",
+      "lead": "Your top guests. At No. 3…",
+      "source": "YouTube watch time of their episode"
+    },
+    {
+      "kind": "guest",
+      "id": "top-guest-2",
+      "act": "Liner notes",
+      "label": "Top guest No. 2",
+      "backdrop": "ribbon",
+      "rank": 2,
+      "guest": "mark-suman",
+      "lead": "At No. 2…",
+      "source": "YouTube watch time of their episode"
+    },
+    {
+      "kind": "guest",
+      "id": "top-guest-1",
+      "act": "Liner notes",
+      "label": "Top guest No. 1",
+      "backdrop": "floaters",
+      "rank": 1,
+      "guest": "fips",
+      "lead": "And the guest you watched most…",
+      "source": "YouTube watch time of their episode"
+    }
+  ],
+  "guests": [
+    {
+      "id": "fips",
+      "name": "FIPS",
+      "role": "Guest, episode 72",
+      "episode": 72,
+      "title": "The Internet We Deserve",
+      "avatar": "/images/intelligence-snacks-cassette-transparent.webp",
+      "placeholder": true,
+      "stats": [
+        {
+          "label": "Episode",
+          "value": "72"
+        },
+        {
+          "label": "Watch time",
+          "value": "No. 1"
+        }
+      ]
+    },
+    {
+      "id": "mark-suman",
+      "name": "Mark Suman",
+      "role": "Co-founder and CEO, Maple",
+      "episode": 57,
+      "title": "Personal AI You Can Trust",
+      "avatar": "/rewind/people/mark-suman.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "30%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "privacy"
+        }
+      ]
+    },
+    {
+      "id": "paul-itoi",
+      "name": "Paul Itoi",
+      "role": "Co-founder and CEO, Stakwork",
+      "episode": 71,
+      "title": "The AI Industry is Wrong",
+      "avatar": "/rewind/people/paul-itoi.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "68%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "marketplaces"
+        }
+      ]
+    },
+    {
+      "id": "piers-cockram",
+      "name": "Piers Cockram",
+      "role": "Founder, mineracks",
+      "episode": 69,
+      "title": "AI Agent Economies",
+      "avatar": "/rewind/people/piers-cockram.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "49%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "fiat"
+        }
+      ]
+    },
+    {
+      "id": "jarrad-grigg",
+      "name": "Jarrad Grigg",
+      "role": "Founder, OVRFLO",
+      "episode": 82,
+      "title": "The Slop Horizon",
+      "avatar": "/rewind/people/jarrad-grigg.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "53%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "proof"
+        }
+      ]
+    },
+    {
+      "id": "shawn-yeager",
+      "name": "Shawn Yeager",
+      "role": "Founder, Upshift",
+      "episode": 58,
+      "title": "The Future of Professional Services",
+      "avatar": "/rewind/people/shawn-yeager.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "48%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "compliance"
+        }
+      ]
+    },
+    {
+      "id": "anthony",
+      "name": "Anthony",
+      "role": "Bitcoin researcher and open-source builder",
+      "episode": 60,
+      "title": "Models or Harnesses",
+      "avatar": "/rewind/people/anthony.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "43%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "reasoning"
+        }
+      ]
+    },
+    {
+      "id": "yo",
+      "name": "Yo",
+      "role": "Builder, Sovereign Engineering",
+      "episode": 62,
+      "title": "AI for Freedom Tech",
+      "avatar": "/rewind/people/yo.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "46%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "programmer"
+        }
+      ]
+    },
+    {
+      "id": "kane-leersen",
+      "name": "Kane Leersen",
+      "role": "Regional Prosperity",
+      "episode": 63,
+      "title": "AI Is Great for Small Business",
+      "avatar": "/rewind/people/kane-leersen.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "63%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "succession"
+        }
+      ]
+    },
+    {
+      "id": "dpc",
+      "name": "dpc",
+      "role": "Software engineer and open-source contributor",
+      "episode": 64,
+      "title": "Vibe Coding with Power Tools",
+      "avatar": "/rewind/people/dpc.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "61%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "woodworking"
+        }
+      ]
+    },
+    {
+      "id": "rod-bishop",
+      "name": "Rod Bishop",
+      "role": "Founder, Shosho",
+      "episode": 68,
+      "title": "One-Person Startups",
+      "avatar": "/rewind/people/rod-bishop.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "56%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "e-commerce"
+        }
+      ]
+    },
+    {
+      "id": "skyler-westby",
+      "name": "Skyler Westby",
+      "role": "Founder, Finite Computer",
+      "episode": 76,
+      "title": "Humanmaxxing",
+      "avatar": "/rewind/people/skyler-westby.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "56%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "taste"
+        }
+      ]
+    },
+    {
+      "id": "mitch-catterall",
+      "name": "Dr. Mitch Catterall",
+      "role": "Managing Partner, Unveil",
+      "episode": 80,
+      "title": "Rise of the Microbusinesses",
+      "avatar": "/rewind/people/mitch-catterall.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "74%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "ethical"
+        }
+      ]
+    },
+    {
+      "id": "lincoln-elliot",
+      "name": "Lincoln Elliot",
+      "role": "Founder, Lexcen Consulting",
+      "episode": 81,
+      "title": "The Moat Is Community",
+      "avatar": "/rewind/people/lincoln-elliot.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "63%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "consultants"
+        }
+      ]
+    },
+    {
+      "id": "glen-mcivor",
+      "name": "Glen McIvor",
+      "role": "Founder and CEO, Safer",
+      "episode": 83,
+      "title": "Why Pay for Software?",
+      "avatar": "/rewind/people/glen-mcivor.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "57%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "niche"
+        }
+      ]
+    },
+    {
+      "id": "brian-foody",
+      "name": "Brian Foody",
+      "role": "Founder and CEO, VerticalAI",
+      "episode": 84,
+      "title": "AI and Human Attention",
+      "avatar": "/rewind/people/brian-foody.webp",
+      "stats": [
+        {
+          "label": "Share of the mic",
+          "value": "41%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "Shenzhen"
+        }
+      ]
     }
   ]
 }

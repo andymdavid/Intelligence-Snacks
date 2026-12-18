@@ -1,12 +1,22 @@
 ---
 // One screen of the story. Elements marked data-in arrive in sequence: data-at is ms after the screen lands.
 import VoxelNumber from './VoxelNumber.astro';
+import GuestCard from './GuestCard.astro';
 // Each screen's source and period stay in the data file for checking; they aren't shown on screen.
-import { pad, type RewindScreen } from '@/lib/rewind-data';
+import { pad, guestById, type RewindScreen } from '@/lib/rewind-data';
 
 interface Props { screen: RewindScreen; number: number }
 const { screen, number } = Astro.props;
 const headingId = `rw-heading-${screen.id}`;
+// Deterministic scatter for the guest spread: a loose grid with a little jitter and tilt.
+const scatter = (index: number, count: number) => {
+  const cols = 6;
+  const rows = Math.ceil(count / cols);
+  const col = index % cols;
+  const row = Math.floor(index / cols);
+  const jitter = (n: number) => (Math.sin(index * 12.9898 + n * 78.233) * 43758.5453) % 1;
+  return `--x:${((col + 0.5) / cols) * 100 + jitter(1) * 3}%;--y:${((row + 0.5) / rows) * 100 + jitter(2) * 5}%;--r:${jitter(3) * 12}deg`;
+};
 ---
 
 <section
@@ -261,6 +271,68 @@ const headingId = `rw-heading-${screen.id}`;
       </div>
     </div>
   )}
+
+  {screen.kind === 'takes' && (
+    <div class="rw-stack rw-stack--takes">
+      <h2 class="rw-eyebrow rw-eyebrow--ink" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
+      <ol class="rw-takes">
+        {screen.takes.map((take, index) => (
+          <li class="rw-take" data-in="slot" data-at={700 + index * 2000}>
+            <img src={take.avatar} alt="" width="96" height="96" />
+            <blockquote><p>{take.quote}</p><cite>{take.speaker} · Episode {take.episode}</cite></blockquote>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {screen.kind === 'topics' && (
+    <div class="rw-stack rw-stack--list">
+      <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
+      <ol class="rw-topics">
+        {screen.topics.map((topic, index) => (
+          <li class="rw-topic" data-in="slot" data-at={700 + index * 550} style={`--topic:${topic.colour};--share:${topic.ideas / screen.topics[0]!.ideas}`}>
+            <span class="rw-track-rank">{pad(index + 1)}</span>
+            <span class="rw-topic-name">{topic.name}</span>
+            <span class="rw-topic-bar" data-in="bar" data-at={800 + index * 550}></span>
+          </li>
+        ))}
+      </ol>
+      {screen.note && <p class="rw-note rw-note--left" data-in="type" data-at={1000 + screen.topics.length * 550}>{screen.note}</p>}
+    </div>
+  )}
+
+  {screen.kind === 'guests' && (
+    <div class="rw-spread">
+      <div class="rw-spread-cards" aria-hidden="true">
+        {screen.guests.map((id, index) => (
+          <div class="rw-spread-slot" style={scatter(index, screen.guests.length)} data-in="deal" data-at={400 + index * 160}>
+            <GuestCard guest={guestById(id)} />
+          </div>
+        ))}
+      </div>
+      <div class="rw-spread-title">
+        <h2 class="rw-lead rw-lead--hero" id={headingId} data-in="rise" data-at={600 + screen.guests.length * 160}>{screen.lead}</h2>
+        <p class="rw-trail" data-in="rise" data-at={1100 + screen.guests.length * 160}>{screen.trail}</p>
+      </div>
+      <ul class="rw-sr">{screen.guests.map((id) => <li>{guestById(id).name}, episode {guestById(id).episode}</li>)}</ul>
+    </div>
+  )}
+
+  {screen.kind === 'guest' && (() => {
+    const guest = guestById(screen.guest);
+    return (
+      <div class="rw-feature">
+        <div class="rw-feature-card" data-in="deal" data-at="500"><GuestCard guest={guest} rank={screen.rank} size="large" /></div>
+        <div class="rw-feature-copy">
+          <p class="rw-one-lead" data-in="rise" data-at="200">{screen.lead}</p>
+          <h2 class="rw-one-title" id={headingId} data-in="rise" data-at="1300">{guest.name}</h2>
+          <p class="rw-feature-role" data-in="rise" data-at="1700">{guest.role}</p>
+          <p class="rw-one-meta" data-in="type" data-at="2100">Episode {guest.episode} · {guest.title}</p>
+        </div>
+      </div>
+    );
+  })()}
 
   {screen.kind === 'flip' && (
     <div class="rw-stack">

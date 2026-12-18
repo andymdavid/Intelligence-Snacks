@@ -226,6 +226,16 @@ export function initRewind(root: HTMLElement) {
       element.style.opacity = '1';
       void typeInto(element, element.dataset.text ?? '', id, TYPE_MS);
     },
+    // A card dealt onto the table: flies up from below with a spin and settles.
+    deal: (element) => {
+      animateIn(element, [
+        { opacity: 0, transform: 'translateY(60vh) rotate(-25deg) scale(.8)' },
+        { opacity: 1, transform: 'translateY(-2%) rotate(2deg) scale(1.02)', offset: 0.75 },
+        { opacity: 1, transform: 'none' },
+      ], 700);
+      if (soundOn) sound?.click();
+    },
+    bar: (element) => animateIn(element, [{ opacity: 1, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)' }], 900),
     // A rubber stamp: drops in big, lands with a thud.
     stamp: (element) => {
       animateIn(element, [{ opacity: 0, transform: 'scale(2.4) rotate(6deg)' }, { opacity: 1, transform: 'scale(.94)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 320);
