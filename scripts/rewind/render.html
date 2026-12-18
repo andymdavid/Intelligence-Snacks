@@ -1,0 +1,310 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<script type="module">
+// Offline renderer for Rewind assets. Driven by scripts/rewind/render-assets.mjs;
+// nothing here ships to the browser.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const params = new URLSearchParams(location.search);
+const mode = params.get('mode');
+const W = Number(params.get('w'));
+const H = Number(params.get('h'));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const ease = {
+  outBack: (t, s = 1.7) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2),
+  outCubic: (t) => 1 - Math.pow(1 - t, 3),
+};
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+// Deterministic random so re-renders match.
+const rng = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+// ---------- Voxel glyphs ----------
+
+async function glyphCells(char) {
+  const font = new FontFace('Jersey15', 'url(/public/fonts/jersey-15-latin-400-normal.woff2)');
+  await font.load();
+  document.fonts.add(font);
+  const size = 400;
+  const c = document.createElement('canvas');
+  c.width = 600; c.height = 600;
+  const x = c.getContext('2d');
+  x.font = `${size}px Jersey15`;
+  x.fillStyle = '#000';
+  x.fillText(char, 60, 460);
+  const d = x.getImageData(0, 0, 600, 600).data;
+  const on = (i, j) => d[(j * 600 + i) * 4 + 3] > 128;
+
+  // Jersey 15 is drawn on a pixel grid; recover the grid unit from run lengths.
+  const runs = [];
+  let minX = 600, minY = 600, maxX = 0, maxY = 0;
+  for (let j = 0; j < 600; j++) {
+    let run = 0;
+    for (let i = 0; i < 600; i++) {
+      if (on(i, j)) { run++; minX = Math.min(minX, i); maxX = Math.max(maxX, i); minY = Math.min(minY, j); maxY = Math.max(maxY, j); }
+      else if (run) { runs.push(run); run = 0; }
+    }
+  }
+  let unit = 0, best = Infinity;
+  for (let u = size * 0.03; u <= size * 0.045; u += 0.01) {
+    const err = runs.reduce((sum, r) => { const k = r / u; return sum + Math.abs(k - Math.round(k)) * (Math.round(k) ? 1 : 10); }, 0);
+    if (err < best) { best = err; unit = u; }
+  }
+  const cols = Math.round((maxX - minX + 1) / unit);
+  const rows = Math.round((maxY - minY + 1) / unit);
+  const cells = [];
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    const px = Math.round(minX + (q + 0.5) * unit);
+    const py = Math.round(minY + (r + 0.5) * unit);
+    if (on(px, py)) cells.push({ q, r });
+  }
+  // Row offset from the baseline keeps commas and digits on one line.
+  const top = Math.round((minY - 460) / unit);
+  return { cells, cols, rows, top, unitRatio: unit / size };
+}
+
+const CREAM = new THREE.Color('#f5f4ef');
+const SIGNAL = new THREE.Color('#fc2f04');
+
+async function setupGlyph(char) {
+  const { cells, cols, rows, top } = await glyphCells(char);
+  const scene = new THREE.Scene();
+  // Fixed vertical framing shared by every glyph so digits line up side by side.
+  const GRID_ROWS = Number(params.get('gridRows'));
+  const camera = new THREE.PerspectiveCamera(16, W / H, 1, 400);
+  const dist = (GRID_ROWS * 1.62) / (2 * Math.tan(THREE.MathUtils.degToRad(8)));
+  camera.position.set(0, 0, dist);
+
+  scene.add(new THREE.HemisphereLight('#fff4ea', '#3a1d14', 1.1));
+  const key = new THREE.DirectionalLight('#fff3e6', 2.6);
+  key.position.set(-6, 9, 10);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(SIGNAL, 3.2);
+  rim.position.set(9, -3, -2);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight('#9fc4ff', 0.35);
+  fill.position.set(4, 2, 8);
+  scene.add(fill);
+
+  const DEPTH = 3;
+  const geometry = new RoundedBoxGeometry(0.96, 0.96, 0.96, 2, 0.12);
+  const material = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.0 });
+  const count = cells.length * DEPTH;
+  const mesh = new THREE.InstancedMesh(geometry, material, count);
+  const group = new THREE.Group();
+  group.add(mesh);
+  group.rotation.set(THREE.MathUtils.degToRad(-11), THREE.MathUtils.degToRad(-21), 0);
+  scene.add(group);
+
+  const random = rng(char.charCodeAt(0) * 977 + 13);
+  const cubes = [];
+  for (const { q, r } of cells) for (let z = 0; z < DEPTH; z++) {
+    const target = new THREE.Vector3(q - (cols - 1) / 2, GRID_ROWS / 2 - (r + top + GRID_ROWS) - 0.5, -z);
+    // Cubes arrive in a wave from the bottom-left, flying in from behind with a spin.
+    const delay = ((q / cols) * 0.35 + ((rows - r) / rows) * 0.25) + random() * 0.12;
+    cubes.push({
+      target,
+      delay,
+      from: new THREE.Vector3(target.x + (random() - 0.5) * 6, target.y - 3 - random() * 5, target.z - 14 - random() * 10),
+      spin: new THREE.Euler((random() - 0.5) * 6, (random() - 0.5) * 6, (random() - 0.5) * 3),
+    });
+    // Voxel-art tint variation, front face cream, back layer a touch warmer.
+    const tint = CREAM.clone().lerp(new THREE.Color('#ffd9c4'), z ? 0.35 : random() * 0.12);
+    tint.multiplyScalar(0.92 + random() * 0.08);
+    mesh.setColorAt(cubes.length - 1, tint);
+  }
+  mesh.instanceColor.needsUpdate = true;
+
+  const dummy = new THREE.Object3D();
+  const DURATION = 0.62; // portion of the clip each cube spends travelling
+  window.renderFrame = (t) => {
+    cubes.forEach((cube, i) => {
+      const k = clamp01((t - cube.delay * (1 - DURATION) / 0.72) / DURATION);
+      const p = ease.outBack(k, 1.3);
+      dummy.position.lerpVectors(cube.from, cube.target, p);
+      const s = clamp01(k * 2.2);
+      dummy.scale.setScalar(s);
+      const spin = 1 - ease.outCubic(k);
+      dummy.rotation.set(cube.spin.x * spin, cube.spin.y * spin, cube.spin.z * spin);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    renderer.render(scene, camera);
+  };
+  return { cols, rows };
+}
+
+// ---------- Tape ribbon loop ----------
+
+const ribbonVertex = /* glsl */`
+  uniform float uTime;
+  uniform float uPhase;
+  uniform vec3 uA; uniform vec3 uB; uniform vec3 uC; uniform vec3 uD;
+  uniform float uWidth;
+  uniform float uTwist;
+  varying vec3 vNormal;
+  varying vec3 vView;
+  varying float vAlong;
+  varying float vAcross;
+  varying float vFacing;
+  const float TAU = 6.28318530718;
+
+  vec3 path(float s) {
+    // Cubic Bezier through four control points that breathe on a loop.
+    float w = TAU * uTime + uPhase;
+    vec3 a = uA + vec3(sin(w) * 0.6, cos(w * 1.0) * 0.4, 0.0);
+    vec3 b = uB + vec3(cos(w + 1.3) * 1.4, sin(w + 0.7) * 1.1, sin(w) * 0.8);
+    vec3 c = uC + vec3(sin(w + 2.1) * 1.3, cos(w + 2.6) * 1.2, cos(w) * 0.8);
+    vec3 d = uD + vec3(cos(w + 0.4) * 0.6, sin(w + 1.9) * 0.4, 0.0);
+    float u = 1.0 - s;
+    return u*u*u*a + 3.0*u*u*s*b + 3.0*u*s*s*c + s*s*s*d;
+  }
+
+  void main() {
+    float s = uv.x;
+    float across = uv.y - 0.5;
+    vec3 p = path(s);
+    vec3 tangent = normalize(path(min(s + 0.002, 1.0)) - path(max(s - 0.002, 0.0)));
+    vec3 side0 = normalize(cross(tangent, vec3(0.0, 0.0, 1.0)));
+    vec3 up0 = normalize(cross(side0, tangent));
+    // The tape twists along its length and the twist travels with time.
+    float angle = uTwist * s * TAU + sin(TAU * uTime + uPhase + s * 4.0) * 0.9;
+    vec3 side = side0 * cos(angle) + up0 * sin(angle);
+    vec3 normal = normalize(cross(side, tangent));
+    vec3 world = p + side * across * uWidth;
+    vNormal = normal;
+    vec4 mv = modelViewMatrix * vec4(world, 1.0);
+    vView = normalize(-mv.xyz);
+    vAlong = s;
+    vAcross = across;
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
+const ribbonFragment = /* glsl */`
+  uniform float uTime;
+  uniform float uPhase;
+  uniform float uHue;
+  varying vec3 vNormal;
+  varying vec3 vView;
+  varying float vAlong;
+  varying float vAcross;
+  const float TAU = 6.28318530718;
+
+  // Thin-film sheen: signal orange and amber most of the time, cool cyan/violet only at grazing angles.
+  vec3 film(float x) {
+    vec3 signal = vec3(0.988, 0.184, 0.016);
+    vec3 amber = vec3(1.0, 0.55, 0.25);
+    vec3 cream = vec3(0.96, 0.95, 0.92);
+    vec3 cyan  = vec3(0.45, 0.85, 0.95);
+    vec3 violet= vec3(0.62, 0.55, 1.0);
+    x = fract(x);
+    if (x < 0.35) return mix(signal, amber, x / 0.35);
+    if (x < 0.55) return mix(amber, cream, (x - 0.35) / 0.2);
+    if (x < 0.72) return mix(cream, cyan, (x - 0.55) / 0.17);
+    if (x < 0.86) return mix(cyan, violet, (x - 0.72) / 0.14);
+    return mix(violet, signal, (x - 0.86) / 0.14);
+  }
+
+  void main() {
+    vec3 n = normalize(vNormal);
+    float facing = dot(n, vView);
+    float nv = abs(facing);
+    // Back of the tape is glossy; the oxide side is matte brown.
+    bool glossy = facing > 0.0;
+    vec3 oxide = vec3(0.16, 0.08, 0.05);
+    vec3 light = normalize(vec3(-0.4, 0.6, 0.7));
+    vec3 h = normalize(light + vView);
+    float spec = pow(max(dot(n * sign(facing), h), 0.0), glossy ? 24.0 : 6.0);
+    float fres = pow(1.0 - nv, 2.2);
+    vec3 sheen = film(uHue + nv * 0.9 + vAlong * 0.6 + sin(TAU * uTime + uPhase) * 0.08);
+    vec3 col = oxide * (0.35 + 0.65 * nv);
+    col += sheen * (glossy ? (spec * 1.6 + fres * 1.1) : (spec * 0.35 + fres * 0.5));
+    col += vec3(0.988, 0.184, 0.016) * fres * 0.45;
+    // Fade tape ends so strands never show a cut edge.
+    float endFade = smoothstep(0.0, 0.08, vAlong) * smoothstep(1.0, 0.92, vAlong);
+    float edge = smoothstep(0.5, 0.42, abs(vAcross));
+    float alpha = endFade * edge;
+    gl_FragColor = vec4(col * alpha, alpha);
+  }
+`;
+
+function setupRibbons() {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+  camera.position.set(0, 0, 14);
+  const geometry = new THREE.PlaneGeometry(1, 1, 400, 8);
+  // PlaneGeometry uv.x runs along the strip, uv.y across it.
+
+  // Lay strands out in frame units (-1..1) so both orientations get the same composition:
+  // bundles of tape sweep in from the top-left and bottom-right, leaving the centre for type.
+  const halfH = 14 * Math.tan(THREE.MathUtils.degToRad(20));
+  const halfW = halfH * (W / H);
+  const scale = Math.min(halfW, halfH);
+  const v = (x, y, z) => new THREE.Vector3(x * halfW, y * halfH, z);
+  const corner = (flip, hueShift, phaseShift) => {
+    const f = flip ? -1 : 1;
+    return [
+      { a: v(-1.25 * f, 0.15 * f, 1), b: v(-0.75 * f, 1.05 * f, 3), c: v(-0.55 * f, 0.55 * f, 3), d: v(0.05 * f, 1.35 * f, 0), width: 0.95 * scale, twist: 0.9, hue: 0.0 + hueShift, phase: 0.0 + phaseShift },
+      { a: v(-1.3 * f, 0.55 * f, -1), b: v(-0.95 * f, 0.25 * f, 1), c: v(-0.45 * f, 1.1 * f, 1), d: v(-0.2 * f, 1.4 * f, -2), width: 0.32 * scale, twist: 1.6, hue: 0.45 + hueShift, phase: 1.7 + phaseShift },
+      { a: v(-1.3 * f, -0.2 * f, -3), b: v(-0.8 * f, 0.6 * f, -1), c: v(-0.2 * f, 0.9 * f, -2), d: v(0.4 * f, 1.4 * f, -4), width: 0.22 * scale, twist: 2.1, hue: 0.7 + hueShift, phase: 3.3 + phaseShift },
+    ];
+  };
+  const strands = [...corner(false, 0, 0), ...corner(true, 0.2, 2.4)];
+  const materials = strands.map((s) => {
+    const m = new THREE.ShaderMaterial({
+      vertexShader: ribbonVertex,
+      fragmentShader: ribbonFragment,
+      side: THREE.DoubleSide,
+      transparent: true,
+      premultipliedAlpha: true,
+      blending: THREE.CustomBlending,
+      blendSrc: THREE.OneFactor,
+      blendDst: THREE.OneMinusSrcAlphaFactor,
+      depthWrite: false,
+      uniforms: {
+        uTime: { value: 0 }, uPhase: { value: s.phase }, uHue: { value: s.hue },
+        uA: { value: s.a }, uB: { value: s.b }, uC: { value: s.c }, uD: { value: s.d },
+        uWidth: { value: s.width }, uTwist: { value: s.twist },
+      },
+    });
+    const mesh = new THREE.Mesh(geometry, m);
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+    return m;
+  });
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setClearColor(new THREE.Color('#0b1017'), 1);
+  window.renderFrame = (t) => {
+    for (const m of materials) m.uniforms.uTime.value = t;
+    renderer.render(scene, camera);
+  };
+}
+
+if (mode === 'glyph') window.setupInfo = await setupGlyph(params.get('char'));
+else if (mode === 'cells') window.setupInfo = await glyphCells(params.get('char'));
+else setupRibbons();
+window.ready = true;
+</script>
+</body>
+</html>
