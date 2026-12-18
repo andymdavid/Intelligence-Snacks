@@ -138,7 +138,7 @@ const headingId = `rw-heading-${screen.id}`;
           <div class="rw-tv-nosignal"><span>No signal</span><small>Clip goes here</small></div>
         )}
         <div class="rw-tv-scan"></div>
-        <p class="rw-tv-osd" aria-hidden="true">▶ Play <span data-osd>0:00:00</span></p>
+        <p class="rw-tv-osd" aria-hidden="true"><span class="rw-osd-play">▶ Play</span><span class="rw-osd-pause">❚❚ Pause</span> <span data-osd>0:00:00</span></p>
         <p class="rw-tv-live" aria-hidden="true">Live</p>
         {screen.clip && (
           <button class="rw-tv-sound" type="button" data-sound-nudge>

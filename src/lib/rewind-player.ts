@@ -238,7 +238,7 @@ export function initRewind(root: HTMLElement) {
         liveClip = video;
         video.muted = !soundOn;
         video.currentTime = 0;
-        void video.play().catch(() => {});
+        if (!paused) void video.play().catch(() => {});
       }
       const start = performance.now();
       const tick = () => {
@@ -347,6 +347,8 @@ export function initRewind(root: HTMLElement) {
 
   const setPaused = (value: boolean) => {
     paused = value;
+    root.classList.toggle('is-paused', paused);
+    if (liveClip && !liveClip.ended) { if (paused) liveClip.pause(); else void liveClip.play().catch(() => {}); }
     if (!progress) return;
     if (paused) { progress.pause(); tape.style.setProperty('--spin', 'paused'); }
     else if (progress.playState === 'paused') { progress.play(); tape.style.setProperty('--spin', 'running'); }
@@ -363,6 +365,9 @@ export function initRewind(root: HTMLElement) {
 
   const show = (screen: HTMLElement, direction: number) => {
     const id = ++run;
+    // Moving on always resumes play.
+    paused = false;
+    root.classList.remove('is-paused');
     screens.forEach((other) => { if (other !== screen) other.hidden = true; });
     reset(screen);
     screen.hidden = false;
@@ -427,22 +432,25 @@ export function initRewind(root: HTMLElement) {
   });
 
   // Tap the right two-thirds to advance, the left third to go back, swipe up or down, hold to pause.
-  let pointer: { x: number; y: number; held: boolean; timer: number } | undefined;
+  // On a clip, tapping the picture pauses and resumes it like any video.
+  let pointer: { x: number; y: number; held: boolean; timer: number; onClip: boolean } | undefined;
   screensLayer.addEventListener('pointerdown', (event) => {
-    if ((event.target as HTMLElement).closest('button, a')) return;
-    const state = { x: event.clientX, y: event.clientY, held: false, timer: 0 };
+    const target = event.target as HTMLElement;
+    if (target.closest('button, a')) return;
+    const state = { x: event.clientX, y: event.clientY, held: false, timer: 0, onClip: Boolean(target.closest('.rw-tv')) };
     state.timer = window.setTimeout(() => { state.held = true; setPaused(true); }, 220);
     pointer = state;
   });
   addEventListener('pointerup', (event: PointerEvent) => {
     if (!pointer) return;
-    const { x, y, held, timer } = pointer;
+    const { x, y, held, timer, onClip } = pointer;
     pointer = undefined;
     clearTimeout(timer);
     const dy = event.clientY - y;
     if (held) setPaused(false);
     if (Math.abs(dy) > 50) { if (dy < 0) next(); else prev(); return; }
     if (held || Math.abs(event.clientX - x) > 30) return;
+    if (onClip) { setPaused(!paused); return; }
     if (x < innerWidth / 3) prev(); else next();
   });
   addEventListener('pointercancel', () => {

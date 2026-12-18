@@ -534,6 +534,9 @@ button { font: inherit; }
 }
 
 .rw-tv-osd { left: var(--gutter); }
+.rw-osd-pause, .rw.is-paused .rw-osd-play { display: none; }
+.rw.is-paused .rw-osd-pause { display: inline; animation: rw-rec 1s steps(1) infinite; }
+.rw-tv { cursor: pointer; }
 .rw-tv-live { right: var(--gutter); display: flex; align-items: center; gap: .3em; }
 .rw-tv-live::before { content: ''; width: .45em; height: .45em; border-radius: 50%; background: var(--signal); animation: rw-rec 1.2s steps(1) infinite; }
 
