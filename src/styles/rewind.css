@@ -632,6 +632,108 @@ button { font: inherit; }
   color: rgba(245, 244, 239, .7);
 }
 
+/* ---------- Word of the year: the word repeats until it fills the screen ---------- */
+
+.rw-wall {
+  position: absolute;
+  inset: -4vh -10vw;
+  display: grid;
+  align-content: center;
+  gap: .1em;
+  overflow: hidden;
+  pointer-events: none;
+  font: 700 clamp(2.5rem, 7.4vh, 5.5rem)/.95 var(--font-display);
+  letter-spacing: -.05em;
+  text-transform: lowercase;
+  /* Clear in the middle so the number reads; full at the edges. */
+  -webkit-mask-image: radial-gradient(ellipse 46% 42% at 50% 50%, transparent 30%, #000 100%);
+  mask-image: radial-gradient(ellipse 46% 42% at 50% 50%, transparent 30%, #000 100%);
+}
+
+.rw-wall-row { white-space: nowrap; color: rgba(245, 244, 239, .06); animation: rw-wall 40s linear infinite; opacity: 0; }
+.rw-wall-row:nth-child(3n) { color: rgba(252, 47, 4, .13); }
+.rw-wall-row.is-reverse { animation-direction: reverse; translate: -20% 0; }
+
+@keyframes rw-wall { to { transform: translateX(-30%); } }
+
+.rw-screen--word .rw-stack { position: relative; }
+.rw-screen--word .rw-headline { text-shadow: 0 0 40px var(--night), 0 0 18px var(--night); }
+
+/* ---------- Big ideas compound: episodes light up as the idea recurs ---------- */
+
+.rw-episodes {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(5px, .7vw, 10px);
+  width: min(820px, 90vw);
+  margin: clamp(.5rem, 2vh, 1.25rem) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rw-episodes li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+  border: 1.5px solid rgba(245, 244, 239, .25);
+  border-radius: 4px;
+  font: 400 clamp(.75rem, 1.2vw, 1.05rem)/1 var(--font-pixel);
+  color: rgba(245, 244, 239, .45);
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.rw-episodes li.is-lit { background: rgba(245, 244, 239, .08); }
+.rw-episodes li.is-on.is-lit { background: var(--signal); border-color: var(--signal); color: #000; transform: translateY(-2px); box-shadow: 0 6px 18px -6px rgba(252, 47, 4, .8); }
+
+.rw-headline--row { display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 2vw, 1.5rem); margin: 0; }
+.rw-voxels--inline { --max-h: 26vh; }
+.rw-headline--row .rw-trail { max-width: 14ch; text-align: left; }
+
+/* ---------- Pete vs Andy: VU meters ---------- */
+
+.rw-versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 6vw, 6rem); width: min(760px, 92vw); margin: clamp(.5rem, 2vh, 1.5rem) 0; }
+.rw-host { display: grid; justify-items: center; gap: .6rem; padding: clamp(.75rem, 2vw, 1.25rem); border-radius: 14px; background: rgba(11, 16, 23, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.rw-host img { width: clamp(56px, 6vw, 84px); height: auto; border-radius: 50%; border: 2px solid var(--cream); }
+.rw-host-name { margin: 0; font: 700 clamp(1.25rem, 2.2vw, 1.75rem)/1 var(--font-display); letter-spacing: -.03em; }
+.rw-meter { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; width: 100%; height: clamp(18px, 3vh, 26px); }
+.rw-meter i { border-radius: 2px; background: rgba(245, 244, 239, .12); transition: background .06s linear; }
+.rw-meter i.is-lit { background: var(--cream); }
+.rw-meter i.is-lit:nth-child(n + 15) { background: var(--signal); }
+.rw-host-share { margin: 0; font: 400 clamp(2.75rem, 6vw, 5rem)/.8 var(--font-pixel); color: var(--cream); }
+.rw-host:first-child .rw-host-share { color: var(--signal); }
+
+/* ---------- Hottest take ---------- */
+
+.rw-stack--quote { width: min(980px, 92vw); justify-items: start; text-align: left; }
+.rw-eyebrow--ink { color: var(--muted); }
+
+.rw-quote { margin: 0; position: relative; }
+.rw-quote::before { content: '“'; position: absolute; left: -.45em; top: -.18em; font: 400 1em/1 var(--font-page-title); color: var(--signal); }
+.rw-quote p { margin: 0; min-height: 2.1em; font: 400 clamp(2.25rem, 6vw, 5.5rem)/1.04 var(--font-page-title); letter-spacing: -.035em; text-wrap: balance; }
+.rw-quote { font-size: clamp(2.25rem, 6vw, 5.5rem); }
+
+.rw-quote-by { display: flex; align-items: center; gap: .75rem; margin: clamp(.5rem, 2vh, 1.25rem) 0 0; font: 400 .875rem/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.rw-quote-by img { width: 48px; height: auto; border-radius: 50%; }
+.rw-quote-by strong { display: block; font: 700 1.25rem/1.1 var(--font-display); letter-spacing: -.02em; text-transform: none; color: var(--type); }
+
+/* ---------- Called it, missed it ---------- */
+
+.rw-predictions { display: grid; gap: clamp(.5rem, 1.6vh, 1rem); margin: 0; padding: 0; list-style: none; }
+.rw-prediction { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: clamp(.75rem, 1.8vh, 1.1rem) clamp(.9rem, 2vw, 1.4rem); border-radius: 12px; background: rgba(11, 16, 23, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-align: left; }
+.rw-prediction p { margin: 0; font: 700 clamp(1.05rem, 2vw, 1.6rem)/1.15 var(--font-display); letter-spacing: -.025em; }
+.rw-prediction small { display: block; margin-top: .35rem; font: 400 .6875rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rw-stamp-mark { flex: none; padding: .35em .6em .25em; border: 3px solid currentColor; border-radius: 6px; font: 400 clamp(1.1rem, 2vw, 1.6rem)/1 var(--font-pixel); text-transform: uppercase; rotate: -8deg; mix-blend-mode: screen; }
+.is-hit .rw-stamp-mark { color: #7be38f; }
+.is-miss .rw-stamp-mark { color: var(--signal); }
+
+/* ---------- Comment of the year ---------- */
+
+.rw-stack--comment { width: min(720px, 92vw); }
+.rw-chat { position: relative; width: 100%; padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1.1rem, 2.8vw, 1.75rem); border-radius: 22px 22px 22px 6px; background: var(--cream); color: #000; text-align: left; box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .8); }
+.rw-chat-author { margin: 0 0 .5rem; font: 500 .8125rem/1 var(--font-mono); letter-spacing: .04em; color: var(--signal); }
+.rw-chat-text { margin: 0; min-height: 2.4em; font: 600 clamp(1.35rem, 3.2vw, 2.4rem)/1.2 var(--font-body); letter-spacing: -.02em; }
+.rw-chat-meta { margin: .75rem 0 0; font: 400 .6875rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(0, 0, 0, .5); }
+
 /* ---------- Flip ---------- */
 
 .rw-side { display: flex; align-items: center; justify-content: center; gap: clamp(.25rem, 1vw, 1rem); }
@@ -797,6 +899,12 @@ button { font: inherit; }
   .rw-tv-osd, .rw-tv-live { top: calc(var(--gutter) + var(--button) + 52px); font-size: 1.5rem; }
   .rw-tv-caption { bottom: calc(var(--gutter) + var(--button) + 150px); }
   .rw-tv-sound { top: calc(var(--gutter) + var(--button) + 100px); }
+  .rw-episodes { grid-template-columns: repeat(8, 1fr); }
+  .rw-voxels--inline { --max-h: 17vh; }
+  .rw-headline--row { flex-direction: column; }
+  .rw-headline--row .rw-trail { text-align: center; }
+  .rw-versus { gap: 1rem; }
+  .rw-wall { font-size: 2.4rem; }
   .rw-tv-credit { font-size: .5625rem; }
 
   /* The studio sits at the bottom, wider than the screen so the hosts frame the table. */
@@ -822,5 +930,5 @@ button { font: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rw-grain, .rw-rec, .rw-glyph, .rw-reel-hub, .rw-studio img, .rw-cta::after, .rw-tv-scan, .rw-tv-nosignal, .rw-tv-ticker span, .rw-tv-sound { animation: none; }
+  .rw-grain, .rw-rec, .rw-glyph, .rw-reel-hub, .rw-studio img, .rw-cta::after, .rw-tv-scan, .rw-tv-nosignal, .rw-tv-ticker span, .rw-tv-sound, .rw-wall-row { animation: none; }
 }

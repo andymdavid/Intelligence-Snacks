@@ -226,6 +226,47 @@ export function initRewind(root: HTMLElement) {
       element.style.opacity = '1';
       void typeInto(element, element.dataset.text ?? '', id, TYPE_MS);
     },
+    // A rubber stamp: drops in big, lands with a thud.
+    stamp: (element) => {
+      animateIn(element, [{ opacity: 0, transform: 'scale(2.4) rotate(6deg)' }, { opacity: 1, transform: 'scale(.94)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 320);
+      if (soundOn) sound?.clunk();
+    },
+    // The word wall fills in row by row behind the number.
+    wall: (element) => {
+      element.style.opacity = '1';
+      [...element.children].forEach((row, i) => (row as HTMLElement).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: i * 140, fill: 'both' }));
+    },
+    // Episodes light up one at a time; the ones where the idea came up flash orange.
+    fill: (element, id) => {
+      animateIn(element, [{ opacity: 0 }, { opacity: 1 }], 300);
+      [...element.children].forEach((cell, i) => setTimeout(() => {
+        if (id !== run) return;
+        cell.classList.add('is-lit');
+        if (soundOn && cell.classList.contains('is-on')) sound?.click();
+      }, 200 + i * 55));
+    },
+    // VU meters bounce like live audio, then settle on each host's share.
+    meters: (element, id) => {
+      animateIn(element, [{ opacity: 0, transform: 'translateY(1rem)' }, { opacity: 1, transform: 'none' }], 500);
+      const hosts = [...element.querySelectorAll<HTMLElement>('[data-share]')];
+      const start = performance.now();
+      const BOUNCE_MS = 1900;
+      const tick = (now: number) => {
+        if (id !== run) return;
+        const t = now - start;
+        for (const host of hosts) {
+          const share = Number(host.dataset.share);
+          const settle = Math.min(1, t / BOUNCE_MS);
+          const live = 0.35 + Math.random() * 0.6;
+          const level = (1 - settle) * live + settle * (share / 100);
+          host.querySelectorAll('i').forEach((cell, i) => cell.classList.toggle('is-lit', i < Math.round(level * 20)));
+          host.querySelector<HTMLElement>('[data-share-value]')!.textContent = String(Math.round(settle < 1 ? level * 100 : share));
+        }
+        if (t < BOUNCE_MS) setTimeout(() => requestAnimationFrame(tick), 70);
+        else if (soundOn) sound?.clunk();
+      };
+      requestAnimationFrame(tick);
+    },
     // Cut to the clip: a flicker on, then the tape plays with captions and the counter running.
     tv: (element, id) => {
       animateIn(element, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0.25, offset: 0.35 }, { opacity: 1 }], 420);
@@ -264,7 +305,7 @@ export function initRewind(root: HTMLElement) {
 
   const reset = (screen: HTMLElement) => {
     screen.querySelectorAll<HTMLElement>('[data-in]').forEach((element) => {
-      element.getAnimations().forEach((animation) => animation.cancel());
+      element.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
       element.style.opacity = '';
       if (element.dataset.in === 'type') element.textContent = reducedMotion ? element.dataset.text ?? '' : '';
       if (element.dataset.in === 'voxels') element.classList.remove('is-settled');
@@ -272,6 +313,7 @@ export function initRewind(root: HTMLElement) {
     screen.querySelectorAll<HTMLElement>('[data-glyph]').forEach((glyph) => setFrame(glyph, reducedMotion ? frames - 1 : 0));
     screen.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => { video.pause(); video.currentTime = 0; });
     screen.querySelectorAll<HTMLElement>('[data-caption]').forEach((caption) => { caption.textContent = ''; });
+    screen.querySelectorAll('.is-lit').forEach((cell) => cell.classList.remove('is-lit'));
   };
 
   const choreograph = (screen: HTMLElement, id: number) => {

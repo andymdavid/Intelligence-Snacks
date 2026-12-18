@@ -21,7 +21,16 @@ export interface ClipScreen extends ScreenBase {
   captions: { at: number; text: string }[]; credit: string;
 }
 
-export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen | PostcardScreen | NumberOneScreen | ClipScreen;
+export interface WordScreen extends ScreenBase { kind: 'word'; word: string; lead: string; value: string; trail: string; note?: string; source: string }
+export interface CompoundScreen extends ScreenBase { kind: 'compound'; lead: string; value: string; trail: string; episodes: { episode: number; on: boolean }[]; source: string }
+export interface VersusScreen extends ScreenBase { kind: 'versus'; lead: string; hosts: { name: string; share: number; avatar: string }[]; trail: string; note?: string; source: string }
+export interface QuoteScreen extends ScreenBase { kind: 'quote'; lead: string; quote: string; speaker: string; avatar: string; episode: number; title: string; source: string }
+
+export interface PredictionsScreen extends ScreenBase { kind: 'predictions'; lead: string; items: { text: string; who: string; hit: boolean }[]; source: string }
+export interface CommentScreen extends ScreenBase { kind: 'comment'; lead: string; comment: string; author: string; video: string; source: string }
+
+export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen | PostcardScreen | NumberOneScreen | ClipScreen
+  | WordScreen | CompoundScreen | VersusScreen | QuoteScreen | PredictionsScreen | CommentScreen;
 
 export interface RewindData { draft: boolean; period: string; totalScreens: number; screens: RewindScreen[] }
 

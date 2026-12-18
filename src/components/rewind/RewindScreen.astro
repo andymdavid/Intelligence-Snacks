@@ -159,6 +159,93 @@ const headingId = `rw-heading-${screen.id}`;
     </div>
   )}
 
+  {screen.kind === 'word' && (
+    <>
+      <div class="rw-wall" aria-hidden="true" data-in="wall" data-at="150">
+        {Array.from({ length: 14 }, (_, row) => (
+          <span class:list={['rw-wall-row', { 'is-reverse': row % 2 }]}>{`${screen.word} `.repeat(24)}</span>
+        ))}
+      </div>
+      <div class="rw-stack">
+        <h2 class="rw-headline" id={headingId}>
+          <span class="rw-lead" data-in="rise" data-at="250">{screen.lead}</span>
+          <VoxelNumber value={screen.value} at={900} />
+          <span class="rw-trail" data-in="rise" data-at="1700">{screen.trail}</span>
+        </h2>
+        {screen.note && <p class="rw-note" data-in="type" data-at="2200">{screen.note}</p>}
+      </div>
+    </>
+  )}
+
+  {screen.kind === 'compound' && (
+    <div class="rw-stack">
+      <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
+      <ol class="rw-episodes" data-in="fill" data-at="700" aria-label={`${screen.value} of ${screen.episodes.length} episodes`}>
+        {screen.episodes.map((item) => <li class:list={{ 'is-on': item.on }}><span>{item.episode}</span></li>)}
+      </ol>
+      <p class="rw-headline rw-headline--row">
+        <VoxelNumber value={screen.value} class="rw-voxels--inline" at={2600} />
+        <span class="rw-trail" data-in="rise" data-at="3300">{screen.trail}</span>
+      </p>
+    </div>
+  )}
+
+  {screen.kind === 'versus' && (
+    <div class="rw-stack">
+      <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
+      <div class="rw-versus" data-in="meters" data-at="700">
+        {screen.hosts.map((person) => (
+          <div class="rw-host" data-share={person.share}>
+            <img src={person.avatar} alt="" width="96" height="96" />
+            <p class="rw-host-name">{person.name}</p>
+            <div class="rw-meter" aria-hidden="true">{Array.from({ length: 20 }, () => <i></i>)}</div>
+            <p class="rw-host-share"><span data-share-value>{person.share}</span>%</p>
+          </div>
+        ))}
+      </div>
+      <p class="rw-trail" data-in="rise" data-at="3300">{screen.trail}</p>
+      {screen.note && <p class="rw-note" data-in="type" data-at="3900">{screen.note}</p>}
+    </div>
+  )}
+
+  {screen.kind === 'quote' && (
+    <div class="rw-stack rw-stack--quote">
+      <p class="rw-eyebrow rw-eyebrow--ink" data-in="rise" data-at="200">{screen.lead}</p>
+      <blockquote class="rw-quote" id={headingId}>
+        <p data-in="type" data-at="800">{screen.quote}</p>
+      </blockquote>
+      <p class="rw-quote-by" data-in="rise" data-at="2600">
+        <img src={screen.avatar} alt="" width="96" height="96" />
+        <span><strong>{screen.speaker}</strong> Episode {screen.episode} · {screen.title}</span>
+      </p>
+    </div>
+  )}
+
+    {screen.kind === 'predictions' && (
+    <div class="rw-stack rw-stack--list">
+      <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
+      <ol class="rw-predictions">
+        {screen.items.map((item, index) => (
+          <li class:list={['rw-prediction', item.hit ? 'is-hit' : 'is-miss']} data-in="slot" data-at={900 + index * 1500}>
+            <p>{item.text}<small>{item.who}</small></p>
+            <span class="rw-stamp-mark" data-in="stamp" data-at={1600 + index * 1500}>{item.hit ? 'Called it' : 'Missed it'}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {screen.kind === 'comment' && (
+    <div class="rw-stack rw-stack--comment">
+      <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
+      <div class="rw-chat" data-in="pop" data-at="800">
+        <p class="rw-chat-author">{screen.author}</p>
+        <p class="rw-chat-text" data-in="type" data-at="1300">{screen.comment}</p>
+        <p class="rw-chat-meta">on {screen.video}</p>
+      </div>
+    </div>
+  )}
+
   {screen.kind === 'flip' && (
     <div class="rw-stack">
       <h2 class="rw-headline" id={headingId}>

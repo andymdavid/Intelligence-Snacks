@@ -248,6 +248,228 @@
       "eyebrow": "Side",
       "value": "B",
       "trail": "The ideas."
+    },
+    {
+      "kind": "word",
+      "id": "word-of-the-year",
+      "act": "Side B",
+      "label": "Word of the year",
+      "backdrop": "ribbon",
+      "word": "agent",
+      "lead": "This year we said “agent”",
+      "value": "912",
+      "trail": "times.",
+      "note": "And that's only the episodes we transcribed.",
+      "source": "Transcripts of episodes 53 to 84"
+    },
+    {
+      "kind": "compound",
+      "id": "big-ideas-compound",
+      "act": "Side B",
+      "label": "Big ideas compound",
+      "backdrop": "reel",
+      "lead": "One idea kept coming back.",
+      "value": "25",
+      "trail": "of our last 29 episodes came back to agents.",
+      "episodes": [
+        {
+          "episode": 53,
+          "on": true
+        },
+        {
+          "episode": 57,
+          "on": true
+        },
+        {
+          "episode": 58,
+          "on": true
+        },
+        {
+          "episode": 59,
+          "on": false
+        },
+        {
+          "episode": 60,
+          "on": true
+        },
+        {
+          "episode": 61,
+          "on": true
+        },
+        {
+          "episode": 62,
+          "on": true
+        },
+        {
+          "episode": 63,
+          "on": false
+        },
+        {
+          "episode": 64,
+          "on": true
+        },
+        {
+          "episode": 65,
+          "on": true
+        },
+        {
+          "episode": 66,
+          "on": true
+        },
+        {
+          "episode": 67,
+          "on": true
+        },
+        {
+          "episode": 68,
+          "on": true
+        },
+        {
+          "episode": 69,
+          "on": true
+        },
+        {
+          "episode": 70,
+          "on": true
+        },
+        {
+          "episode": 71,
+          "on": true
+        },
+        {
+          "episode": 72,
+          "on": true
+        },
+        {
+          "episode": 73,
+          "on": true
+        },
+        {
+          "episode": 74,
+          "on": true
+        },
+        {
+          "episode": 75,
+          "on": true
+        },
+        {
+          "episode": 76,
+          "on": true
+        },
+        {
+          "episode": 77,
+          "on": true
+        },
+        {
+          "episode": 78,
+          "on": true
+        },
+        {
+          "episode": 79,
+          "on": true
+        },
+        {
+          "episode": 80,
+          "on": true
+        },
+        {
+          "episode": 81,
+          "on": false
+        },
+        {
+          "episode": 82,
+          "on": true
+        },
+        {
+          "episode": 83,
+          "on": false
+        },
+        {
+          "episode": 84,
+          "on": true
+        }
+      ],
+      "source": "Transcripts of episodes 53 to 84, five or more mentions"
+    },
+    {
+      "kind": "versus",
+      "id": "pete-vs-andy",
+      "act": "Side B",
+      "label": "Pete vs Andy",
+      "backdrop": "studio-close",
+      "lead": "Who did the talking?",
+      "hosts": [
+        {
+          "name": "Pete",
+          "share": 66,
+          "avatar": "/rewind/people/pete.webp"
+        },
+        {
+          "name": "Andy",
+          "share": 34,
+          "avatar": "/rewind/people/andy.webp"
+        }
+      ],
+      "trail": "Andy disputes this.",
+      "note": "Andy out-talked Pete exactly once. Episode 74.",
+      "source": "Words spoken by each host across the transcripts, excluding episode 72"
+    },
+    {
+      "kind": "quote",
+      "id": "hottest-take",
+      "act": "Side B",
+      "label": "Hottest take",
+      "backdrop": "paper",
+      "lead": "Hottest take of the year",
+      "quote": "SaaS isn't dead, but… I think VC SaaS is dead.",
+      "speaker": "Andy",
+      "avatar": "/rewind/people/andy.webp",
+      "episode": 82,
+      "title": "The Slop Horizon",
+      "source": "Episode 82 transcript"
+    },
+    {
+      "kind": "predictions",
+      "id": "called-it",
+      "act": "Side B",
+      "label": "Called it, missed it",
+      "backdrop": "ribbon",
+      "lead": "Last Christmas we made some predictions.",
+      "items": [
+        {
+          "text": "Agents leave the terminal and run in the background on your own computer.",
+          "who": "Pete",
+          "hit": true
+        },
+        {
+          "text": "Fast beats big: chips built just for running AI.",
+          "who": "Pete",
+          "hit": true
+        },
+        {
+          "text": "No AGI in 2026.",
+          "who": "Andy",
+          "hit": true
+        },
+        {
+          "text": "People should start using coding agents. They won't.",
+          "who": "Pete",
+          "hit": false
+        }
+      ],
+      "source": "Episode 37, AI Predictions for 2026, recorded December 2025"
+    },
+    {
+      "kind": "comment",
+      "id": "comment-of-the-year",
+      "act": "Side B",
+      "label": "Comment of the year",
+      "backdrop": "floaters",
+      "lead": "Comment of the year",
+      "comment": "I hate listening to this podcast, but it's only because I wish I could spend all day coding with AI.",
+      "author": "@domebuilder",
+      "video": "Good Stuff 62 · AI for Freedom Tech",
+      "source": "YouTube comments on 2026 videos"
     }
   ]
 }
