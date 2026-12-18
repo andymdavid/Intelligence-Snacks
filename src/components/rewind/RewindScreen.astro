@@ -1,0 +1,100 @@
+---
+// One screen of the story. Elements marked data-in arrive in sequence: data-at is ms after the screen lands.
+import VoxelNumber from './VoxelNumber.astro';
+import { sourceLine, tapeKilometres, pad, type RewindScreen } from '@/lib/rewind-data';
+
+interface Props { screen: RewindScreen; number: number }
+const { screen, number } = Astro.props;
+const headingId = `rw-heading-${screen.id}`;
+---
+
+<section
+  class:list={['rw-screen', `rw-screen--${screen.kind}`]}
+  data-screen={number}
+  data-id={screen.id}
+  data-backdrop={screen.backdrop}
+  aria-labelledby={headingId}
+  hidden
+>
+  {screen.kind === 'intro' && (
+    <div class="rw-stack rw-stack--upper">
+      <p class="rw-eyebrow" data-in="rise" data-at="200">{screen.eyebrow}</p>
+      <h1 class="rw-headline" id={headingId}>
+        <span class="rw-lead rw-lead--hero" data-in="rise" data-at="380">{screen.lead}</span>
+        <VoxelNumber value={screen.value} class="rw-voxels--hero" at={620} />
+      </h1>
+      <button class="rw-cta" type="button" data-play data-in="pop" data-at="1700">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+        {screen.cta}
+      </button>
+    </div>
+  )}
+
+  {screen.kind === 'stat' && (
+    <div class="rw-stack">
+      <h2 class="rw-headline" id={headingId}>
+        <span class="rw-lead" data-in="rise" data-at="250">{screen.lead}</span>
+        <VoxelNumber value={screen.value} at={560} />
+        <span class="rw-trail" data-in="rise" data-at="1350">{screen.trail}</span>
+      </h2>
+      {screen.tapeHours !== undefined && (
+        <p class="rw-note" data-in="type" data-at="1800">That's {tapeKilometres(screen.tapeHours).toFixed(1)} km of cassette tape, end to end.</p>
+      )}
+      {screen.note && <p class="rw-note" data-in="type" data-at="1800">{screen.note}</p>}
+      <p class="rw-source" data-in="rise" data-at="2100">{sourceLine(screen.source)}</p>
+    </div>
+  )}
+
+  {screen.kind === 'list' && (
+    <div class="rw-stack rw-stack--list">
+      <h2 class="rw-lead" id={headingId} data-in="rise" data-at="250">{screen.lead}</h2>
+      <ol class="rw-tracklist">
+        {screen.items.map((item, index) => (
+          <li class:list={['rw-track-row', { 'is-top': item.rank === 1 }]} data-in="slot" data-at={700 + index * 420}>
+            <span class="rw-track-rank">{pad(item.rank)}</span>
+            <span class="rw-track-title">
+              <span data-in="type" data-at={760 + index * 420}>{item.title}</span>
+              <small>Episode {item.episode}</small>
+            </span>
+            <span class="rw-track-value">{item.value}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="rw-source" data-in="rise" data-at="3000">{sourceLine(screen.source)}</p>
+    </div>
+  )}
+
+  {screen.kind === 'label' && (
+    <div class="rw-stack">
+      <h2 class="rw-sr" id={headingId}>{screen.title}: {screen.subtitle}</h2>
+      <div class="rw-label" data-in="feed" data-at="150">
+        <p class="rw-label-title" data-in="print" data-at="350">{screen.title}</p>
+        <p class="rw-label-subtitle" data-in="print" data-at="560">{screen.subtitle}</p>
+        <dl class="rw-label-rows rw-label-rows--servings">
+          {screen.servings.map(([name, value], index) => (
+            <div data-in="print" data-at={760 + index * 180}><dt>{name}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        <dl class="rw-label-rows">
+          {screen.rows.map(([name, value], index) => (
+            <div data-in="print" data-at={1260 + index * 220}><dt>{name}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        <p class="rw-label-footnote" data-in="print" data-at={1260 + screen.rows.length * 220 + 200}>{screen.footnote}</p>
+      </div>
+    </div>
+  )}
+
+  {screen.kind === 'flip' && (
+    <div class="rw-stack">
+      <h2 class="rw-headline" id={headingId}>
+        <span class="rw-lead" data-in="rise" data-at="200">{screen.lead}</span>
+        <span class="rw-side">
+          <span class="rw-side-word" data-in="rise" data-at="520">{screen.eyebrow}</span>
+          <VoxelNumber value={screen.value} class="rw-voxels--side" at={620} />
+        </span>
+        <span class="rw-trail" data-in="rise" data-at="1500">{screen.trail}</span>
+      </h2>
+    </div>
+  )}
+</section>
