@@ -1,7 +1,7 @@
 {
   "draft": false,
   "period": "1 Jan to 18 Dec 2026",
-  "totalScreens": 19,
+  "totalScreens": 23,
   "screens": [
     {
       "kind": "intro",
@@ -35,8 +35,19 @@
       "lead": "That's",
       "value": "55",
       "trail": "hours of two blokes talking about AI.",
-      "tapeHours": 54.8,
       "source": "YouTube, episode runtimes"
+    },
+    {
+      "kind": "stat",
+      "id": "tape",
+      "act": "Side A",
+      "label": "Tape",
+      "backdrop": "reel",
+      "lead": "On cassette, that's",
+      "value": "9.4",
+      "trail": "kilometres of tape.",
+      "note": "Stood on end, it'd be taller than Everest.",
+      "source": "55 hours at standard cassette speed, 4.76 cm a second"
     },
     {
       "kind": "stat",
@@ -47,8 +58,20 @@
       "lead": "You hit play",
       "value": "20,223",
       "trail": "times.",
-      "note": "29,174 minutes on YouTube alone. We're not sure that's healthy.",
-      "source": "YouTube views and podcast plays · Watch time is the 12 months to 18 Dec"
+      "source": "YouTube views and podcast plays"
+    },
+    {
+      "kind": "stat",
+      "id": "minutes",
+      "act": "Side A",
+      "label": "Minutes watched",
+      "backdrop": "ribbon",
+      "lead": "You spent",
+      "value": "29,174",
+      "trail": "minutes watching us on YouTube.",
+      "note": "We're not sure that's healthy.",
+      "source": "YouTube watch time",
+      "period": "12 months to 18 Dec 2026"
     },
     {
       "kind": "stat",
@@ -67,11 +90,28 @@
       "id": "countries",
       "act": "Side A",
       "label": "Countries",
-      "backdrop": "ribbon",
+      "backdrop": "floaters",
       "lead": "From Perth to",
       "value": "91",
       "trail": "countries.",
-      "note": "Hello, United States. You're a quarter of our listeners.",
+      "note": "Australia to Aruba, and 89 places in between.",
+      "source": "Podcast apps, all platforms"
+    },
+    {
+      "kind": "postcard",
+      "id": "hello-united-states",
+      "act": "Side A",
+      "label": "Hello",
+      "backdrop": "paper",
+      "lead": "Hello, United States.",
+      "to": "Our listeners in the United States",
+      "message": [
+        "One in four of our listeners is in the US.",
+        "Thanks for letting two Australians into your ears.",
+        "Big love to the UK, Canada, the Netherlands and Germany too."
+      ],
+      "signoff": "Pete and Andy",
+      "postmark": "Perth WA · 2026",
       "source": "Podcast apps, all platforms"
     },
     {
@@ -79,15 +119,47 @@
       "id": "top-episodes",
       "act": "Side A",
       "label": "Top 5 episodes",
-      "backdrop": "floaters",
+      "backdrop": "ribbon",
       "lead": "Your most-played tracks.",
       "items": [
-        { "rank": 5, "episode": 44, "title": "Is This the Death of Software?", "value": "59 min" },
-        { "rank": 4, "episode": 69, "title": "Agents with Wallets", "value": "75 min" },
-        { "rank": 3, "episode": 71, "title": "Why the AI Industry Is Getting It Wrong", "guest": "Paul Itoi", "value": "67 min" },
-        { "rank": 2, "episode": 57, "title": "Personal AI You Can Trust", "guest": "Mark Suman", "value": "105 min" },
-        { "rank": 1, "episode": 72, "title": "The Internet We Deserve", "guest": "FIPs", "value": "76 min" }
+        {
+          "rank": 5,
+          "episode": 44,
+          "title": "Is This the Death of Software?"
+        },
+        {
+          "rank": 4,
+          "episode": 69,
+          "title": "Agents with Wallets"
+        },
+        {
+          "rank": 3,
+          "episode": 71,
+          "title": "Why the AI Industry Is Getting It Wrong",
+          "guest": "Paul Itoi"
+        },
+        {
+          "rank": 2,
+          "episode": 57,
+          "title": "Personal AI You Can Trust",
+          "guest": "Mark Suman"
+        }
       ],
+      "source": "YouTube, ranked by watch time"
+    },
+    {
+      "kind": "number-one",
+      "id": "number-one",
+      "act": "Side A",
+      "label": "Number one",
+      "backdrop": "reel",
+      "eyebrow": "No.",
+      "value": "1",
+      "lead": "And your number one:",
+      "title": "The Internet We Deserve",
+      "episode": 72,
+      "guest": "FIPs",
+      "trail": "Our most-watched episode of the year.",
       "source": "YouTube, ranked by watch time"
     },
     {
@@ -99,15 +171,36 @@
       "title": "Nutrition Facts",
       "subtitle": "Intelligence Snacks, 2026",
       "servings": [
-        ["Servings per year", "47 episodes"],
-        ["Serving size", "70 min"]
+        [
+          "Servings per year",
+          "47 episodes"
+        ],
+        [
+          "Serving size",
+          "70 min"
+        ]
       ],
       "rows": [
-        ["Big ideas", "203"],
-        ["Shorts", "134"],
-        ["Countries", "91"],
-        ["Listeners who came back", "78%"],
-        ["Hype", "0% Daily Value"]
+        [
+          "Big ideas",
+          "203"
+        ],
+        [
+          "Shorts",
+          "134"
+        ],
+        [
+          "Countries",
+          "91"
+        ],
+        [
+          "Listeners who came back",
+          "78%"
+        ],
+        [
+          "Hype",
+          "0% Daily Value"
+        ]
       ],
       "footnote": "May contain traces of software opinions."
     },

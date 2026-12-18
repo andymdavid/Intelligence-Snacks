@@ -1,7 +1,7 @@
 ---
 // One screen of the story. Elements marked data-in arrive in sequence: data-at is ms after the screen lands.
 import VoxelNumber from './VoxelNumber.astro';
-import { sourceLine, tapeKilometres, pad, type RewindScreen } from '@/lib/rewind-data';
+import { sourceLine, pad, type RewindScreen } from '@/lib/rewind-data';
 
 interface Props { screen: RewindScreen; number: number }
 const { screen, number } = Astro.props;
@@ -37,11 +37,8 @@ const headingId = `rw-heading-${screen.id}`;
         <VoxelNumber value={screen.value} at={560} />
         <span class="rw-trail" data-in="rise" data-at="1350">{screen.trail}</span>
       </h2>
-      {screen.tapeHours !== undefined && (
-        <p class="rw-note" data-in="type" data-at="1800">That's {tapeKilometres(screen.tapeHours).toFixed(1)} km of cassette tape, end to end.</p>
-      )}
       {screen.note && <p class="rw-note" data-in="type" data-at="1800">{screen.note}</p>}
-      <p class="rw-source" data-in="rise" data-at="2100">{sourceLine(screen.source)}</p>
+      <p class="rw-source" data-in="rise" data-at="2100">{sourceLine(screen.source, screen.period)}</p>
     </div>
   )}
 
@@ -50,17 +47,20 @@ const headingId = `rw-heading-${screen.id}`;
       <h2 class="rw-lead" id={headingId} data-in="rise" data-at="250">{screen.lead}</h2>
       <ol class="rw-tracklist">
         {screen.items.map((item, index) => (
-          <li class:list={['rw-track-row', { 'is-top': item.rank === 1 }]} data-in="slot" data-at={700 + index * 420}>
+          <li class="rw-track-row" data-in="slot" data-at={800 + index * 800}>
             <span class="rw-track-rank">{pad(item.rank)}</span>
             <span class="rw-track-title">
-              <span data-in="type" data-at={760 + index * 420}>{item.title}</span>
+              <span data-in="type" data-at={860 + index * 800}>{item.title}</span>
               <small>Episode {item.episode}{item.guest && ` · with ${item.guest}`}</small>
             </span>
-            <span class="rw-track-value">{item.value}</span>
           </li>
         ))}
+        <li class="rw-track-row rw-track-row--next" data-in="slot" data-at={800 + screen.items.length * 800}>
+          <span class="rw-track-rank">01</span>
+          <span class="rw-track-title"><span>Coming up next</span></span>
+        </li>
       </ol>
-      <p class="rw-source" data-in="rise" data-at="3000">{sourceLine(screen.source)}</p>
+      <p class="rw-source" data-in="rise" data-at={1200 + screen.items.length * 800}>{sourceLine(screen.source, screen.period)}</p>
     </div>
   )}
 
@@ -82,6 +82,48 @@ const headingId = `rw-heading-${screen.id}`;
         </dl>
         <p class="rw-label-footnote" data-in="print" data-at={1260 + screen.rows.length * 220 + 200}>{screen.footnote}</p>
       </div>
+    </div>
+  )}
+
+  {screen.kind === 'number-one' && (
+    <div class="rw-stack">
+      <h2 class="rw-headline" id={headingId}>
+        <span class="rw-lead" data-in="rise" data-at="200">{screen.lead}</span>
+        <span class="rw-side">
+          <span class="rw-side-word" data-in="rise" data-at="520">{screen.eyebrow}</span>
+          <VoxelNumber value={screen.value} class="rw-voxels--side rw-voxels--one" at={700} />
+        </span>
+        <span class="rw-one-title" data-in="rise" data-at="1700">{screen.title}</span>
+      </h2>
+      <p class="rw-one-meta" data-in="type" data-at="2300">Episode {screen.episode}{screen.guest && ` · with ${screen.guest}`}</p>
+      <p class="rw-trail" data-in="rise" data-at="2900">{screen.trail}</p>
+      <p class="rw-source" data-in="rise" data-at="3200">{sourceLine(screen.source, screen.period)}</p>
+    </div>
+  )}
+
+  {screen.kind === 'postcard' && (
+    <div class="rw-stack">
+      <h2 class="rw-lead rw-lead--postcard" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
+      <div class="rw-postcard" data-in="feed" data-at="700">
+        <div class="rw-postcard-message">
+          {screen.message.map((line, index) => <p data-in="type" data-at={1500 + index * 1000}>{line}</p>)}
+          <p class="rw-postcard-signoff" data-in="rise" data-at={1500 + screen.message.length * 1000}>{screen.signoff}</p>
+        </div>
+        <div class="rw-postcard-side">
+          <div class="rw-stamp" data-in="pop" data-at="1100">
+            <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="126" />
+            <span>AUS</span>
+          </div>
+          <svg class="rw-postmark" viewBox="0 0 120 120" aria-hidden="true" data-in="pop" data-at="1300">
+            <defs><path id={`rw-postmark-${screen.id}`} d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" /></defs>
+            <circle cx="60" cy="60" r="54" /><circle cx="60" cy="60" r="30" />
+            <text><textPath href={`#rw-postmark-${screen.id}`}>{screen.postmark}</textPath></text>
+            <path d="M-6 52h40M-6 60h40M-6 68h40" />
+          </svg>
+          <p class="rw-postcard-to"><small>To</small>{screen.to}</p>
+        </div>
+      </div>
+      <p class="rw-source" data-in="rise" data-at={2200 + screen.message.length * 1000}>{sourceLine(screen.source, screen.period)}</p>
     </div>
   )}
 

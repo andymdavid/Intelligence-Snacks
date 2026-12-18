@@ -65,6 +65,8 @@ const returning = segments.reduce((sum, row) => sum + num(row.Returning), 0) / s
 const round = (value, places = 0) => Number(value.toFixed(places));
 console.log(JSON.stringify({
   episodes: { count: episodes.length, from: numbers[0], to: numbers.at(-1), hours: round(runtime / 3600, 1), averageMinutes: round(runtime / episodes.length / 60) },
+  // Cassette tape runs at 4.76 cm a second.
+  tapeKilometres: round((runtime * 0.0476) / 1000, 1),
   shorts: shorts.length,
   plays: { youtubeViews: views, podcastPlays: plays, total: views + plays },
   youtubeWatchMinutes: round(watchHours * 60),

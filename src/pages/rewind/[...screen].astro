@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const { start } = Astro.props;
 const current = rewind.screens[start - 1]!;
 const labels = rewind.screens.map((screen, index) => trackLabel(screen, index + 1));
-const loops = ['ribbon', 'warp', 'floaters'] as const;
+const loops = ['ribbon', 'warp', 'floaters', 'reel'] as const;
 const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) => glyph.file) : [];
 ---
 

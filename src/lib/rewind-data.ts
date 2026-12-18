@@ -2,17 +2,20 @@
 import raw from '@/data/rewind-2026.json';
 import glyphManifest from '../../public/rewind/glyphs/manifest.json';
 
-export type Backdrop = 'ribbon' | 'warp' | 'floaters' | 'studio' | 'studio-close' | 'paper';
+export type Backdrop = 'ribbon' | 'warp' | 'floaters' | 'reel' | 'studio' | 'studio-close' | 'paper';
 
-interface ScreenBase { id: string; act: string; label: string; backdrop: Backdrop }
+interface ScreenBase { id: string; act: string; label: string; backdrop: Backdrop; period?: string }
 
 export interface IntroScreen extends ScreenBase { kind: 'intro'; eyebrow: string; lead: string; value: string; cta: string }
-export interface StatScreen extends ScreenBase { kind: 'stat'; lead: string; value: string; trail: string; note?: string; tapeHours?: number; source: string }
-export interface ListScreen extends ScreenBase { kind: 'list'; lead: string; items: { rank: number; episode: number; title: string; guest?: string; value: string }[]; source: string }
+export interface StatScreen extends ScreenBase { kind: 'stat'; lead: string; value: string; trail: string; note?: string; source: string }
+export interface ListScreen extends ScreenBase { kind: 'list'; lead: string; items: { rank: number; episode: number; title: string; guest?: string }[]; source: string }
 export interface LabelScreen extends ScreenBase { kind: 'label'; title: string; subtitle: string; servings: [string, string][]; rows: [string, string][]; footnote: string }
 export interface FlipScreen extends ScreenBase { kind: 'flip'; lead: string; eyebrow: string; value: string; trail: string }
 
-export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen;
+export interface PostcardScreen extends ScreenBase { kind: 'postcard'; lead: string; to: string; message: string[]; signoff: string; postmark: string; source: string }
+export interface NumberOneScreen extends ScreenBase { kind: 'number-one'; eyebrow: string; value: string; lead: string; title: string; episode: number; guest?: string; trail: string; source: string }
+
+export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen | PostcardScreen | NumberOneScreen;
 
 export interface RewindData { draft: boolean; period: string; totalScreens: number; screens: RewindScreen[] }
 
@@ -23,10 +26,7 @@ export const pad = (n: number) => String(n).padStart(2, '0');
 export const trackLabel = (screen: RewindScreen, number: number) =>
   screen.act.startsWith('Side') ? `${screen.act} · Track ${pad(number)} · ${screen.label}` : `${screen.act} · ${screen.label}`;
 
-export const sourceLine = (source: string) => `${source} · ${rewind.period}${rewind.draft ? ' · Draft data' : ''}`;
-
-// Cassette tape runs at 4.76 cm a second.
-export const tapeKilometres = (hours: number) => (hours * 3600 * 0.0476) / 1000;
+export const sourceLine = (source: string, period = rewind.period) => `${source} · ${period}${rewind.draft ? ' · Draft data' : ''}`;
 
 export interface Glyph { char: string; file: string; still: string; width: number }
 
