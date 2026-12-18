@@ -47,7 +47,7 @@ async function frame(page, t) {
 await mkdir(outDir, { recursive: true });
 
 // ---------- Glyphs ----------
-const GLYPHS = '0123456789%+,.K';
+const GLYPHS = '0123456789%+,.KAB';
 const GLYPH_FRAMES = 30; // 1 s at 30 fps
 const GLYPH_HEIGHT = 560;
 

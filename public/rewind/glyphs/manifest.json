@@ -78,6 +78,16 @@
       "file": "K.webp",
       "still": "K-still.webp",
       "width": 380
+    },
+    "A": {
+      "file": "A.webp",
+      "still": "A-still.webp",
+      "width": 404
+    },
+    "B": {
+      "file": "B.webp",
+      "still": "B-still.webp",
+      "width": 404
     }
   }
 }
