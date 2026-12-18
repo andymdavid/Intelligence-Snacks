@@ -1,0 +1,18 @@
+{
+  "draft": true,
+  "period": "1 Jan to 31 Dec 2026",
+  "totalScreens": 18,
+  "screens": [
+    {
+      "id": "episodes",
+      "number": 2,
+      "side": "A",
+      "track": 2,
+      "label": "Episodes",
+      "lead": "This year we pressed record",
+      "value": "52",
+      "trail": "times.",
+      "source": "YouTube"
+    }
+  ]
+}

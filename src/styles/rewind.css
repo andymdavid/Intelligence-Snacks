@@ -1,0 +1,361 @@
+@import './fonts.css';
+@import './tokens.css';
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('/fonts/NeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Neue Montreal';
+  src: url('/fonts/NeueMontreal-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --night: #0b1017;
+  --cream: #f5f4ef;
+  /* The home hero's button orange, redder than the --coral token. */
+  --signal: #fc2f04;
+  --accent: var(--signal);
+  --type: var(--cream);
+  --chrome: rgba(245, 244, 239, .78);
+  --gutter: clamp(16px, 2.6vw, 40px);
+  --button: clamp(40px, 3vw, 44px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--night);
+  color: var(--type);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { font-family: var(--font-body); }
+
+.rewind {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- Backdrop ---------- */
+
+.rewind-backdrop, .rewind-backdrop > * { position: absolute; inset: 0; }
+
+.rewind-ribbons {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--night) center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.rewind-ribbons.is-ready { opacity: 1; }
+
+.rewind-vignette {
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(11, 16, 23, .55), transparent 75%);
+}
+
+/* Film grain sits over everything at one strength, including the chrome. */
+.rewind-grain {
+  inset: -100px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: rewind-grain .5s steps(4) infinite;
+}
+
+.rewind-backdrop .rewind-grain { position: fixed; }
+
+@keyframes rewind-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-37px, 23px); }
+  50% { transform: translate(29px, -41px); }
+  75% { transform: translate(-13px, -19px); }
+}
+
+/* A bright tracking band that rolls down the frame when a screen arrives. */
+.rewind-tracking {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(180deg, transparent 0 46%, rgba(245, 244, 239, .16) 48%, rgba(252, 47, 4, .22) 50%, rgba(245, 244, 239, .1) 52%, transparent 54% 100%),
+    repeating-linear-gradient(180deg, rgba(245, 244, 239, .05) 0 1px, transparent 1px 4px);
+  background-size: 100% 260%, 100% 100%;
+}
+
+/* ---------- Screen content ---------- */
+
+.rewind-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: calc(var(--gutter) + var(--button) + 28px) var(--gutter);
+  text-align: center;
+  will-change: transform, filter;
+}
+
+.rewind-track {
+  position: absolute;
+  top: calc(var(--gutter) + var(--button) / 2);
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font: 500 .75rem/1 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--chrome);
+}
+
+.rewind-rec {
+  width: .55em;
+  height: .55em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: rewind-rec 1.6s steps(1) infinite;
+}
+
+@keyframes rewind-rec { 50% { opacity: .25; } }
+
+.rewind-headline {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: clamp(.25rem, 1.2vh, 1rem);
+  font-weight: inherit;
+}
+
+.rewind-lead, .rewind-trail {
+  font: 700 clamp(1.6rem, 3.6vw, 3.6rem)/1 var(--font-display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.rewind-trail { color: var(--accent); }
+
+.is-animated [data-reveal] { opacity: 0; }
+
+.rewind-number {
+  --digit-height: min(60vh, 40vw);
+  display: flex;
+  justify-content: center;
+  height: var(--digit-height);
+  /* Sprites carry ~19% empty space above and below the cubes. */
+  margin-block: calc(var(--digit-height) * -.15);
+}
+
+.rewind-glyph {
+  display: block;
+  height: 100%;
+  aspect-ratio: var(--ratio);
+  /* Sprite padding leaves room for flying cubes; pull neighbours together. */
+  margin-inline: calc(var(--digit-height) * -.125);
+  background-image: var(--sheet);
+  background-repeat: no-repeat;
+  background-size: calc(var(--frames, 30) * 100%) 100%;
+  /* Without the player, show the settled last frame. */
+  background-position: 100% 0;
+  animation: rewind-float 5.5s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.rewind-glyph:nth-of-type(odd) { animation-delay: -2.7s; }
+.rewind-number.is-settled .rewind-glyph { animation-play-state: running; }
+
+@keyframes rewind-float {
+  from { translate: 0 -1.2%; rotate: -.6deg; }
+  to { translate: 0 1.4%; rotate: .5deg; }
+}
+
+.rewind-source {
+  margin: clamp(1rem, 3vh, 2rem) 0 0;
+  font: 400 .6875rem/1.3 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(245, 244, 239, .5);
+}
+
+.rewind-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Chrome: identical on every screen ---------- */
+
+.rewind-chrome {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rewind-chrome--top { top: var(--gutter); }
+.rewind-chrome--bottom { bottom: max(var(--gutter), env(safe-area-inset-bottom)); }
+
+.rewind-actions { display: flex; gap: 8px; }
+
+.rewind-pill, .rewind-icon {
+  height: var(--button);
+  border: 1.5px solid var(--chrome);
+  border-radius: 11px;
+  background: rgba(11, 16, 23, .55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--type);
+  transition: background .2s ease, border-color .2s ease, transform .15s ease;
+}
+
+.rewind-pill:hover, .rewind-icon:hover { background: rgba(252, 47, 4, .18); border-color: var(--accent); }
+.rewind-pill:active, .rewind-icon:active { transform: scale(.94); }
+.rewind-pill:focus-visible, .rewind-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.rewind-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 8px;
+  text-decoration: none;
+  font: 500 .9375rem/1 'Kanit', var(--font-display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.rewind-logo img { width: 36px; height: auto; image-rendering: pixelated; }
+
+.rewind-icon {
+  display: grid;
+  place-items: center;
+  width: var(--button);
+  padding: 0;
+  cursor: pointer;
+}
+
+.rewind-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rewind-sound-on, [data-sound][aria-pressed='true'] .rewind-sound-off { display: none; }
+[data-sound][aria-pressed='true'] .rewind-sound-on { display: block; }
+
+/* Progress: a strip of tape running between two reels. */
+.rewind-tape {
+  flex: 0 1 min(440px, 40vw);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rewind-reel { flex: none; width: 26px; height: 26px; overflow: visible; }
+.rewind-reel-pack { fill: #2a1710; stroke: rgba(252, 47, 4, .5); stroke-width: 1; transition: r .4s ease; }
+.rewind-reel-hub { transform-origin: 20px 20px; animation: rewind-spin 2.4s linear infinite; animation-play-state: var(--spin, paused); }
+.rewind-reel-hub circle { fill: var(--night); stroke: var(--cream); stroke-width: 1.6; }
+.rewind-reel-hub path { stroke: var(--cream); stroke-width: 1.6; stroke-linecap: round; }
+
+@keyframes rewind-spin { to { transform: rotate(360deg); } }
+
+.rewind-tape-strip {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 1px;
+  background: rgba(245, 244, 239, .16);
+  overflow: hidden;
+}
+
+.rewind-tape-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, #7a1a06, var(--signal));
+}
+
+.rewind-tape-ticks {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--ticks) - 2px), var(--night) calc(100% / var(--ticks) - 2px) calc(100% / var(--ticks)));
+}
+
+.rewind-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--gutter) + var(--button) + 18px);
+  z-index: 6;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--signal);
+  color: #000;
+  font: 500 .75rem/1 var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+
+.rewind-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+.rewind-filters { position: absolute; width: 0; height: 0; }
+
+/* ---------- Phones ---------- */
+
+@media (max-aspect-ratio: 1/1) {
+  .rewind-number { --digit-height: min(42vh, 78vw); }
+  .rewind-lead, .rewind-trail { font-size: clamp(1.75rem, 8.4vw, 2.75rem); }
+  .rewind-lead { max-width: 11ch; }
+  .rewind-track { top: calc(var(--gutter) + var(--button) + 22px); }
+  .rewind-tape { flex-basis: auto; flex-grow: 1; }
+}
+
+@media (max-width: 420px) {
+  .rewind-logo span { font-size: .8125rem; }
+  .rewind-actions { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rewind-grain, .rewind-rec, .rewind-glyph, .rewind-reel-hub { animation: none; }
+}

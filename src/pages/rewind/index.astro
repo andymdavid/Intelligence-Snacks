@@ -1,0 +1,118 @@
+---
+// Rewind 2026 prototype: one screen (Side A, track 02) to judge the direction.
+import '@/styles/rewind.css';
+import rewind from '@/data/rewind-2026.json';
+import glyphManifest from '../../../public/rewind/glyphs/manifest.json';
+
+const screen = rewind.screens[0]!;
+const pad = (n: number) => String(n).padStart(2, '0');
+const trackLabel = `Side ${screen.side} · Track ${pad(screen.track)} · ${screen.label}`;
+const glyphs = glyphManifest.glyphs as Record<string, { file: string; still: string; width: number }>;
+const digits = [...screen.value].map((char) => ({ char, ...glyphs[char]! }));
+const sourceLine = `${screen.source} · ${rewind.period}${rewind.draft ? ' · Draft number' : ''}`;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b1017" />
+    <title>Rewind 2026 · Intelligence Snacks</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {digits.map((digit) => <link rel="preload" as="image" href={`/rewind/glyphs/${digit.file}`} />)}
+    <link rel="preload" as="image" href="/rewind/ribbon-landscape-poster.webp" media="(min-aspect-ratio: 1/1)" />
+    <link rel="preload" as="image" href="/rewind/ribbon-portrait-poster.webp" media="(max-aspect-ratio: 1/1)" />
+  </head>
+  <body>
+    <main class="rewind" data-rewind data-frames={glyphManifest.frames} data-fps={glyphManifest.fps} data-screen={screen.number} data-total={rewind.totalScreens}>
+      <div class="rewind-backdrop" aria-hidden="true">
+        <video class="rewind-ribbons" data-ribbons muted playsinline loop preload="auto"></video>
+        <div class="rewind-vignette"></div>
+        <div class="rewind-grain"></div>
+      </div>
+
+      <div class="rewind-tracking" aria-hidden="true"></div>
+
+      <section class="rewind-screen" data-screen-body aria-labelledby="rewind-headline">
+        <p class="rewind-track" data-typed={trackLabel}><span class="rewind-rec" aria-hidden="true"></span><span data-typed-target>{trackLabel}</span></p>
+        <h1 class="rewind-headline" id="rewind-headline">
+          <span class="rewind-lead" data-reveal>{screen.lead}</span>
+          <span class="rewind-number" style={`--glyph-count:${digits.length}`}>
+            <span class="rewind-sr">{screen.value}</span>
+            {digits.map((digit) => (
+              <span
+                class="rewind-glyph"
+                aria-hidden="true"
+                data-glyph
+                style={`--sheet:url(/rewind/glyphs/${digit.file});--still:url(/rewind/glyphs/${digit.still});--ratio:${digit.width / glyphManifest.height}`}
+              ></span>
+            ))}
+          </span>
+          <span class="rewind-trail" data-reveal>{screen.trail}</span>
+        </h1>
+        <p class="rewind-source" data-reveal>{sourceLine}</p>
+      </section>
+
+      <header class="rewind-chrome rewind-chrome--top">
+        <a class="rewind-pill rewind-logo" href="/" aria-label="Intelligence Snacks home">
+          <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
+          <span>Rewind 2026</span>
+        </a>
+        <div class="rewind-actions">
+          <button class="rewind-icon" type="button" data-share aria-label="Share this screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5h14V12" /></svg>
+          </button>
+          <button class="rewind-icon" type="button" data-menu aria-label="All screens">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <footer class="rewind-chrome rewind-chrome--bottom">
+        <button class="rewind-icon" type="button" data-sound aria-pressed="false" aria-label="Turn sound on">
+          <svg class="rewind-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="m16 9.5 5 5M21 9.5l-5 5" /></svg>
+          <svg class="rewind-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
+        </button>
+
+        <div class="rewind-tape" role="progressbar" aria-label="Story progress" aria-valuemin="1" aria-valuemax={rewind.totalScreens} aria-valuenow={screen.number} aria-valuetext={`Screen ${screen.number} of ${rewind.totalScreens}`}>
+          <svg class="rewind-reel" data-reel="left" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="rewind-reel-pack" data-pack cx="20" cy="20" r="16" />
+            <g class="rewind-reel-hub"><circle cx="20" cy="20" r="7" /><path d="M20 13v4M26 23.5l-3.5-2M14 23.5l3.5-2" /></g>
+          </svg>
+          <div class="rewind-tape-strip">
+            <div class="rewind-tape-fill" data-tape-fill></div>
+            <div class="rewind-tape-ticks" style={`--ticks:${rewind.totalScreens}`}></div>
+          </div>
+          <svg class="rewind-reel" data-reel="right" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="rewind-reel-pack" data-pack cx="20" cy="20" r="9" />
+            <g class="rewind-reel-hub"><circle cx="20" cy="20" r="7" /><path d="M20 13v4M26 23.5l-3.5-2M14 23.5l3.5-2" /></g>
+          </svg>
+        </div>
+
+        <div class="rewind-actions">
+          <button class="rewind-icon" type="button" data-prev aria-label="Previous screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          </button>
+          <button class="rewind-icon" type="button" data-next aria-label="Next screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          </button>
+        </div>
+      </footer>
+
+      <p class="rewind-toast" data-toast role="status" aria-live="polite"></p>
+
+      <svg class="rewind-filters" aria-hidden="true" focusable="false">
+        <filter id="rewind-smear" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB">
+          <feGaussianBlur data-smear-blur stdDeviation="0 0" />
+        </filter>
+      </svg>
+    </main>
+
+    <script>
+      import { initRewind } from '@/lib/rewind-player';
+      initRewind(document.querySelector<HTMLElement>('[data-rewind]')!);
+    </script>
+  </body>
+</html>
