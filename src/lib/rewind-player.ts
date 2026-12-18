@@ -1,9 +1,16 @@
 // Rewind 2026 story player: navigation, backdrops, arrival choreography, progress and sound.
 // Screens mark their parts with data-in (how it arrives) and data-at (ms after the screen lands).
 
-const SCREEN_MS = 7000;
-const GLYPH_STAGGER = 170;
-const LOOPS = ['ribbon', 'warp', 'floaters'];
+// Pacing: data-at times are stretched by TEMPO, and each screen then holds long enough to read.
+const TEMPO = 1.4;
+const READ_MS_PER_WORD = 400;
+const MIN_READ_MS = 6000;
+const MAX_READ_MS = 10000;
+const GLYPH_STAGGER = 240;
+// Voxel arrivals play a little slower than they were rendered.
+const SPRITE_SPEED = 0.8;
+const TYPE_MS = 30;
+const LOOPS = ['ribbon', 'warp', 'floaters', 'reel'];
 
 type Tape = { click: () => void; clunk: () => void; whoosh: () => void; setHiss: (on: boolean) => void };
 
@@ -93,6 +100,19 @@ export function initRewind(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-glyph]').forEach((glyph) => glyph.style.setProperty('--frames', String(frames)));
   root.querySelectorAll<HTMLElement>('[data-in="type"]').forEach((element) => { element.dataset.text = element.textContent ?? ''; });
 
+  // How long each screen stays up: its last arrival, plus reading time for every word on it.
+  const durations = screens.map((screen) => {
+    const lastArrival = Math.max(0, ...[...screen.querySelectorAll<HTMLElement>('[data-in]')].map((element) => Number(element.dataset.at ?? 0))) * TEMPO;
+    // Count the words people read: skip source lines and screen-reader duplicates.
+    const walker = document.createTreeWalker(screen, NodeFilter.SHOW_TEXT);
+    let words = 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.parentElement?.closest('.rw-source, .rw-sr')) continue;
+      words += (node.textContent ?? '').split(/\s+/).filter(Boolean).length;
+    }
+    return lastArrival + 1000 + Math.min(MAX_READ_MS, Math.max(MIN_READ_MS, words * READ_MS_PER_WORD));
+  });
+
   let index = Number(root.dataset.start) - 1;
   let run = 0;
   let sound: Tape | undefined;
@@ -155,7 +175,7 @@ export function initRewind(root: HTMLElement) {
     const start = performance.now();
     const step = (now: number) => {
       if (id !== run) return resolve();
-      const frame = Math.min(frames - 1, Math.floor(((now - start) / 1000) * fps));
+      const frame = Math.min(frames - 1, Math.floor(((now - start) / 1000) * fps * SPRITE_SPEED));
       setFrame(glyph, frame);
       if (frame < frames - 1) requestAnimationFrame(step);
       else resolve();
@@ -178,7 +198,7 @@ export function initRewind(root: HTMLElement) {
     rise: (element) => animateIn(element, [
       { opacity: 0, transform: 'translateY(0.45em)', filter: 'blur(6px)' },
       { opacity: 1, transform: 'none', filter: 'blur(0)' },
-    ]),
+    ], 750),
     pop: (element) => animateIn(element, [
       { opacity: 0, transform: 'scale(.6)' },
       { opacity: 1, transform: 'scale(1.06)', offset: 0.7 },
@@ -187,19 +207,19 @@ export function initRewind(root: HTMLElement) {
     slot: (element) => animateIn(element, [
       { opacity: 0, transform: 'translateX(-2.5rem)', filter: 'blur(4px)' },
       { opacity: 1, transform: 'none', filter: 'blur(0)' },
-    ], 460),
+    ], 650),
     // A receipt line printing: revealed top to bottom with a small drop.
     print: (element) => animateIn(element, [
       { opacity: 1, clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-4px)' },
       { opacity: 1, clipPath: 'inset(0 0 0% 0)', transform: 'none' },
-    ], 260),
+    ], 380),
     feed: (element) => animateIn(element, [
       { opacity: 0, transform: 'translateY(-60px)' },
       { opacity: 1, transform: 'none' },
     ], 900),
     type: (element, id) => {
       element.style.opacity = '1';
-      void typeInto(element, element.dataset.text ?? '', id, 18);
+      void typeInto(element, element.dataset.text ?? '', id, TYPE_MS);
     },
     voxels: (element, id) => {
       const glyphs = [...element.querySelectorAll<HTMLElement>('[data-glyph]')];
@@ -227,7 +247,7 @@ export function initRewind(root: HTMLElement) {
     if (reducedMotion) return;
     screen.querySelectorAll<HTMLElement>('[data-in]').forEach((element) => {
       const at = Number(element.dataset.at ?? 0);
-      setTimeout(() => { if (id === run) arrive[element.dataset.in!]?.(element, id); }, at);
+      setTimeout(() => { if (id === run) arrive[element.dataset.in!]?.(element, id); }, at * TEMPO);
     });
   };
 
@@ -284,7 +304,7 @@ export function initRewind(root: HTMLElement) {
       return;
     }
     tape.style.setProperty('--spin', paused ? 'paused' : 'running');
-    const mine = fill.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], { duration: SCREEN_MS, fill: 'forwards', easing: 'linear' });
+    const mine = fill.animate([{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }], { duration: durations[index] ?? MIN_READ_MS, fill: 'forwards', easing: 'linear' });
     progress = mine;
     if (paused) mine.pause();
     mine.finished.then(() => {
