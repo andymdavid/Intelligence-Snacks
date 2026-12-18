@@ -1,0 +1,44 @@
+// Typed view of src/data/rewind-2026.json, the single source of truth for every Rewind output.
+import raw from '@/data/rewind-2026.json';
+import glyphManifest from '../../public/rewind/glyphs/manifest.json';
+
+export type Backdrop = 'ribbon' | 'warp' | 'floaters' | 'studio' | 'studio-close' | 'paper';
+
+interface ScreenBase { id: string; act: string; label: string; backdrop: Backdrop }
+
+export interface IntroScreen extends ScreenBase { kind: 'intro'; eyebrow: string; lead: string; value: string; cta: string }
+export interface StatScreen extends ScreenBase { kind: 'stat'; lead: string; value: string; trail: string; note?: string; tapeHours?: number; source: string }
+export interface ListScreen extends ScreenBase { kind: 'list'; lead: string; items: { rank: number; episode: number; title: string; value: string }[]; source: string }
+export interface LabelScreen extends ScreenBase { kind: 'label'; title: string; subtitle: string; servings: [string, string][]; rows: [string, string][]; footnote: string }
+export interface FlipScreen extends ScreenBase { kind: 'flip'; lead: string; eyebrow: string; value: string; trail: string }
+
+export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen;
+
+export interface RewindData { draft: boolean; period: string; totalScreens: number; screens: RewindScreen[] }
+
+export const rewind = raw as RewindData;
+
+export const pad = (n: number) => String(n).padStart(2, '0');
+
+export const trackLabel = (screen: RewindScreen, number: number) =>
+  screen.act.startsWith('Side') ? `${screen.act} · Track ${pad(number)} · ${screen.label}` : `${screen.act} · ${screen.label}`;
+
+export const sourceLine = (source: string) => `${source} · ${rewind.period}${rewind.draft ? ' · Draft data' : ''}`;
+
+// Cassette tape runs at 4.76 cm a second.
+export const tapeKilometres = (hours: number) => (hours * 3600 * 0.0476) / 1000;
+
+export interface Glyph { char: string; file: string; still: string; width: number }
+
+const glyphs = glyphManifest.glyphs as Record<string, Omit<Glyph, 'char'>>;
+export const glyphHeight = glyphManifest.height;
+export const glyphFrames = glyphManifest.frames;
+export const glyphFps = glyphManifest.fps;
+
+export function glyphsFor(value: string): Glyph[] {
+  return [...value].map((char) => {
+    const glyph = glyphs[char];
+    if (!glyph) throw new Error(`No voxel glyph for "${char}" in "${value}"`);
+    return { char, ...glyph };
+  });
+}

@@ -4,15 +4,110 @@
   "totalScreens": 18,
   "screens": [
     {
+      "kind": "intro",
+      "id": "press-play",
+      "act": "Intro",
+      "label": "Press play",
+      "backdrop": "studio",
+      "eyebrow": "Intelligence Snacks",
+      "lead": "Rewind",
+      "value": "2026",
+      "cta": "Press play"
+    },
+    {
+      "kind": "stat",
       "id": "episodes",
-      "number": 2,
-      "side": "A",
-      "track": 2,
+      "act": "Side A",
       "label": "Episodes",
+      "backdrop": "ribbon",
       "lead": "This year we pressed record",
       "value": "52",
       "trail": "times.",
       "source": "YouTube"
+    },
+    {
+      "kind": "stat",
+      "id": "hours-recorded",
+      "act": "Side A",
+      "label": "Hours recorded",
+      "backdrop": "studio-close",
+      "lead": "That's",
+      "value": "61",
+      "trail": "hours of two blokes talking about AI.",
+      "tapeHours": 61,
+      "source": "YouTube"
+    },
+    {
+      "kind": "stat",
+      "id": "audience",
+      "act": "Side A",
+      "label": "Audience",
+      "backdrop": "floaters",
+      "lead": "You watched",
+      "value": "12,400",
+      "trail": "hours of it.",
+      "note": "We're not sure that's healthy.",
+      "source": "YouTube Studio"
+    },
+    {
+      "kind": "stat",
+      "id": "countries",
+      "act": "Side A",
+      "label": "Countries",
+      "backdrop": "ribbon",
+      "lead": "From Perth to",
+      "value": "41",
+      "trail": "countries.",
+      "note": "Hello, United States.",
+      "source": "YouTube Studio"
+    },
+    {
+      "kind": "list",
+      "id": "top-episodes",
+      "act": "Side A",
+      "label": "Top 5 episodes",
+      "backdrop": "ribbon",
+      "lead": "Your most-played tracks.",
+      "items": [
+        { "rank": 5, "episode": 75, "title": "The Human Bottleneck", "value": "6.2K" },
+        { "rank": 4, "episode": 68, "title": "One-Person Startups", "value": "7.4K" },
+        { "rank": 3, "episode": 67, "title": "Local AI Models", "value": "8.1K" },
+        { "rank": 2, "episode": 65, "title": "Working with AI Agents", "value": "9.8K" },
+        { "rank": 1, "episode": 64, "title": "Vibe Coding with Power Tools", "value": "14.3K" }
+      ],
+      "source": "YouTube Studio, views"
+    },
+    {
+      "kind": "label",
+      "id": "nutrition-facts",
+      "act": "Side A",
+      "label": "Nutrition facts",
+      "backdrop": "paper",
+      "title": "Nutrition Facts",
+      "subtitle": "Intelligence Snacks, 2026",
+      "servings": [
+        ["Servings per year", "52 episodes"],
+        ["Serving size", "41 min"]
+      ],
+      "rows": [
+        ["Big ideas", "140"],
+        ["Guests", "38"],
+        ["Times we said \"agent\"", "412"],
+        ["Predictions right", "7 of 11"],
+        ["Hype", "0% Daily Value"]
+      ],
+      "footnote": "May contain traces of software opinions."
+    },
+    {
+      "kind": "flip",
+      "id": "flip-the-tape",
+      "act": "Flip",
+      "label": "Side B",
+      "backdrop": "warp",
+      "lead": "Flip the tape.",
+      "eyebrow": "Side",
+      "value": "B",
+      "trail": "The ideas."
     }
   ]
 }
