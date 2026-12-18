@@ -2,7 +2,7 @@
 import raw from '@/data/rewind-2026.json';
 import glyphManifest from '../../public/rewind/glyphs/manifest.json';
 
-export type Backdrop = 'ribbon' | 'warp' | 'floaters' | 'reel' | 'studio' | 'studio-close' | 'paper' | 'tv';
+export type Backdrop = 'ribbon' | 'warp' | 'floaters' | 'reel' | 'studio' | 'studio-close' | 'paper' | 'tv' | 'none';
 
 interface ScreenBase { id: string; act: string; label: string; backdrop: Backdrop; period?: string }
 
@@ -13,7 +13,10 @@ export interface LabelScreen extends ScreenBase { kind: 'label'; title: string; 
 export interface FlipScreen extends ScreenBase { kind: 'flip'; lead: string; eyebrow: string; value: string; trail: string }
 
 export interface PostcardScreen extends ScreenBase { kind: 'postcard'; lead: string; to: string; message: string[]; signoff: string; avatars: string[]; postmark: string; source: string }
-export interface NumberOneScreen extends ScreenBase { kind: 'number-one'; eyebrow: string; value: string; lead: string; title: string; episode: number; guest?: string; trail: string; source: string }
+export interface NumberOneScreen extends ScreenBase {
+  kind: 'number-one'; eyebrow: string; value: string; lead: string; title: string; episode: number; guest?: string;
+  thumbnail: string; clip: string; seconds: number; captions: { at: number; text: string }[]; source: string;
+}
 
 // A real clip in a VHS frame. `clip` is the name passed to scripts/rewind/vhs-clip.mjs; null shows No Signal.
 export interface ClipScreen extends ScreenBase {

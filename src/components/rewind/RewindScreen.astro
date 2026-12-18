@@ -85,17 +85,33 @@ const headingId = `rw-heading-${screen.id}`;
   )}
 
   {screen.kind === 'number-one' && (
-    <div class="rw-stack">
-      <h2 class="rw-headline" id={headingId}>
-        <span class="rw-lead" data-in="rise" data-at="200">{screen.lead}</span>
-        <span class="rw-side">
-          <span class="rw-side-word" data-in="rise" data-at="520">{screen.eyebrow}</span>
-          <VoxelNumber value={screen.value} class="rw-voxels--side rw-voxels--one" at={700} />
-        </span>
-        <span class="rw-one-title" data-in="rise" data-at="1700">{screen.title}</span>
-      </h2>
-      <p class="rw-one-meta" data-in="type" data-at="2300">Episode {screen.episode}{screen.guest && ` · with ${screen.guest}`}</p>
-      <p class="rw-trail" data-in="rise" data-at="2900">{screen.trail}</p>
+    <div class="rw-one">
+      <div class="rw-crt" data-in="pop" data-at="300">
+        <div class="rw-crt-glass">
+          <img class="rw-crt-thumb" src={screen.thumbnail} alt="" width="1280" height="720" />
+          <div class="rw-crt-tube" data-in="tv" data-at="2200" data-seconds={screen.seconds} data-captions={JSON.stringify(screen.captions)}>
+            <video class="rw-tv-video" data-clip muted playsinline preload="none">
+              <source src={`/rewind/clips/${screen.clip}.webm`} type="video/webm" />
+              <source src={`/rewind/clips/${screen.clip}.mp4`} type="video/mp4" />
+            </video>
+            <p class="rw-crt-caption" data-caption aria-live="polite"></p>
+            <button class="rw-tv-sound rw-crt-sound" type="button" data-sound-nudge>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
+              Tap for sound
+            </button>
+          </div>
+          <div class="rw-crt-scan" aria-hidden="true"></div>
+        </div>
+        <div class="rw-crt-panel" aria-hidden="true"><span class="rw-crt-grille"></span><span class="rw-crt-knob"></span><span class="rw-crt-knob"></span></div>
+      </div>
+      <div class="rw-one-copy">
+        <p class="rw-one-lead" data-in="rise" data-at="200">{screen.lead}</p>
+        <h2 class="rw-one-heading" id={headingId}>
+          <span class="rw-one-rank" data-in="rise" data-at="700"><span class="rw-side-word">{screen.eyebrow}</span><VoxelNumber value={screen.value} class="rw-voxels--one" at={800} /></span>
+          <span class="rw-one-title" data-in="rise" data-at="1100">{screen.title}</span>
+        </h2>
+        <p class="rw-one-meta" data-in="type" data-at="1500">Episode {screen.episode}{screen.guest && ` · with ${screen.guest}`}</p>
+      </div>
     </div>
   )}
 

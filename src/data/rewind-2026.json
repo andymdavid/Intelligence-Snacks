@@ -186,15 +186,31 @@
       "id": "number-one",
       "act": "Side A",
       "label": "Number one",
-      "backdrop": "reel",
+      "backdrop": "none",
       "eyebrow": "No.",
       "value": "1",
-      "lead": "And your number one:",
+      "lead": "The episode you couldn't stop watching.",
       "title": "The Internet We Deserve",
       "episode": 72,
       "guest": "FIPs",
-      "trail": "Our most-watched episode of the year.",
-      "source": "YouTube, ranked by watch time"
+      "source": "YouTube, ranked by watch time",
+      "thumbnail": "/images/episodes/episode-072-thumbnail.webp",
+      "clip": "number-one",
+      "seconds": 6.6,
+      "captions": [
+        {
+          "at": 0.1,
+          "text": "Sorted."
+        },
+        {
+          "at": 2.25,
+          "text": "For [bleep]'s sake, this is what the internet was supposed to be."
+        },
+        {
+          "at": 5.45,
+          "text": "That's the takeaway."
+        }
+      ]
     },
     {
       "kind": "label",

@@ -272,8 +272,8 @@ export function initRewind(root: HTMLElement) {
       animateIn(element, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0.25, offset: 0.35 }, { opacity: 1 }], 420);
       if (soundOn) sound?.clunk();
       const video = element.querySelector<HTMLVideoElement>('[data-clip]');
-      const osd = element.querySelector<HTMLElement>('[data-osd]')!;
-      const caption = element.querySelector<HTMLElement>('[data-caption]')!;
+      const osd = element.querySelector<HTMLElement>('[data-osd]');
+      const caption = element.querySelector<HTMLElement>('[data-caption]');
       const captions = JSON.parse(element.dataset.captions ?? '[]') as { at: number; text: string }[];
       if (video) {
         liveClip = video;
@@ -285,8 +285,8 @@ export function initRewind(root: HTMLElement) {
       const tick = () => {
         if (id !== run) return;
         const t = video ? video.currentTime : (performance.now() - start) / 1000;
-        osd.textContent = `0:00:${String(Math.floor(t)).padStart(2, '0')}`;
-        caption.textContent = [...captions].reverse().find((line) => t >= line.at)?.text ?? '';
+        if (osd) osd.textContent = `0:00:${String(Math.floor(t)).padStart(2, '0')}`;
+        if (caption) caption.textContent = [...captions].reverse().find((line) => t >= line.at)?.text ?? '';
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -479,7 +479,7 @@ export function initRewind(root: HTMLElement) {
   screensLayer.addEventListener('pointerdown', (event) => {
     const target = event.target as HTMLElement;
     if (target.closest('button, a')) return;
-    const state = { x: event.clientX, y: event.clientY, held: false, timer: 0, onClip: Boolean(target.closest('.rw-tv')) };
+    const state = { x: event.clientX, y: event.clientY, held: false, timer: 0, onClip: Boolean(target.closest('[data-in="tv"]')) };
     state.timer = window.setTimeout(() => { state.held = true; setPaused(true); }, 220);
     pointer = state;
   });
