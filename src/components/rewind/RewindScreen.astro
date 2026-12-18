@@ -54,7 +54,7 @@ const headingId = `rw-heading-${screen.id}`;
             <span class="rw-track-rank">{pad(item.rank)}</span>
             <span class="rw-track-title">
               <span data-in="type" data-at={760 + index * 420}>{item.title}</span>
-              <small>Episode {item.episode}</small>
+              <small>Episode {item.episode}{item.guest && ` · with ${item.guest}`}</small>
             </span>
             <span class="rw-track-value">{item.value}</span>
           </li>

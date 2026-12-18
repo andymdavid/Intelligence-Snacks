@@ -1,7 +1,7 @@
 {
-  "draft": true,
-  "period": "1 Jan to 31 Dec 2026",
-  "totalScreens": 18,
+  "draft": false,
+  "period": "1 Jan to 18 Dec 2026",
+  "totalScreens": 19,
   "screens": [
     {
       "kind": "intro",
@@ -21,9 +21,10 @@
       "label": "Episodes",
       "backdrop": "ribbon",
       "lead": "This year we pressed record",
-      "value": "52",
+      "value": "47",
       "trail": "times.",
-      "source": "YouTube"
+      "note": "Plus 134 Shorts cut from them.",
+      "source": "YouTube, episodes 39 to 85"
     },
     {
       "kind": "stat",
@@ -32,22 +33,34 @@
       "label": "Hours recorded",
       "backdrop": "studio-close",
       "lead": "That's",
-      "value": "61",
+      "value": "55",
       "trail": "hours of two blokes talking about AI.",
-      "tapeHours": 61,
-      "source": "YouTube"
+      "tapeHours": 54.8,
+      "source": "YouTube, episode runtimes"
     },
     {
       "kind": "stat",
-      "id": "audience",
+      "id": "plays",
       "act": "Side A",
-      "label": "Audience",
+      "label": "Plays",
       "backdrop": "floaters",
-      "lead": "You watched",
-      "value": "12,400",
-      "trail": "hours of it.",
-      "note": "We're not sure that's healthy.",
-      "source": "YouTube Studio"
+      "lead": "You hit play",
+      "value": "20,223",
+      "trail": "times.",
+      "note": "29,174 minutes on YouTube alone. We're not sure that's healthy.",
+      "source": "YouTube views and podcast plays · Watch time is the 12 months to 18 Dec"
+    },
+    {
+      "kind": "stat",
+      "id": "growth",
+      "act": "Side A",
+      "label": "Growth",
+      "backdrop": "warp",
+      "lead": "Second half of the year:",
+      "value": "+204%",
+      "trail": "more YouTube views than the first.",
+      "note": "October alone brought 6,008.",
+      "source": "YouTube, July to December against January to June"
     },
     {
       "kind": "stat",
@@ -56,26 +69,26 @@
       "label": "Countries",
       "backdrop": "ribbon",
       "lead": "From Perth to",
-      "value": "41",
+      "value": "91",
       "trail": "countries.",
-      "note": "Hello, United States.",
-      "source": "YouTube Studio"
+      "note": "Hello, United States. You're a quarter of our listeners.",
+      "source": "Podcast apps, all platforms"
     },
     {
       "kind": "list",
       "id": "top-episodes",
       "act": "Side A",
       "label": "Top 5 episodes",
-      "backdrop": "ribbon",
+      "backdrop": "floaters",
       "lead": "Your most-played tracks.",
       "items": [
-        { "rank": 5, "episode": 75, "title": "The Human Bottleneck", "value": "6.2K" },
-        { "rank": 4, "episode": 68, "title": "One-Person Startups", "value": "7.4K" },
-        { "rank": 3, "episode": 67, "title": "Local AI Models", "value": "8.1K" },
-        { "rank": 2, "episode": 65, "title": "Working with AI Agents", "value": "9.8K" },
-        { "rank": 1, "episode": 64, "title": "Vibe Coding with Power Tools", "value": "14.3K" }
+        { "rank": 5, "episode": 44, "title": "Is This the Death of Software?", "value": "59 min" },
+        { "rank": 4, "episode": 69, "title": "Agents with Wallets", "value": "75 min" },
+        { "rank": 3, "episode": 71, "title": "Why the AI Industry Is Getting It Wrong", "guest": "Paul Itoi", "value": "67 min" },
+        { "rank": 2, "episode": 57, "title": "Personal AI You Can Trust", "guest": "Mark Suman", "value": "105 min" },
+        { "rank": 1, "episode": 72, "title": "The Internet We Deserve", "guest": "FIPs", "value": "76 min" }
       ],
-      "source": "YouTube Studio, views"
+      "source": "YouTube, ranked by watch time"
     },
     {
       "kind": "label",
@@ -86,14 +99,14 @@
       "title": "Nutrition Facts",
       "subtitle": "Intelligence Snacks, 2026",
       "servings": [
-        ["Servings per year", "52 episodes"],
-        ["Serving size", "41 min"]
+        ["Servings per year", "47 episodes"],
+        ["Serving size", "70 min"]
       ],
       "rows": [
-        ["Big ideas", "140"],
-        ["Guests", "38"],
-        ["Times we said \"agent\"", "412"],
-        ["Predictions right", "7 of 11"],
+        ["Big ideas", "203"],
+        ["Shorts", "134"],
+        ["Countries", "91"],
+        ["Listeners who came back", "78%"],
         ["Hype", "0% Daily Value"]
       ],
       "footnote": "May contain traces of software opinions."

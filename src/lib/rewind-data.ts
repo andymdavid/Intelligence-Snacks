@@ -8,7 +8,7 @@ interface ScreenBase { id: string; act: string; label: string; backdrop: Backdro
 
 export interface IntroScreen extends ScreenBase { kind: 'intro'; eyebrow: string; lead: string; value: string; cta: string }
 export interface StatScreen extends ScreenBase { kind: 'stat'; lead: string; value: string; trail: string; note?: string; tapeHours?: number; source: string }
-export interface ListScreen extends ScreenBase { kind: 'list'; lead: string; items: { rank: number; episode: number; title: string; value: string }[]; source: string }
+export interface ListScreen extends ScreenBase { kind: 'list'; lead: string; items: { rank: number; episode: number; title: string; guest?: string; value: string }[]; source: string }
 export interface LabelScreen extends ScreenBase { kind: 'label'; title: string; subtitle: string; servings: [string, string][]; rows: [string, string][]; footnote: string }
 export interface FlipScreen extends ScreenBase { kind: 'flip'; lead: string; eyebrow: string; value: string; trail: string }
 
