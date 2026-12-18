@@ -485,6 +485,122 @@ button { font: inherit; }
 
 .rw-postcard-to small { display: block; margin-bottom: .4rem; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(0, 0, 0, .55); }
 
+/* ---------- Clip: a real clip in a VHS frame ---------- */
+
+.rw[data-backdrop='tv'] .rw-vignette { opacity: 0; }
+.rw[data-backdrop='tv'] .rw-grain { opacity: .3; }
+
+.rw-screen--clip { padding: 0; }
+.rw-clip { position: absolute; inset: 0; display: grid; place-items: center; }
+
+.rw-clip-intro {
+  margin: 0;
+  padding: 0 var(--gutter);
+  font: 400 clamp(1.75rem, 4vw, 3.5rem)/1.1 var(--font-page-title);
+  letter-spacing: -.02em;
+}
+
+.rw-tv { position: absolute; inset: 0; overflow: hidden; background: #050709; }
+.rw-tv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.rw-tv-nosignal {
+  position: absolute;
+  /* Oversized so the jittering static never shows an edge. */
+  inset: -60px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: rw-grain .25s steps(3) infinite;
+}
+
+.rw-tv-nosignal span { font: 400 clamp(4rem, 14vw, 12rem)/.8 var(--font-pixel); text-transform: uppercase; color: var(--cream); text-shadow: 3px 0 rgba(252, 47, 4, .8), -3px 0 rgba(80, 200, 255, .6); }
+.rw-tv-nosignal small { font: 500 .8125rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cream); background: rgba(5, 7, 9, .8); padding: 6px 10px; }
+
+.rw-tv-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, transparent 0 40%, rgba(245, 244, 239, .07) 46%, transparent 52%);
+  background-size: 100% 100%, 100% 300%;
+  animation: rw-roll 6s linear infinite;
+}
+
+@keyframes rw-roll { from { background-position: 0 0, 0 100%; } to { background-position: 0 0, 0 -200%; } }
+
+.rw-tv-osd, .rw-tv-live {
+  position: absolute;
+  top: calc(var(--gutter) + var(--button) + 26px);
+  margin: 0;
+  font: 400 clamp(1.5rem, 2.4vw, 2.25rem)/1 var(--font-pixel);
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 2px 0 rgba(252, 47, 4, .7), -2px 0 rgba(80, 200, 255, .5);
+}
+
+.rw-tv-osd { left: var(--gutter); }
+.rw-tv-live { right: var(--gutter); display: flex; align-items: center; gap: .3em; }
+.rw-tv-live::before { content: ''; width: .45em; height: .45em; border-radius: 50%; background: var(--signal); animation: rw-rec 1.2s steps(1) infinite; }
+
+.rw-tv-caption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--gutter) + var(--button) + 92px);
+  width: max-content;
+  max-width: min(900px, calc(100% - 2 * var(--gutter)));
+  margin: 0;
+  transform: translateX(-50%);
+  padding: .2em .45em;
+  background: rgba(0, 0, 0, .78);
+  font: 600 clamp(1.15rem, 2.3vw, 2rem)/1.25 var(--font-body);
+  text-align: center;
+  color: #fff;
+}
+
+.rw-tv-caption:empty { display: none; }
+
+.rw-tv-lower {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + var(--button) + 22px);
+  display: flex;
+  align-items: stretch;
+  height: clamp(40px, 5vh, 52px);
+  overflow: hidden;
+}
+
+.rw-tv-lower strong {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0 clamp(.75rem, 1.5vw, 1.25rem);
+  background: var(--signal);
+  color: #000;
+  font: 700 clamp(.9rem, 1.4vw, 1.25rem)/1 var(--font-display);
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+
+.rw-tv-ticker { flex: 1; display: flex; align-items: center; overflow: hidden; background: rgba(245, 244, 239, .94); color: #000; }
+.rw-tv-ticker span { flex: none; padding-left: 1.5rem; white-space: nowrap; font: 700 clamp(.9rem, 1.4vw, 1.2rem)/1 var(--font-display); text-transform: uppercase; animation: rw-ticker 14s linear infinite; }
+
+@keyframes rw-ticker { to { transform: translateX(-50%); } }
+
+.rw-tv-credit {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + var(--button) + 22px + clamp(40px, 5vh, 52px) + 8px);
+  margin: 0;
+  font: 400 .6875rem/1 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(245, 244, 239, .7);
+}
+
 /* ---------- Flip ---------- */
 
 .rw-side { display: flex; align-items: center; justify-content: center; gap: clamp(.25rem, 1vw, 1rem); }
@@ -645,6 +761,9 @@ button { font: inherit; }
   .rw-postcard-to { grid-column: 1; grid-row: 1; }
   .rw-stamp { grid-column: 2; grid-row: 1; width: 72px; }
   .rw-postmark { top: -10px; right: 40px; width: 84px; }
+  /* Landscape clips letterbox on phones, like a TV, rather than losing the speaker to a crop. */
+  .rw-tv-video { object-fit: contain; }
+  .rw-tv-osd, .rw-tv-live { top: calc(var(--gutter) + var(--button) + 52px); font-size: 1.5rem; }
 
   /* The studio sits at the bottom, wider than the screen so the hosts frame the table. */
   .rw-studio img {
@@ -669,5 +788,5 @@ button { font: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rw-grain, .rw-rec, .rw-glyph, .rw-reel-hub, .rw-studio img, .rw-cta::after { animation: none; }
+  .rw-grain, .rw-rec, .rw-glyph, .rw-reel-hub, .rw-studio img, .rw-cta::after, .rw-tv-scan, .rw-tv-nosignal, .rw-tv-ticker span { animation: none; }
 }

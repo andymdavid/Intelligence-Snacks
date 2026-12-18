@@ -110,6 +110,9 @@ export function initRewind(root: HTMLElement) {
       if (node.parentElement?.closest('.rw-source, .rw-sr')) continue;
       words += (node.textContent ?? '').split(/\s+/).filter(Boolean).length;
     }
+    // A clip screen holds for the clip itself, plus a beat after.
+    const tv = screen.querySelector<HTMLElement>('[data-in="tv"]');
+    if (tv) return Number(tv.dataset.at) * TEMPO + Number(tv.dataset.seconds) * 1000 + 1500;
     return lastArrival + 1000 + Math.min(MAX_READ_MS, Math.max(MIN_READ_MS, words * READ_MS_PER_WORD));
   });
 
@@ -118,6 +121,7 @@ export function initRewind(root: HTMLElement) {
   let sound: Tape | undefined;
   let soundOn = false;
   let paused = false;
+  let liveClip: HTMLVideoElement | undefined;
 
   // ---------- Backdrops ----------
   const orientation = () => (innerHeight > innerWidth ? 'portrait' : 'landscape');
@@ -164,6 +168,7 @@ export function initRewind(root: HTMLElement) {
     const backdrop = screen.dataset.backdrop!;
     if (LOOPS.includes(backdrop)) loadLoop(backdrop);
     screen.querySelectorAll<HTMLElement>('[data-glyph]').forEach((glyph) => { new Image().src = sheetUrl(glyph); });
+    screen.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => { video.preload = 'auto'; });
   };
 
   // ---------- Arrival pieces ----------
@@ -221,6 +226,30 @@ export function initRewind(root: HTMLElement) {
       element.style.opacity = '1';
       void typeInto(element, element.dataset.text ?? '', id, TYPE_MS);
     },
+    // Cut to the clip: a flicker on, then the tape plays with captions and the counter running.
+    tv: (element, id) => {
+      animateIn(element, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0.25, offset: 0.35 }, { opacity: 1 }], 420);
+      if (soundOn) sound?.clunk();
+      const video = element.querySelector<HTMLVideoElement>('[data-clip]');
+      const osd = element.querySelector<HTMLElement>('[data-osd]')!;
+      const caption = element.querySelector<HTMLElement>('[data-caption]')!;
+      const captions = JSON.parse(element.dataset.captions ?? '[]') as { at: number; text: string }[];
+      if (video) {
+        liveClip = video;
+        video.muted = !soundOn;
+        video.currentTime = 0;
+        void video.play().catch(() => {});
+      }
+      const start = performance.now();
+      const tick = () => {
+        if (id !== run) return;
+        const t = video ? video.currentTime : (performance.now() - start) / 1000;
+        osd.textContent = `0:00:${String(Math.floor(t)).padStart(2, '0')}`;
+        caption.textContent = [...captions].reverse().find((line) => t >= line.at)?.text ?? '';
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    },
     voxels: (element, id) => {
       const glyphs = [...element.querySelectorAll<HTMLElement>('[data-glyph]')];
       const landings = glyphs.map(async (glyph, i) => {
@@ -241,6 +270,8 @@ export function initRewind(root: HTMLElement) {
       if (element.dataset.in === 'voxels') element.classList.remove('is-settled');
     });
     screen.querySelectorAll<HTMLElement>('[data-glyph]').forEach((glyph) => setFrame(glyph, reducedMotion ? frames - 1 : 0));
+    screen.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => { video.pause(); video.currentTime = 0; });
+    screen.querySelectorAll<HTMLElement>('[data-caption]').forEach((caption) => { caption.textContent = ''; });
   };
 
   const choreograph = (screen: HTMLElement, id: number) => {
@@ -360,6 +391,8 @@ export function initRewind(root: HTMLElement) {
     progress?.cancel();
     if (!reducedMotion) await smearOut(current, direction);
     current.getAnimations().forEach((animation) => animation.cancel());
+    current.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => video.pause());
+    liveClip = undefined;
     index = target;
     leaving = false;
     show(screens[index]!, direction);
@@ -385,6 +418,7 @@ export function initRewind(root: HTMLElement) {
     sound ??= createTape();
     sound.setHiss(soundOn);
     if (soundOn) sound.click();
+    if (liveClip) liveClip.muted = !soundOn;
     soundButton.setAttribute('aria-pressed', String(soundOn));
     soundButton.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
   });

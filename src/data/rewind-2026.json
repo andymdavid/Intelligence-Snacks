@@ -1,7 +1,7 @@
 {
   "draft": false,
   "period": "1 Jan to 18 Dec 2026",
-  "totalScreens": 23,
+  "totalScreens": 24,
   "screens": [
     {
       "kind": "intro",
@@ -84,6 +84,20 @@
       "trail": "more YouTube views than the first.",
       "note": "October alone brought 6,008.",
       "source": "YouTube, July to December against January to June"
+    },
+    {
+      "kind": "clip",
+      "id": "statement",
+      "act": "Side A",
+      "label": "A statement",
+      "backdrop": "tv",
+      "intro": "We reached out for comment.",
+      "kicker": "Breaking",
+      "ticker": "Intelligence Snacks views up 204% · The world reacts · Experts stunned ·",
+      "clip": null,
+      "seconds": 8,
+      "captions": [],
+      "credit": ""
     },
     {
       "kind": "stat",

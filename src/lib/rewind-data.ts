@@ -2,7 +2,7 @@
 import raw from '@/data/rewind-2026.json';
 import glyphManifest from '../../public/rewind/glyphs/manifest.json';
 
-export type Backdrop = 'ribbon' | 'warp' | 'floaters' | 'reel' | 'studio' | 'studio-close' | 'paper';
+export type Backdrop = 'ribbon' | 'warp' | 'floaters' | 'reel' | 'studio' | 'studio-close' | 'paper' | 'tv';
 
 interface ScreenBase { id: string; act: string; label: string; backdrop: Backdrop; period?: string }
 
@@ -15,7 +15,13 @@ export interface FlipScreen extends ScreenBase { kind: 'flip'; lead: string; eye
 export interface PostcardScreen extends ScreenBase { kind: 'postcard'; lead: string; to: string; message: string[]; signoff: string; postmark: string; source: string }
 export interface NumberOneScreen extends ScreenBase { kind: 'number-one'; eyebrow: string; value: string; lead: string; title: string; episode: number; guest?: string; trail: string; source: string }
 
-export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen | PostcardScreen | NumberOneScreen;
+// A real clip in a VHS frame. `clip` is the name passed to scripts/rewind/vhs-clip.mjs; null shows No Signal.
+export interface ClipScreen extends ScreenBase {
+  kind: 'clip'; intro: string; kicker: string; ticker: string; clip: string | null; seconds: number;
+  captions: { at: number; text: string }[]; credit: string;
+}
+
+export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen | PostcardScreen | NumberOneScreen | ClipScreen;
 
 export interface RewindData { draft: boolean; period: string; totalScreens: number; screens: RewindScreen[] }
 

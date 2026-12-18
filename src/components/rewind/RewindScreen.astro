@@ -127,6 +127,32 @@ const headingId = `rw-heading-${screen.id}`;
     </div>
   )}
 
+  {screen.kind === 'clip' && (
+    <div class="rw-clip">
+      <h2 class="rw-sr" id={headingId}>{screen.label}</h2>
+      <p class="rw-clip-intro" data-in="type" data-at="200">{screen.intro}</p>
+      <div class="rw-tv" data-in="tv" data-at="2000" data-seconds={screen.seconds} data-captions={JSON.stringify(screen.captions)}>
+        {screen.clip ? (
+          <video class="rw-tv-video" data-clip muted playsinline preload="none" poster={`/rewind/clips/${screen.clip}-poster.webp`}>
+            <source src={`/rewind/clips/${screen.clip}.webm`} type="video/webm" />
+            <source src={`/rewind/clips/${screen.clip}.mp4`} type="video/mp4" />
+          </video>
+        ) : (
+          <div class="rw-tv-nosignal"><span>No signal</span><small>Clip goes here</small></div>
+        )}
+        <div class="rw-tv-scan"></div>
+        <p class="rw-tv-osd" aria-hidden="true">▶ Play <span data-osd>0:00:00</span></p>
+        <p class="rw-tv-live" aria-hidden="true">Live</p>
+        <p class="rw-tv-caption" data-caption aria-live="polite"></p>
+        <div class="rw-tv-lower">
+          <strong>{screen.kicker}</strong>
+          <span class="rw-tv-ticker"><span>{screen.ticker} {screen.ticker} </span></span>
+        </div>
+        {screen.credit && <p class="rw-tv-credit">{screen.credit}</p>}
+      </div>
+    </div>
+  )}
+
   {screen.kind === 'flip' && (
     <div class="rw-stack">
       <h2 class="rw-headline" id={headingId}>
