@@ -1,7 +1,8 @@
 ---
 // One screen of the story. Elements marked data-in arrive in sequence: data-at is ms after the screen lands.
 import VoxelNumber from './VoxelNumber.astro';
-import { sourceLine, pad, type RewindScreen } from '@/lib/rewind-data';
+// Each screen's source and period stay in the data file for checking; they aren't shown on screen.
+import { pad, type RewindScreen } from '@/lib/rewind-data';
 
 interface Props { screen: RewindScreen; number: number }
 const { screen, number } = Astro.props;
@@ -38,7 +39,6 @@ const headingId = `rw-heading-${screen.id}`;
         <span class="rw-trail" data-in="rise" data-at="1350">{screen.trail}</span>
       </h2>
       {screen.note && <p class="rw-note" data-in="type" data-at="1800">{screen.note}</p>}
-      <p class="rw-source" data-in="rise" data-at="2100">{sourceLine(screen.source, screen.period)}</p>
     </div>
   )}
 
@@ -60,7 +60,6 @@ const headingId = `rw-heading-${screen.id}`;
           <span class="rw-track-title"><span>Coming up next</span></span>
         </li>
       </ol>
-      <p class="rw-source" data-in="rise" data-at={1200 + screen.items.length * 800}>{sourceLine(screen.source, screen.period)}</p>
     </div>
   )}
 
@@ -97,7 +96,6 @@ const headingId = `rw-heading-${screen.id}`;
       </h2>
       <p class="rw-one-meta" data-in="type" data-at="2300">Episode {screen.episode}{screen.guest && ` · with ${screen.guest}`}</p>
       <p class="rw-trail" data-in="rise" data-at="2900">{screen.trail}</p>
-      <p class="rw-source" data-in="rise" data-at="3200">{sourceLine(screen.source, screen.period)}</p>
     </div>
   )}
 
@@ -123,7 +121,6 @@ const headingId = `rw-heading-${screen.id}`;
           <p class="rw-postcard-to"><small>To</small>{screen.to}</p>
         </div>
       </div>
-      <p class="rw-source" data-in="rise" data-at={2200 + screen.message.length * 1000}>{sourceLine(screen.source, screen.period)}</p>
     </div>
   )}
 
@@ -143,6 +140,12 @@ const headingId = `rw-heading-${screen.id}`;
         <div class="rw-tv-scan"></div>
         <p class="rw-tv-osd" aria-hidden="true">▶ Play <span data-osd>0:00:00</span></p>
         <p class="rw-tv-live" aria-hidden="true">Live</p>
+        {screen.clip && (
+          <button class="rw-tv-sound" type="button" data-sound-nudge>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
+            Tap for sound
+          </button>
+        )}
         <p class="rw-tv-caption" data-caption aria-live="polite"></p>
         <div class="rw-tv-lower">
           <strong>{screen.kicker}</strong>

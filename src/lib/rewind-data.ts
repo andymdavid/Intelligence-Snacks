@@ -32,8 +32,6 @@ export const pad = (n: number) => String(n).padStart(2, '0');
 export const trackLabel = (screen: RewindScreen, number: number) =>
   screen.act.startsWith('Side') ? `${screen.act} · Track ${pad(number)} · ${screen.label}` : `${screen.act} · ${screen.label}`;
 
-export const sourceLine = (source: string, period = rewind.period) => `${source} · ${period}${rewind.draft ? ' · Draft data' : ''}`;
-
 export interface Glyph { char: string; file: string; still: string; width: number }
 
 const glyphs = glyphManifest.glyphs as Record<string, Omit<Glyph, 'char'>>;

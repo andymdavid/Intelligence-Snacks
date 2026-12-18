@@ -103,11 +103,11 @@ export function initRewind(root: HTMLElement) {
   // How long each screen stays up: its last arrival, plus reading time for every word on it.
   const durations = screens.map((screen) => {
     const lastArrival = Math.max(0, ...[...screen.querySelectorAll<HTMLElement>('[data-in]')].map((element) => Number(element.dataset.at ?? 0))) * TEMPO;
-    // Count the words people read: skip source lines and screen-reader duplicates.
+    // Count the words people read, skipping screen-reader duplicates.
     const walker = document.createTreeWalker(screen, NodeFilter.SHOW_TEXT);
     let words = 0;
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (node.parentElement?.closest('.rw-source, .rw-sr')) continue;
+      if (node.parentElement?.closest('.rw-sr')) continue;
       words += (node.textContent ?? '').split(/\s+/).filter(Boolean).length;
     }
     // A clip screen holds for the clip itself, plus a beat after.
@@ -404,6 +404,8 @@ export function initRewind(root: HTMLElement) {
   root.querySelector('[data-next]')!.addEventListener('click', next);
   prevButton.addEventListener('click', prev);
   root.querySelectorAll('[data-play]').forEach((button) => button.addEventListener('click', next));
+  // The clip screen offers sound inline, since the joke lands better heard.
+  root.querySelectorAll('[data-sound-nudge]').forEach((button) => button.addEventListener('click', () => { if (!soundOn) soundButton.click(); }));
   root.querySelector('[data-menu]')!.addEventListener('click', () => say('Screen list comes with the full story'));
   root.querySelector('[data-share]')!.addEventListener('click', async () => {
     const url = location.href;
@@ -419,6 +421,7 @@ export function initRewind(root: HTMLElement) {
     sound.setHiss(soundOn);
     if (soundOn) sound.click();
     if (liveClip) liveClip.muted = !soundOn;
+    root.classList.toggle('is-sound-on', soundOn);
     soundButton.setAttribute('aria-pressed', String(soundOn));
     soundButton.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
   });

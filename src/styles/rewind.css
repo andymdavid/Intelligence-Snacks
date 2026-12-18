@@ -241,13 +241,6 @@ button { font: inherit; }
   color: var(--type);
 }
 
-.rw-source {
-  margin: clamp(.25rem, 1.5vh, 1rem) 0 0;
-  font: 400 .6875rem/1.3 var(--font-mono);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 
 /* ---------- Voxel numbers ---------- */
 
@@ -329,7 +322,6 @@ button { font: inherit; }
 
 .rw-stack--list { width: min(720px, 100%); justify-items: stretch; }
 .rw-stack--list .rw-lead { text-align: left; margin-bottom: clamp(.5rem, 2vh, 1.5rem); }
-.rw-stack--list .rw-source { text-align: left; }
 
 .rw-tracklist { margin: 0; padding: 0; list-style: none; }
 
@@ -590,6 +582,31 @@ button { font: inherit; }
 
 @keyframes rw-ticker { to { transform: translateX(-50%); } }
 
+.rw-tv-sound {
+  position: absolute;
+  top: calc(var(--gutter) + var(--button) + 22px);
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--signal);
+  color: #000;
+  font: 500 .8125rem/1 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: rw-nudge 1.6s ease-in-out infinite;
+}
+
+.rw-tv-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rw.is-sound-on .rw-tv-sound { display: none; }
+
+@keyframes rw-nudge { 50% { scale: 1.06; } }
+
 .rw-tv-credit {
   position: absolute;
   right: var(--gutter);
@@ -765,6 +782,7 @@ button { font: inherit; }
   .rw-tv-video { object-fit: contain; }
   .rw-tv-osd, .rw-tv-live { top: calc(var(--gutter) + var(--button) + 52px); font-size: 1.5rem; }
   .rw-tv-caption { bottom: calc(var(--gutter) + var(--button) + 150px); }
+  .rw-tv-sound { top: calc(var(--gutter) + var(--button) + 100px); }
   .rw-tv-credit { font-size: .5625rem; }
 
   /* The studio sits at the bottom, wider than the screen so the hosts frame the table. */
@@ -790,5 +808,5 @@ button { font: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rw-grain, .rw-rec, .rw-glyph, .rw-reel-hub, .rw-studio img, .rw-cta::after, .rw-tv-scan, .rw-tv-nosignal, .rw-tv-ticker span { animation: none; }
+  .rw-grain, .rw-rec, .rw-glyph, .rw-reel-hub, .rw-studio img, .rw-cta::after, .rw-tv-scan, .rw-tv-nosignal, .rw-tv-ticker span, .rw-tv-sound { animation: none; }
 }
