@@ -9,7 +9,7 @@ const { guest, rank, size = 'small', style } = Astro.props;
 const fit = (value: string) => (value.length > 9 ? 'is-long' : value.length > 6 ? 'is-mid' : undefined);
 ---
 
-<article class:list={['rw-card', `rw-card--${size}`, { 'is-placeholder': guest.placeholder }]} style={style}>
+<article class:list={['rw-card', `rw-card--${size}`]} style={style}>
   <div class="rw-card-strip" aria-hidden="true">
     <span class="rw-card-mark">Rewind 2026</span>
     <span class="rw-card-ep">{rank ? `Top guest No. ${rank}` : `Episode ${guest.episode}`}</span>

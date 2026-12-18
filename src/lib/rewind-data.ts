@@ -30,7 +30,7 @@ export interface TakesScreen extends ScreenBase { kind: 'takes'; lead: string; t
 export interface TopicsScreen extends ScreenBase { kind: 'topics'; lead: string; topics: { name: string; colour: string; ideas: number }[]; note?: string; source: string }
 export interface GuestsScreen extends ScreenBase { kind: 'guests'; lead: string; trail: string; guests: string[]; source: string }
 export interface GuestScreen extends ScreenBase { kind: 'guest'; rank: number; guest: string; lead: string; source: string }
-export interface Guest { id: string; name: string; role: string; episode: number; title: string; avatar: string; placeholder?: boolean; stats: { label: string; value: string }[] }
+export interface Guest { id: string; name: string; role: string; episode: number; title: string; avatar: string; stats: { label: string; value: string }[] }
 
 export interface VersusScreen extends ScreenBase { kind: 'versus'; lead: string; hosts: { name: string; share: number; avatar: string }[]; trail: string; note?: string; source: string }
 export interface QuoteScreen extends ScreenBase { kind: 'quote'; lead: string; quote: string; speaker: string; avatar: string; episode: number; title: string; source: string }

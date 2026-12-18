@@ -6,8 +6,7 @@ import { join } from 'node:path';
 
 const dir = new URL('../../src/content/transcripts/', import.meta.url).pathname;
 // Airtime counts speaking turns (how often each host got a word in) across the episodes since we
-// started filming, from 73. Episode 72's transcript has no guest label, so it's left out either way.
-const AIRTIME_EXCLUDE = new Set(['072']);
+// started filming, from 73.
 const AIRTIME_FROM = 73;
 const WORD = /\bagent(s|ic)?\b/gi;
 const MENTIONS_FOR_EPISODE = 5;
@@ -57,7 +56,7 @@ for (const file of files) {
   const mentions = text.match(WORD)?.length ?? 0;
   wordCount += mentions;
   episodes.push({ episode: Number(episode), mentions, counts: mentions >= MENTIONS_FOR_EPISODE });
-  if (AIRTIME_EXCLUDE.has(episode) || Number(episode) < AIRTIME_FROM) continue;
+  if (Number(episode) < AIRTIME_FROM) continue;
   const local = { Pete: 0, Andy: 0 };
   for (const turn of all) { const who = host(turn.speaker); if (who in local && turn.text.trim()) local[who] += 1; }
   airtime.Pete += local.Pete;

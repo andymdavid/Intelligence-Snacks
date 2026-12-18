@@ -192,7 +192,6 @@
       "lead": "The episode you couldn't stop watching.",
       "title": "The Internet We Deserve",
       "episode": 72,
-      "guest": "FIPs",
       "source": "YouTube, ranked by watch time",
       "thumbnail": "/images/episodes/episode-072-thumbnail.webp",
       "clip": "number-one",
@@ -560,7 +559,6 @@
       "lead": "Featuring",
       "trail": "Just some of the people around the table this year.",
       "guests": [
-        "fips",
         "mark-suman",
         "paul-itoi",
         "piers-cockram",
@@ -586,7 +584,7 @@
       "label": "Top guest No. 3",
       "backdrop": "floaters",
       "rank": 3,
-      "guest": "paul-itoi",
+      "guest": "piers-cockram",
       "lead": "Your top guests. At No. 3…",
       "source": "YouTube watch time of their episode"
     },
@@ -597,7 +595,7 @@
       "label": "Top guest No. 2",
       "backdrop": "ribbon",
       "rank": 2,
-      "guest": "mark-suman",
+      "guest": "paul-itoi",
       "lead": "At No. 2…",
       "source": "YouTube watch time of their episode"
     },
@@ -608,31 +606,12 @@
       "label": "Top guest No. 1",
       "backdrop": "floaters",
       "rank": 1,
-      "guest": "fips",
+      "guest": "mark-suman",
       "lead": "And the guest you watched most…",
       "source": "YouTube watch time of their episode"
     }
   ],
   "guests": [
-    {
-      "id": "fips",
-      "name": "FIPS",
-      "role": "Guest, episode 72",
-      "episode": 72,
-      "title": "The Internet We Deserve",
-      "avatar": "/images/intelligence-snacks-cassette-transparent.webp",
-      "placeholder": true,
-      "stats": [
-        {
-          "label": "Episode",
-          "value": "72"
-        },
-        {
-          "label": "Watch time",
-          "value": "No. 1"
-        }
-      ]
-    },
     {
       "id": "mark-suman",
       "name": "Mark Suman",
