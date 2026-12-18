@@ -764,6 +764,8 @@ button { font: inherit; }
   /* Landscape clips letterbox on phones, like a TV, rather than losing the speaker to a crop. */
   .rw-tv-video { object-fit: contain; }
   .rw-tv-osd, .rw-tv-live { top: calc(var(--gutter) + var(--button) + 52px); font-size: 1.5rem; }
+  .rw-tv-caption { bottom: calc(var(--gutter) + var(--button) + 150px); }
+  .rw-tv-credit { font-size: .5625rem; }
 
   /* The studio sits at the bottom, wider than the screen so the hosts frame the table. */
   .rw-studio img {
