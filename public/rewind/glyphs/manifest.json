@@ -1,0 +1,83 @@
+{
+  "frames": 30,
+  "fps": 30,
+  "height": 560,
+  "gridRows": 15,
+  "glyphs": {
+    "0": {
+      "file": "0.webp",
+      "still": "0-still.webp",
+      "width": 380
+    },
+    "1": {
+      "file": "1.webp",
+      "still": "1-still.webp",
+      "width": 288
+    },
+    "2": {
+      "file": "2.webp",
+      "still": "2-still.webp",
+      "width": 404
+    },
+    "3": {
+      "file": "3.webp",
+      "still": "3-still.webp",
+      "width": 404
+    },
+    "4": {
+      "file": "4.webp",
+      "still": "4-still.webp",
+      "width": 380
+    },
+    "5": {
+      "file": "5.webp",
+      "still": "5-still.webp",
+      "width": 380
+    },
+    "6": {
+      "file": "6.webp",
+      "still": "6-still.webp",
+      "width": 404
+    },
+    "7": {
+      "file": "7.webp",
+      "still": "7-still.webp",
+      "width": 380
+    },
+    "8": {
+      "file": "8.webp",
+      "still": "8-still.webp",
+      "width": 404
+    },
+    "9": {
+      "file": "9.webp",
+      "still": "9-still.webp",
+      "width": 404
+    },
+    "%": {
+      "file": "percent.webp",
+      "still": "percent-still.webp",
+      "width": 518
+    },
+    "+": {
+      "file": "plus.webp",
+      "still": "plus-still.webp",
+      "width": 426
+    },
+    ",": {
+      "file": "comma.webp",
+      "still": "comma-still.webp",
+      "width": 242
+    },
+    ".": {
+      "file": "dot.webp",
+      "still": "dot-still.webp",
+      "width": 242
+    },
+    "K": {
+      "file": "K.webp",
+      "still": "K-still.webp",
+      "width": 380
+    }
+  }
+}
