@@ -137,12 +137,16 @@
       "to": "Our listeners in the United States",
       "message": [
         "One in four of our listeners is in the US.",
-        "Thanks for letting two Australians into your ears.",
+        "Thanks for letting two blokes in Australia into your ears.",
         "Big love to the UK, Canada, the Netherlands and Germany too."
       ],
-      "signoff": "Pete and Andy",
+      "signoff": "Pete & Andy",
       "postmark": "Perth WA · 2026",
-      "source": "Podcast apps, all platforms"
+      "source": "Podcast apps, all platforms",
+      "avatars": [
+        "/rewind/people/pete.webp",
+        "/rewind/people/andy.webp"
+      ]
     },
     {
       "kind": "list",
@@ -229,7 +233,7 @@
         ],
         [
           "Hype",
-          "0% Daily Value"
+          "100% Daily Value"
         ]
       ],
       "footnote": "May contain traces of software opinions."

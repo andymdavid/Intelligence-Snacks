@@ -15,6 +15,14 @@
   font-display: swap;
 }
 
+/* Caveat, the signature face from the Ambulando letter sign-off (SIL OFL, see public/fonts/Caveat-OFL.txt). */
+@font-face {
+  font-family: 'Caveat';
+  src: url('/fonts/Caveat-Latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --night: #0b1017;
   --cream: #f5f4ef;
@@ -432,8 +440,11 @@ button { font: inherit; }
 
 .rw-postcard-message { display: grid; align-content: start; gap: .75em; padding-right: clamp(1rem, 2.5vw, 2rem); border-right: 1px solid rgba(0, 0, 0, .25); }
 .rw-postcard-message p { margin: 0; min-height: 1.35em; font: 400 clamp(1.05rem, 1.75vw, 1.4rem)/1.35 var(--font-page-title); letter-spacing: -.01em; }
-.rw-postcard-signoff::before { content: '— '; }
-.rw-postcard-signoff { color: var(--signal); }
+.rw-postcard-signoff { display: flex; align-items: center; gap: .75rem; margin-top: .4rem; }
+.rw-postcard-faces { display: flex; }
+.rw-postcard-faces img { width: clamp(40px, 4vw, 52px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 2px solid #fffdf7; background: #e9e6dc; }
+.rw-postcard-faces img + img { margin-left: -12px; }
+.rw-signature { font: 500 clamp(1.9rem, 3vw, 2.6rem)/1 'Caveat', cursive; color: #111; rotate: -3deg; transform-origin: left center; }
 
 .rw-postcard-side { position: relative; display: grid; align-content: space-between; justify-items: end; }
 

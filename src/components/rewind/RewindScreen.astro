@@ -105,7 +105,10 @@ const headingId = `rw-heading-${screen.id}`;
       <div class="rw-postcard" data-in="feed" data-at="700">
         <div class="rw-postcard-message">
           {screen.message.map((line, index) => <p data-in="type" data-at={1500 + index * 1000}>{line}</p>)}
-          <p class="rw-postcard-signoff" data-in="rise" data-at={1500 + screen.message.length * 1000}>{screen.signoff}</p>
+          <div class="rw-postcard-signoff" data-in="rise" data-at={1500 + screen.message.length * 1000}>
+            <span class="rw-postcard-faces" aria-hidden="true">{screen.avatars.map((src) => <img src={src} alt="" width="96" height="96" />)}</span>
+            <span class="rw-signature">{screen.signoff}</span>
+          </div>
         </div>
         <div class="rw-postcard-side">
           <div class="rw-stamp" data-in="pop" data-at="1100">

@@ -12,7 +12,7 @@ export interface ListScreen extends ScreenBase { kind: 'list'; lead: string; ite
 export interface LabelScreen extends ScreenBase { kind: 'label'; title: string; subtitle: string; servings: [string, string][]; rows: [string, string][]; footnote: string }
 export interface FlipScreen extends ScreenBase { kind: 'flip'; lead: string; eyebrow: string; value: string; trail: string }
 
-export interface PostcardScreen extends ScreenBase { kind: 'postcard'; lead: string; to: string; message: string[]; signoff: string; postmark: string; source: string }
+export interface PostcardScreen extends ScreenBase { kind: 'postcard'; lead: string; to: string; message: string[]; signoff: string; avatars: string[]; postmark: string; source: string }
 export interface NumberOneScreen extends ScreenBase { kind: 'number-one'; eyebrow: string; value: string; lead: string; title: string; episode: number; guest?: string; trail: string; source: string }
 
 // A real clip in a VHS frame. `clip` is the name passed to scripts/rewind/vhs-clip.mjs; null shows No Signal.
