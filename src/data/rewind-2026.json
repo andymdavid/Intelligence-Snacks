@@ -94,7 +94,7 @@
       "kicker": "Breaking",
       "ticker": "Intelligence Snacks views up 204% · The world reacts · Experts stunned ·",
       "clip": "statement",
-      "seconds": 6.3,
+      "seconds": 8.8,
       "captions": [
         {
           "at": 0.1,
@@ -107,6 +107,10 @@
         {
           "at": 4.9,
           "text": "Billions. Could be a trillion."
+        },
+        {
+          "at": 6.15,
+          "text": "It could be over years, trillions of dollars."
         }
       ],
       "credit": "The White House · Press conference, Miami, Dec 2026"
