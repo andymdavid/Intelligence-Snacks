@@ -268,14 +268,14 @@ export function initRewind(root: HTMLElement) {
     // VU meters bounce like live audio, then settle on each host's share.
     meters: (element, id) => {
       animateIn(element, [{ opacity: 0, transform: 'translateY(1rem)' }, { opacity: 1, transform: 'none' }], 500);
-      const hosts = [...element.querySelectorAll<HTMLElement>('[data-share]')];
+      const hosts = [...element.querySelectorAll<HTMLElement>('[data-airtime]')];
       const start = performance.now();
       const BOUNCE_MS = 1900;
       const tick = (now: number) => {
         if (id !== run) return;
         const t = now - start;
         for (const host of hosts) {
-          const share = Number(host.dataset.share);
+          const share = Number(host.dataset.airtime);
           const settle = Math.min(1, t / BOUNCE_MS);
           const live = 0.35 + Math.random() * 0.6;
           const level = (1 - settle) * live + settle * (share / 100);
@@ -476,7 +476,28 @@ export function initRewind(root: HTMLElement) {
   root.querySelectorAll('[data-play]').forEach((button) => button.addEventListener('click', next));
   // The clip screen offers sound inline, since the joke lands better heard.
   root.querySelectorAll('[data-sound-nudge]').forEach((button) => button.addEventListener('click', () => { if (!soundOn) soundButton.click(); }));
-  root.querySelector('[data-menu]')!.addEventListener('click', () => say('Screen list comes with the full story'));
+  // The tracklist: pauses the story while open, and jumps to any screen.
+  const menu = root.querySelector<HTMLDialogElement>('[data-menu-panel]')!;
+  let pausedBeforeMenu = false;
+  root.querySelector('[data-menu]')!.addEventListener('click', () => {
+    pausedBeforeMenu = paused;
+    setPaused(true);
+    menu.querySelectorAll('[data-go]').forEach((item) => item.toggleAttribute('aria-current', Number((item as HTMLElement).dataset.go) === index));
+    menu.showModal();
+    menu.querySelector<HTMLElement>('[aria-current]')?.focus();
+  });
+  menu.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (event) => {
+    if (event.target === menu) { menu.close(); return; }
+    const item = (event.target as HTMLElement).closest<HTMLElement>('[data-go]');
+    if (!item) return;
+    const target = Number(item.dataset.go);
+    menu.close();
+    if (target === index) return;
+    pausedBeforeMenu = false;
+    void go(target);
+  });
+  menu.addEventListener('close', () => { if (!pausedBeforeMenu && !leaving) setPaused(false); });
   root.querySelector('[data-share]')!.addEventListener('click', async () => {
     const url = location.href;
     try {
@@ -527,12 +548,13 @@ export function initRewind(root: HTMLElement) {
 
   let wheelLock = 0;
   addEventListener('wheel', (event: WheelEvent) => {
-    if (Math.abs(event.deltaY) < 24 || performance.now() < wheelLock) return;
+    if (menu.open || Math.abs(event.deltaY) < 24 || performance.now() < wheelLock) return;
     wheelLock = performance.now() + 900;
     if (event.deltaY > 0) next(); else prev();
   }, { passive: true });
 
   addEventListener('keydown', (event: KeyboardEvent) => {
+    if (menu.open) return;
     if ((event.target as HTMLElement).closest('button, a') && (event.key === ' ' || event.key === 'Enter')) return;
     if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(event.key)) { event.preventDefault(); next(); }
     else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); prev(); }

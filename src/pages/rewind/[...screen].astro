@@ -15,6 +15,14 @@ const { start } = Astro.props;
 const current = rewind.screens[start - 1]!;
 const labels = rewind.screens.map((screen, index) => trackLabel(screen, index + 1));
 const loops = ['ribbon', 'warp', 'floaters', 'reel'] as const;
+// The tracklist behind the menu button: screens grouped by act, like the inside of a J-card.
+const tracklist = rewind.screens.reduce<{ act: string; tracks: { number: number; label: string }[] }[]>((groups, screen, index) => {
+  const last = groups.at(-1);
+  const track = { number: index + 1, label: screen.label };
+  if (last?.act === screen.act) last.tracks.push(track);
+  else groups.push({ act: screen.act, tracks: [track] });
+  return groups;
+}, []);
 const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) => glyph.file) : [];
 ---
 
@@ -111,6 +119,27 @@ const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) =>
       </footer>
 
       <p class="rw-toast" data-toast role="status" aria-live="polite"></p>
+
+      <dialog class="rw-menu" data-menu-panel aria-labelledby="rw-menu-title">
+        <header class="rw-menu-head">
+          <p class="rw-menu-title" id="rw-menu-title">Tracklist</p>
+          <button class="rw-icon" type="button" data-menu-close aria-label="Close tracklist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+        <div class="rw-menu-sides">
+          {tracklist.map((group) => (
+            <section class="rw-menu-side">
+              <h2>{group.act}</h2>
+              <ol>
+                {group.tracks.map((track) => (
+                  <li><button type="button" data-go={track.number - 1}><span>{String(track.number).padStart(2, '0')}</span>{track.label}</button></li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </dialog>
 
       <svg class="rw-filters" aria-hidden="true" focusable="false">
         <filter id="rw-smear" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB">

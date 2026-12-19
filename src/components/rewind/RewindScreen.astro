@@ -227,7 +227,7 @@ const scatter = (index: number, count: number) => {
       <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
       <div class="rw-versus" data-in="meters" data-at="700">
         {screen.hosts.map((person) => (
-          <div class="rw-host" data-share={person.share}>
+          <div class="rw-host" data-airtime={person.share}>
             <img src={person.avatar} alt="" width="96" height="96" />
             <p class="rw-host-name">{person.name}</p>
             <div class="rw-meter" aria-hidden="true">{Array.from({ length: 20 }, () => <i></i>)}</div>

@@ -1149,6 +1149,45 @@ a.rw-cta { text-decoration: none; }
 .rw-spotlight::after { content: ''; position: absolute; inset: 0; background: #05080c; opacity: 0; transition: opacity 2.4s ease; }
 .rw.is-ended .rw-spotlight::after { opacity: .6; }
 
+/* ---------- Tracklist menu ---------- */
+
+.rw-menu {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1.5px solid rgba(245, 244, 239, .25);
+  border-radius: 18px;
+  background: #111821;
+  color: var(--cream);
+  overflow: auto;
+}
+.rw-menu::backdrop { background: rgba(5, 8, 12, .7); backdrop-filter: blur(6px); }
+.rw-menu-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 14px 24px; background: #111821; border-bottom: 1px solid var(--rule); }
+.rw-menu-title { margin: 0; font: 700 1.6rem/1 var(--font-display); letter-spacing: -.04em; }
+.rw-menu-head .rw-icon { width: 40px; height: 40px; }
+.rw-menu-sides { columns: 2; column-gap: 28px; padding: 8px 24px 24px; }
+.rw-menu-side { break-inside: avoid; }
+.rw-menu-side h2 { margin: 10px 0 6px; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--signal); }
+.rw-menu-side ol { margin: 0; padding: 0; list-style: none; }
+.rw-menu-side button {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--cream);
+  font: 500 1rem/1.2 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+}
+.rw-menu-side button span { flex: none; width: 1.4em; font: 400 1.1rem/1 var(--font-pixel); color: var(--muted); }
+.rw-menu-side button:hover, .rw-menu-side button:focus-visible { background: rgba(245, 244, 239, .08); outline: none; }
+.rw-menu-side button[aria-current] { background: rgba(252, 47, 4, .16); }
+.rw-menu-side button[aria-current] span { color: var(--signal); }
+
 /* ---------- Quiz and result pages ---------- */
 
 .rw-page { overflow-y: auto; touch-action: auto; }
@@ -1290,6 +1329,7 @@ a.rw-cta { text-decoration: none; }
   .rw-snack { --size: 26vw; }
   .rw-outro-links { flex-direction: column; align-items: stretch; width: min(320px, 84vw); }
   .rw-outro-link { text-align: center; }
+  .rw-menu-sides { columns: 1; padding: 4px 16px 20px; }
   .rw-quiz-answers { grid-template-columns: 1fr; }
   .rw-result-actions { flex-direction: column; align-items: stretch; width: min(320px, 100%); }
   .rw-share-panel[open] { grid-template-columns: 1fr; justify-items: center; }
