@@ -24,12 +24,7 @@ const { title, description, image, loop = 'floaters' } = Astro.props;
   </head>
   <body>
     <main class="rw rw-page">
-      <video class="rw-page-loop" autoplay muted playsinline loop poster={`/rewind/${loop}-landscape-poster.webp`} aria-hidden="true">
-        <source media="(max-aspect-ratio: 1/1)" src={`/rewind/${loop}-portrait.webm`} type="video/webm" />
-        <source media="(max-aspect-ratio: 1/1)" src={`/rewind/${loop}-portrait.mp4`} type="video/mp4" />
-        <source src={`/rewind/${loop}-landscape.webm`} type="video/webm" />
-        <source src={`/rewind/${loop}-landscape.mp4`} type="video/mp4" />
-      </video>
+      <video class="rw-page-loop" data-page-loop={loop} muted playsinline loop preload="auto" aria-hidden="true"></video>
       <div class="rw-page-shade" aria-hidden="true"></div>
       <div class="rw-grain" aria-hidden="true"></div>
       <header class="rw-chrome rw-chrome--top">
@@ -40,5 +35,37 @@ const { title, description, image, loop = 'floaters' } = Astro.props;
       </header>
       <div class="rw-page-body"><slot /></div>
     </main>
+    <script>
+      // The backdrop loop is started from script and kept running: Safari pauses autoplaying video
+      // when it chooses to (power saving, a stall at the loop point), so restart it if it stops or freezes.
+      const video = document.querySelector<HTMLVideoElement>('[data-page-loop]')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const orientation = () => (matchMedia('(max-aspect-ratio: 1/1)').matches ? 'portrait' : 'landscape');
+      let loaded = '';
+      const load = () => {
+        const name = `${video.dataset.pageLoop}-${orientation()}`;
+        if (name === loaded) return;
+        loaded = name;
+        video.poster = `/rewind/${name}-poster.webp`;
+        if (still) return;
+        video.innerHTML = `<source src="/rewind/${name}.webm" type="video/webm"><source src="/rewind/${name}.mp4" type="video/mp4">`;
+        video.load();
+        void video.play().catch(() => {});
+      };
+      const resume = () => { if (!still && !document.hidden && video.paused) void video.play().catch(() => {}); };
+      load();
+      addEventListener('resize', load);
+      video.addEventListener('pause', () => window.setTimeout(resume, 100));
+      video.addEventListener('ended', () => { video.currentTime = 0; resume(); });
+      document.addEventListener('visibilitychange', resume);
+      addEventListener('pointerdown', resume);
+      let last = -1;
+      window.setInterval(() => {
+        if (still || document.hidden) return;
+        if (!video.paused && video.currentTime === last) { video.currentTime = 0; void video.play().catch(() => {}); }
+        last = video.currentTime;
+        resume();
+      }, 2000);
+    </script>
   </body>
 </html>
