@@ -22,6 +22,13 @@ const scatter = (index: number, count: number) => {
   const shift = (cols - inRow) / 2;
   return `--x:${((col + shift + 0.5) / cols) * 100 + jitter(1) * 3}%;--y:${((row + 0.5) / rows) * 100 + jitter(2) * 5}%;--r:${jitter(3) * 12}deg`;
 };
+// Typed lines that follow one another: each starts once the one before has finished typing.
+// Typing runs at 30ms a character in real time, while data-at is stretched by the player's 1.4 tempo.
+const typedStarts = (lines: string[], from: number, gap = 250) => {
+  let at = from;
+  return lines.map((line) => { const start = at; at += Math.ceil((line.length * 30) / 1.4) + gap; return start; });
+};
+const postcardAt = screen.kind === 'postcard' ? typedStarts([...screen.message, ''], 1500) : [];
 ---
 
 <section
@@ -136,8 +143,8 @@ const scatter = (index: number, count: number) => {
       <h2 class="rw-lead rw-lead--postcard" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
       <div class="rw-postcard" data-in="feed" data-at="700">
         <div class="rw-postcard-message">
-          {screen.message.map((line, index) => <p data-in="type" data-at={1500 + index * 1000}>{line}</p>)}
-          <div class="rw-postcard-signoff" data-in="rise" data-at={1500 + screen.message.length * 1000}>
+          {screen.message.map((line, index) => <p data-in="type" data-at={postcardAt[index]}>{line}</p>)}
+          <div class="rw-postcard-signoff" data-in="rise" data-at={postcardAt[screen.message.length]}>
             <span class="rw-postcard-faces" aria-hidden="true">{screen.avatars.map((src) => <img src={src} alt="" width="96" height="96" />)}</span>
             <span class="rw-signature">{screen.signoff}</span>
           </div>
