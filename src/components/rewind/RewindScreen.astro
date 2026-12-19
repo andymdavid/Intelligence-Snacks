@@ -376,7 +376,7 @@ const postcardAt = screen.kind === 'postcard' ? typedStarts([...screen.message, 
       <h2 class="rw-headline" id={headingId}>
         <span class="rw-lead" data-in="rise" data-at="500">{screen.lead}</span>
         <VoxelNumber value={screen.value} class="rw-voxels--hero" at={800} />
-        <span class="rw-trail rw-trail--loading" data-in="rise" data-at="1700">{screen.trail}</span>
+        {screen.trail && <span class="rw-trail rw-trail--loading" data-in="rise" data-at="1700">{screen.trail}</span>}
       </h2>
       <nav class="rw-outro-links" aria-label="What next">
         {screen.links.map((link, index) => (
