@@ -1,7 +1,9 @@
 ---
-// Rewind 2026: the story at /unwrapped, with a deep link to every screen at /unwrapped/<n>/.
+// Unwrapped 2026: the story at /unwrapped, with a deep link to every screen at /unwrapped/<n>/.
 import '@/styles/rewind.css';
 import RewindScreen from '@/components/rewind/RewindScreen.astro';
+import QuizFlow from '@/components/rewind/QuizFlow.astro';
+import SnackResult from '@/components/rewind/SnackResult.astro';
 import { rewind, trackLabel, glyphFrames, glyphFps, glyphsFor } from '@/lib/rewind-data';
 
 export function getStaticPaths() {
@@ -35,13 +37,13 @@ const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1017" />
-    <title>Rewind 2026 · Intelligence Snacks</title>
+    <title>Unwrapped 2026 · Intelligence Snacks</title>
     <meta name="description" content={description} />
     {/* Every screen shares one canonical page and one preview: the story itself. */}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content="Rewind 2026 · Intelligence Snacks" />
+    <meta property="og:title" content="Unwrapped 2026 · Intelligence Snacks" />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={preview} />
     <meta property="og:image:width" content="1200" />
@@ -87,7 +89,7 @@ const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) =>
       <header class="rw-chrome rw-chrome--top">
         <a class="rw-pill rw-logo" href="/" aria-label="Intelligence Snacks home">
           <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
-          <span>Rewind 2026</span>
+          <span>Unwrapped 2026</span>
         </a>
         <p class="rw-track"><span class="rw-rec" aria-hidden="true"></span><span data-track>{labels[start - 1]}</span></p>
         <div class="rw-actions">
@@ -159,6 +161,17 @@ const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) =>
           <feGaussianBlur data-smear-blur stdDeviation="0 0" />
         </filter>
       </svg>
+
+      {/* The quiz opens over the story rather than on its own page, so the music keeps playing. */}
+      <dialog class="rw-quiz-layer" data-quiz-layer aria-label="Which snack are you?">
+        <button class="rw-icon rw-quiz-layer-close" type="button" data-quiz-close aria-label="Back to Unwrapped">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <div class="rw-quiz-layer-body">
+          <QuizFlow />
+          {rewind.quiz.personas.map((persona) => <SnackResult persona={persona} inStory />)}
+        </div>
+      </dialog>
     </main>
 
     <script>

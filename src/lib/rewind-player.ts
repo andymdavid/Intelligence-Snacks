@@ -1,4 +1,4 @@
-// Rewind 2026 story player: navigation, backdrops, arrival choreography, progress and sound.
+// Unwrapped 2026 story player: navigation, backdrops, arrival choreography, progress and sound.
 // Screens mark their parts with data-in (how it arrives) and data-at (ms after the screen lands).
 
 // Pacing: data-at times are stretched by TEMPO, and each screen then holds long enough to read.
@@ -11,6 +11,8 @@ const GLYPH_STAGGER = 240;
 const SPRITE_SPEED = 0.8;
 const TYPE_MS = 30;
 const LOOPS = ['ribbon', 'warp', 'floaters', 'reel'];
+
+import { initQuiz, initResult } from './rewind-quiz';
 
 type Tape = { context: AudioContext; click: () => void; clunk: () => void; whoosh: () => void };
 
@@ -569,10 +571,56 @@ export function initRewind(root: HTMLElement) {
     void go(target);
   });
   menu.addEventListener('close', () => { if (!pausedBeforeMenu && !leaving) setPaused(false); });
+
+  // ---------- Quiz layer ----------
+  // Take the quiz opens it over the story, so the music carries on. The address bar follows along
+  // (/unwrapped/quiz/, then the snack's own page) so a result can still be copied and shared.
+  const quizLayer = root.querySelector<HTMLDialogElement>('[data-quiz-layer]')!;
+  const quizSteps = quizLayer.querySelector<HTMLElement>('[data-quiz]')!;
+  const results = [...quizLayer.querySelectorAll<HTMLElement>('[data-result]')];
+  const outroIndex = screens.findIndex((screen) => screen.dataset.id === 'tape-stops');
+  let pausedBeforeQuiz = false;
+  const quizFlow = initQuiz(quizSteps, (persona) => {
+    quizSteps.hidden = true;
+    for (const result of results) {
+      result.hidden = result.dataset.result !== persona;
+      if (!result.hidden) initResult(result);
+    }
+    quizLayer.scrollTop = 0;
+    history.replaceState(null, '', `/unwrapped/snack/${persona}/`);
+  });
+  const showQuestions = () => {
+    quizFlow.reset();
+    quizSteps.hidden = false;
+    results.forEach((result) => { result.hidden = true; });
+    quizLayer.scrollTop = 0;
+    history.replaceState(null, '', '/unwrapped/quiz/');
+  };
+  const openQuiz = () => {
+    pausedBeforeQuiz = paused;
+    setPaused(true);
+    quizLayer.showModal();
+    showQuestions();
+  };
+  root.querySelectorAll<HTMLAnchorElement>('.rw-screen a[href="/unwrapped/quiz/"]').forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    openQuiz();
+  }));
+  quizLayer.querySelector('[data-quiz-close]')!.addEventListener('click', () => quizLayer.close());
+  quizLayer.querySelectorAll('[data-quiz-again]').forEach((button) => button.addEventListener('click', showQuestions));
+  quizLayer.querySelectorAll('[data-quiz-back]').forEach((button) => button.addEventListener('click', () => {
+    pausedBeforeQuiz = false;
+    quizLayer.close();
+    if (outroIndex >= 0 && outroIndex !== index) void go(outroIndex);
+  }));
+  quizLayer.addEventListener('close', () => {
+    history.replaceState(null, '', `/unwrapped/${index + 1}/`);
+    if (!pausedBeforeQuiz && !leaving) setPaused(false);
+  });
   root.querySelector('[data-share]')!.addEventListener('click', async () => {
     const url = location.href;
     try {
-      if (navigator.share) await navigator.share({ title: 'Intelligence Snacks · Rewind 2026', url });
+      if (navigator.share) await navigator.share({ title: 'Intelligence Snacks · Unwrapped 2026', url });
       else { await navigator.clipboard.writeText(url); say('Link copied'); }
     } catch { /* share sheet dismissed */ }
   });
@@ -631,13 +679,13 @@ export function initRewind(root: HTMLElement) {
 
   let wheelLock = 0;
   addEventListener('wheel', (event: WheelEvent) => {
-    if (menu.open || Math.abs(event.deltaY) < 24 || performance.now() < wheelLock) return;
+    if (menu.open || quizLayer.open || Math.abs(event.deltaY) < 24 || performance.now() < wheelLock) return;
     wheelLock = performance.now() + 900;
     if (event.deltaY > 0) next(); else prev();
   }, { passive: true });
 
   addEventListener('keydown', (event: KeyboardEvent) => {
-    if (menu.open) return;
+    if (menu.open || quizLayer.open) return;
     if ((event.target as HTMLElement).closest('button, a') && (event.key === ' ' || event.key === 'Enter')) return;
     if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(event.key)) { event.preventDefault(); next(); }
     else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); prev(); }

@@ -1,0 +1,69 @@
+---
+// A quiz result: the persona's voxel snack, a one-line roast, an episode to start with, and sharing.
+// On its own page the buttons are links; inside the story they keep you in the story (and the music).
+import { getEntry } from 'astro:content';
+import SnackSprite from './SnackSprite.astro';
+import { rewind, type Persona } from '@/lib/rewind-data';
+
+interface Props { persona: Persona; inStory?: boolean }
+const { persona, inStory = false } = Astro.props;
+const episodeId = `episode-${String(persona.episode).padStart(3, '0')}`;
+const episode = await getEntry('episodes', episodeId);
+if (!episode) throw new Error(`No ${episodeId} for ${persona.name}`);
+const outro = rewind.screens.findIndex((screen) => screen.kind === 'outro') + 1;
+// Desktop sharing posts the result link, which unfurls into the post card (its og:image).
+const resultUrl = new URL(`/unwrapped/snack/${persona.id}/`, Astro.site).href;
+const shareText = `I'm ${persona.name}. Which snack are you?`;
+const post = `/rewind/share/${persona.id}-post.jpg`;
+const story = `/rewind/share/${persona.id}-story.jpg`;
+const titleId = `rw-share-panel-title-${persona.id}`;
+const Heading = inStory ? 'h2' : 'h1';
+---
+
+<article class="rw-result" data-result={persona.id} hidden={inStory}>
+  <p class="rw-result-eyebrow">Which snack are you?</p>
+  <SnackSprite id={persona.id} class="rw-snack--result" />
+  <Heading class="rw-result-name"><small>You're</small>{persona.name}</Heading>
+  <p class="rw-result-roast">{persona.roast}</p>
+  <a class="rw-result-episode" href={`/episodes/${episodeId}/`} {...(inStory ? { target: '_blank', rel: 'noopener' } : {})}>
+    <small>Your episode to start with</small>
+    <span>{episode.data.title}</span>
+    <small>Episode {persona.episode}</small>
+  </a>
+  <div class="rw-result-actions" data-share-images data-name={persona.name} data-id={persona.id}>
+    <button class="rw-outro-link is-primary" type="button" data-share>Share your snack</button>
+    {inStory ? (
+      <>
+        <button class="rw-outro-link" type="button" data-quiz-again>Take it again</button>
+        <button class="rw-outro-link" type="button" data-quiz-back>Back to Unwrapped</button>
+      </>
+    ) : (
+      <>
+        <a class="rw-outro-link" href="/unwrapped/quiz/">Take it again</a>
+        <a class="rw-outro-link" href={`/unwrapped/${outro}/`}>Back to Unwrapped</a>
+      </>
+    )}
+  </div>
+  <dialog class="rw-share-panel" data-share-panel aria-labelledby={titleId}>
+    <img class="rw-share-panel-card" src={post} alt={`${persona.name}: ${persona.roast}`} width="1080" height="1350" loading="lazy" />
+    <div class="rw-share-panel-body">
+      <p class="rw-share-panel-title" id={titleId}>Share your snack</p>
+      <p class="rw-share-panel-hint">Copy the image into any post, or share the link. It shows up as this card.</p>
+      <div class="rw-share-panel-actions">
+        <button class="rw-outro-link is-primary" type="button" data-copy-image>Copy image</button>
+        <a class="rw-outro-link" href={`https://x.com/intent/post?${new URLSearchParams({ text: shareText, url: resultUrl })}`} target="_blank" rel="noopener">Post on X</a>
+        <a class="rw-outro-link" href={`https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url: resultUrl })}`} target="_blank" rel="noopener">Share on LinkedIn</a>
+        <button class="rw-outro-link" type="button" data-copy-link={resultUrl}>Copy link</button>
+      </div>
+      <p class="rw-share-panel-save">
+        Download:
+        <a href={post} download={`intelligence-snacks-${persona.id}-post.jpg`}>Post 4:5</a>
+        <a href={story} download={`intelligence-snacks-${persona.id}-story.jpg`}>Story 9:16</a>
+      </p>
+    </div>
+    <button class="rw-icon rw-share-panel-close" type="button" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+  </dialog>
+  <p class="rw-toast" data-toast role="status" aria-live="polite"></p>
+</article>
