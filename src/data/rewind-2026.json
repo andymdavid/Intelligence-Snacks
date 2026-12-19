@@ -656,9 +656,8 @@
       "act": "Outro",
       "label": "Tape stops",
       "backdrop": "studio",
-      "lead": "Side",
+      "lead": "See you in",
       "value": "2027",
-      "trail": "loading…",
       "links": [
         {
           "label": "Subscribe on YouTube",
