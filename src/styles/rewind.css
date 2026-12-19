@@ -1326,7 +1326,7 @@ a.rw-cta { text-decoration: none; }
   .rw-screen--stat:has(.rw-note) .rw-voxels { --max-h: 34vh; }
   .rw-voxels--hero { --max-h: 22vh; --max-w: 84vw; }
   .rw-snacks { flex-wrap: wrap; width: 92vw; gap: .25rem .75rem; }
-  .rw-snack { --size: 26vw; }
+  .rw-snack { --size: min(26vw, 11dvh); }
   .rw-outro-links { flex-direction: column; align-items: stretch; width: min(320px, 84vw); }
   .rw-outro-link { text-align: center; }
   .rw-menu-sides { columns: 1; padding: 4px 16px 20px; }
@@ -1341,12 +1341,12 @@ a.rw-cta { text-decoration: none; }
   .rw-track { top: calc(var(--button) + 22px); }
   .rw-tape { flex-basis: auto; flex-grow: 1; }
   .rw-track-row { grid-template-columns: 2.6ch 1fr; }
-  .rw-one { grid-template-columns: 1fr; gap: 1.75rem; justify-items: center; }
-  .rw-crt { width: min(86vw, 420px); }
+  .rw-one { grid-template-columns: 1fr; gap: clamp(.75rem, 2.4dvh, 1.75rem); justify-items: center; }
+  .rw-crt { width: min(80vw, 400px, calc(100dvh - 400px)); }
   .rw-one-copy { justify-items: center; text-align: center; }
   .rw-one-heading { justify-items: center; }
-  .rw-voxels--one { --max-h: 11vh; }
-  .rw-one-title { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+  .rw-voxels--one { --max-h: 9dvh; }
+  .rw-one-title { font-size: clamp(1.8rem, min(10vw, 5.4dvh), 3.2rem); }
   .rw-postcard { grid-template-columns: 1fr; min-height: 0; }
   .rw-postcard-message { padding-right: 0; border-right: 0; }
   .rw-postcard-side { grid-row: 1; grid-template-columns: 1fr auto; align-items: end; justify-items: start; gap: 1rem; }
@@ -1366,24 +1366,31 @@ a.rw-cta { text-decoration: none; }
   .rw-wall { font-size: 2.4rem; }
   .rw-spread-cards { inset: calc(var(--gutter) + var(--button) + 50px) 4px calc(var(--gutter) + var(--button) + 16px); }
   .rw-spread-slot { --card-w: 92px; }
-  .rw-feature { grid-template-columns: 1fr; justify-items: center; gap: 2.5rem; }
-  .rw-feature-copy { justify-items: center; text-align: center; }
-  .rw-feature-card { --card-w: min(62vw, 250px); }
+  /* On phones the card already carries the name and role, so the copy is just the lead above it
+     and the episode below; the card is sized to the visible height as well as the width. */
+  .rw-feature { grid-template-columns: 1fr; justify-items: center; gap: 1.75rem; }
+  .rw-feature-copy { display: contents; }
+  .rw-feature-copy .rw-one-lead { order: -1; text-align: center; }
+  .rw-feature-copy .rw-one-meta { text-align: center; max-width: 30ch; line-height: 1.4; }
+  .rw-feature-copy .rw-one-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rw-feature-role { display: none; }
+  .rw-feature-card { --card-w: min(62vw, 250px, calc((100dvh - 300px) * .72)); }
   .rw-stack--takes { width: calc(100vw - 32px); }
-  .rw-stack--predictions .rw-lead { font-size: 1.4rem; }
-  .rw-predictions { grid-template-columns: 1fr; gap: .6rem; margin-top: .25rem; }
-  .rw-prediction { gap: .3rem; padding: .7rem .75rem .5rem; }
-  .rw-prediction-text { font-size: .85rem; }
-  .rw-prediction-proof { font-size: .7rem; line-height: 1.35; }
-  .rw-prediction-foot { padding-top: .3rem; }
-  .rw-prediction-by img { width: 26px; }
+  .rw-screen--predictions { padding-top: calc(var(--gutter) + var(--button) + 34px); }
+  .rw-stack--predictions .rw-lead { font-size: clamp(1.15rem, 3.4dvh, 1.4rem); }
+  .rw-predictions { grid-template-columns: 1fr; gap: clamp(.35rem, 1dvh, .6rem); margin-top: .15rem; }
+  .rw-prediction { gap: clamp(.15rem, .6dvh, .3rem); padding: clamp(.5rem, 1.3dvh, .7rem) .75rem clamp(.35rem, .9dvh, .5rem); }
+  .rw-prediction-text { font-size: clamp(.76rem, 2.1dvh, .85rem); }
+  .rw-prediction-proof { font-size: clamp(.64rem, 1.8dvh, .7rem); line-height: 1.3; }
+  .rw-prediction-foot { padding-top: clamp(.2rem, .6dvh, .3rem); }
+  .rw-prediction-by img { width: clamp(20px, 3.4dvh, 26px); }
   .rw-prediction-by strong { font-size: .8rem; }
-  .rw-stamp-mark { border-width: 2px; font-size: .75rem; }
-  .rw-takes { grid-template-columns: 1fr 1fr; gap: .6rem; }
-  .rw-take { gap: .6rem; padding: .85rem .75rem .75rem; }
-  .rw-take blockquote p { font-size: .9rem; }
-  .rw-take blockquote p::before { font-size: 2em; }
-  .rw-take-by { gap: .45rem; padding-top: .5rem; }
+  .rw-stamp-mark { border-width: 2px; font-size: clamp(.62rem, 1.8dvh, .75rem); }
+  .rw-takes { grid-template-columns: 1fr 1fr; gap: clamp(.4rem, 1dvh, .6rem); margin-top: .25rem; }
+  .rw-take { gap: clamp(.35rem, 1dvh, .6rem); padding: clamp(.6rem, 1.5dvh, .85rem) .7rem clamp(.5rem, 1.3dvh, .75rem); }
+  .rw-take blockquote p { font-size: clamp(.78rem, 2.15dvh, .9rem); }
+  .rw-take blockquote p::before { font-size: 1.8em; height: .45em; }
+  .rw-take-by { gap: .4rem; padding-top: clamp(.3rem, .9dvh, .5rem); }
   .rw-take-by img { width: 26px; }
   .rw-take cite { font-size: .5rem; }
   .rw-take cite strong { font-size: .75rem; }
@@ -1404,6 +1411,19 @@ a.rw-cta { text-decoration: none; }
   }
   .rw[data-backdrop='studio'] .rw-studio img { --studio-shift: 0; }
   .rw[data-backdrop='studio-close'] .rw-studio img { --studio-zoom: 1.3; --studio-shift: 0; }
+}
+
+/* Very short phones: the predictions go two across so the proof lines still fit. */
+@media (max-aspect-ratio: 1/1) and (max-height: 620px) {
+  .rw-predictions { grid-template-columns: 1fr 1fr; }
+  .rw-prediction-text { font-size: .74rem; }
+  .rw-prediction-proof { font-size: .6rem; }
+  .rw-prediction-by strong { display: none; }
+  .rw-take blockquote p { font-size: .72rem; }
+  .rw-take-by img { width: 20px; }
+  .rw-voxels--hero { --max-h: 15dvh; }
+  .rw-outro-links { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; gap: .5rem; margin-top: .75rem; }
+  .rw-outro-link { padding: 11px 14px; font-size: .6875rem; }
 }
 
 @media (max-width: 420px) {
