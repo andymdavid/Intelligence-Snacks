@@ -1152,6 +1152,16 @@ a.rw-cta { text-decoration: none; }
 
 /* ---------- Tracklist menu ---------- */
 
+/* The tracklist and quiz layer are dark panels inside the frame, so they keep light type
+   even when the screen behind them is on Paper. */
+.rw .rw-menu,
+.rw .rw-quiz-layer {
+  --type: var(--cream);
+  --muted: rgba(245, 244, 239, .55);
+  --chrome: rgba(245, 244, 239, .8);
+  --chrome-fill: rgba(11, 16, 23, .55);
+  --rule: rgba(245, 244, 239, .2);
+}
 .rw-menu {
   width: min(760px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
