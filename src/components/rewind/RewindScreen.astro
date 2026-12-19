@@ -283,9 +283,9 @@ const scatter = (index: number, count: number) => {
       <h2 class="rw-eyebrow rw-eyebrow--ink" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
       <ol class="rw-takes">
         {screen.takes.map((take, index) => (
-          <li class="rw-take" data-in="slot" data-at={700 + index * 2000}>
-            <img src={take.avatar} alt="" width="96" height="96" />
-            <blockquote><p>{take.quote}</p><cite>{take.speaker} · Episode {take.episode}</cite></blockquote>
+          <li class="rw-take" data-in="deal" data-at={700 + index * 1700}>
+            <blockquote><p>{take.quote}</p></blockquote>
+            <p class="rw-take-by"><img src={take.avatar} alt="" width="96" height="96" /><cite><strong>{take.speaker}</strong> Episode {take.episode}</cite></p>
           </li>
         ))}
       </ol>
