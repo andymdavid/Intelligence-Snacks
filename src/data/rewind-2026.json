@@ -271,7 +271,7 @@
       "backdrop": "ribbon",
       "word": "agent",
       "lead": "This year we said “agent”",
-      "value": "912",
+      "value": "926",
       "trail": "times.",
       "note": "And that's only the episodes we transcribed.",
       "source": "Transcripts of episodes 53 to 84"
@@ -283,8 +283,8 @@
       "label": "Big ideas compound",
       "backdrop": "reel",
       "lead": "One idea kept coming back.",
-      "value": "25",
-      "trail": "of our last 29 episodes came back to agents.",
+      "value": "26",
+      "trail": "of our last 30 episodes came back to agents.",
       "episodes": [
         {
           "episode": 53,
@@ -401,6 +401,10 @@
         {
           "episode": 84,
           "on": true
+        },
+        {
+          "episode": 85,
+          "on": true
         }
       ],
       "source": "Transcripts of episodes 53 to 84, five or more mentions"
@@ -452,18 +456,18 @@
       "hosts": [
         {
           "name": "Pete",
-          "share": 57,
+          "share": 58,
           "avatar": "/rewind/people/pete.webp"
         },
         {
           "name": "Andy",
-          "share": 43,
+          "share": 42,
           "avatar": "/rewind/people/andy.webp"
         }
       ],
       "trail": "Andy disputes this.",
       "note": "Since we started filming. Andy held his own in four of those episodes.",
-      "source": "Speaking turns per host, episodes 73 to 84 (transcripts)"
+      "source": "Speaking turns per host, episodes 73 to 85 (transcripts)"
     },
     {
       "kind": "takes",
@@ -578,7 +582,8 @@
         "mitch-catterall",
         "lincoln-elliot",
         "glen-mcivor",
-        "brian-foody"
+        "brian-foody",
+        "justin-mcgee-odger"
       ],
       "source": "Site contributors with 2026 episodes"
     },
@@ -933,6 +938,24 @@
         {
           "label": "Favourite word",
           "value": "Shenzhen"
+        }
+      ]
+    },
+    {
+      "id": "justin-mcgee-odger",
+      "name": "Justin McGee Odger",
+      "role": "Data scientist and consultant",
+      "episode": 85,
+      "title": "The Death of Wisdom",
+      "avatar": "/rewind/people/justin-mcgee-odger.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "31%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "knowledge"
         }
       ]
     }
