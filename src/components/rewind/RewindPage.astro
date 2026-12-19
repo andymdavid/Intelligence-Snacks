@@ -48,9 +48,16 @@ const { title, description, image, loop = 'floaters' } = Astro.props;
         loaded = name;
         video.poster = `/rewind/${name}-poster.webp`;
         if (still) return;
-        video.innerHTML = `<source src="/rewind/${name}.webm" type="video/webm"><source src="/rewind/${name}.mp4" type="video/mp4">`;
-        video.load();
-        void video.play().catch(() => {});
+        // The whole loop is fetched once and played from memory, so looping never goes back to the
+        // network (which Safari can stall on). Safari gets the MP4, since its WebM looping is flaky.
+        const safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        const type = !safari && video.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
+        void fetch(`/rewind/${name}.${type}`).then((response) => response.blob()).then((blob) => {
+          if (loaded !== name) return;
+          if (video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+          video.src = URL.createObjectURL(blob);
+          void video.play().catch(() => {});
+        }).catch(() => {});
       };
       const resume = () => { if (!still && !document.hidden && video.paused) void video.play().catch(() => {}); };
       load();
