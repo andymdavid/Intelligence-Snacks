@@ -58,9 +58,9 @@ function createTape(): Tape {
   };
 }
 
-// The show's theme ("Podcast Power-Up") under the whole story. theme.m4a runs from the track's first
-// downbeat; after the opening bars it loops a 48-bar stretch of the groove, cut on detected downbeats.
-const THEME = { url: '/rewind/audio/theme.m4a', loopStart: 4.319, loopEnd: 107.276 };
+// The show's theme ("Podcast Power-Up") under the whole story: the full track, intro to final hit,
+// then it starts again from the top.
+const THEME = { url: '/rewind/audio/theme.m4a' };
 const MUSIC_LEVEL = 0.34;
 const DUCKED_LEVEL = 0.05;
 
@@ -75,8 +75,6 @@ function createMusic(context: AudioContext, file: Promise<ArrayBuffer>): Music {
     const source = context.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
-    source.loopStart = THEME.loopStart;
-    source.loopEnd = THEME.loopEnd;
     source.connect(gain);
     source.start();
     gain.gain.setTargetAtTime(target, context.currentTime, 0.4);
