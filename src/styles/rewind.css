@@ -796,7 +796,9 @@ button { font: inherit; }
 /* What actually happened. */
 .rw-prediction-proof { flex: 1; margin: 0; font: 400 clamp(.8rem, 1.1vw, .95rem)/1.4 var(--font-body); color: rgba(20, 17, 15, .72); }
 .rw-prediction-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding-top: .7rem; border-top: 1px dashed rgba(20, 17, 15, .18); }
-.rw-prediction-foot small { font: 400 .6875rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(20, 17, 15, .55); }
+.rw-prediction-by { display: flex; align-items: center; gap: .55rem; }
+.rw-prediction-by img { width: clamp(32px, 2.8vw, 40px); height: auto; border-radius: 50%; }
+.rw-prediction-by strong { font: 700 .95rem/1 var(--font-display); letter-spacing: -.01em; }
 .rw-stamp-mark { padding: .35em .6em .25em; border: 3px solid currentColor; border-radius: 6px; font: 400 clamp(1rem, 1.6vw, 1.35rem)/1 var(--font-pixel); text-transform: uppercase; rotate: -6deg; }
 .is-hit .rw-stamp-mark { color: #1d9a4f; }
 .is-miss .rw-stamp-mark { color: var(--signal); }
@@ -1334,7 +1336,8 @@ a.rw-cta { text-decoration: none; }
   .rw-prediction-text { font-size: .85rem; }
   .rw-prediction-proof { font-size: .7rem; line-height: 1.35; }
   .rw-prediction-foot { padding-top: .3rem; }
-  .rw-prediction-foot small { font-size: .55rem; }
+  .rw-prediction-by img { width: 26px; }
+  .rw-prediction-by strong { font-size: .8rem; }
   .rw-stamp-mark { border-width: 2px; font-size: .75rem; }
   .rw-takes { grid-template-columns: 1fr 1fr; gap: .6rem; }
   .rw-take { gap: .6rem; padding: .85rem .75rem .75rem; }

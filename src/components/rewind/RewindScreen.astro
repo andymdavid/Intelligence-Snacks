@@ -262,7 +262,7 @@ const scatter = (index: number, count: number) => {
             <p class="rw-prediction-text">{item.text}</p>
             {item.proof && <p class="rw-prediction-proof">{item.proof}</p>}
             <p class="rw-prediction-foot">
-              <small>{item.who}</small>
+              <span class="rw-prediction-by"><img src={item.avatar} alt="" width="96" height="96" /><strong>{item.who}</strong></span>
               <span class="rw-stamp-mark" data-in="stamp" data-at={1900 + index * 2500}>{item.hit ? 'Called it' : 'Missed it'}</span>
             </p>
           </li>

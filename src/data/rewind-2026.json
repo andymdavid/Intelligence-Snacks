@@ -526,28 +526,32 @@
           "text": "Agents leave the terminal and run as an app on your computer. Someone does it first, then everyone copies.",
           "who": "Pete",
           "hit": true,
-          "proof": "Claude Cowork in January, OpenClaw going viral, OpenAI's Codex app in February."
+          "proof": "Claude Cowork in January, OpenClaw going viral, OpenAI's Codex app in February.",
+          "avatar": "/rewind/people/pete.webp"
         },
         {
-          "text": "Fast beats big: chips built just for running AI, with speed sold as the new thing.",
+          "text": "Fast beats big: speed becomes the selling point.",
           "who": "Pete",
           "hit": true,
-          "proof": "OpenAI signed a $10 billion deal with Cerebras, and Codex-Spark runs on them at over 1,000 tokens a second. Claude's fast mode runs the same Opus 2.5× faster."
+          "proof": "OpenAI signed a $10 billion deal with Cerebras, and Codex-Spark runs on them at over 1,000 tokens a second. Claude's fast mode runs the same Opus 2.5× faster.",
+          "avatar": "/rewind/people/pete.webp"
         },
         {
           "text": "Building websites gets completely commoditised.",
           "who": "Andy",
           "hit": true,
-          "proof": "Lovable passed $500 million a year in revenue, with a million new projects started every week."
+          "proof": "Claude Design now turns a prompt into an interactive website, and Figma, Wix and GoDaddy shares slid on the news.",
+          "avatar": "/rewind/people/andy.webp"
         },
         {
           "text": "No AGI in 2026.",
           "who": "Andy",
           "hit": true,
-          "proof": "OpenAI welcomed us to “the AGI era” with GPT-6 in September, then said it wasn't a formal declaration. AI researchers weren't so sure."
+          "proof": "OpenAI welcomed us to “the AGI era” with GPT-6 in September, then said it wasn't a formal declaration. AI researchers weren't so sure.",
+          "avatar": "/rewind/people/andy.webp"
         }
       ],
-      "source": "Episode 37, AI Predictions for 2026, published 24 Dec 2025 (00:18–00:23, 00:45–00:47, 00:55). Checked against: claude.com/blog/cowork-research-preview (12 Jan 2026); openai.com/index/introducing-the-codex-app (2 Feb 2026); OpenClaw coverage (Jan–Feb 2026); Cerebras $10B contract and openai.com/index/introducing-gpt-5-3-codex-spark (12 Feb 2026, >1,000 tokens/s); code.claude.com/docs/en/fast-mode (same model, 2.5x). No AGI (00:02:17): Fast Company, 'OpenAI says the AGI era has begun. AI researchers aren't so sure' (Sept 2026); Brockman said it was not a formal declaration; Microsoft–OpenAI AGI clause removed 27 Apr 2026. Websites commoditised (00:13:06, Andy): TechCrunch, 'Lovable says it has hit $500M in annualized revenue, with 1 million new projects a week' (9 Jun 2026)."
+      "source": "Episode 37, AI Predictions for 2026, published 24 Dec 2025 (00:18–00:23, 00:45–00:47, 00:55). Checked against: claude.com/blog/cowork-research-preview (12 Jan 2026); openai.com/index/introducing-the-codex-app (2 Feb 2026); OpenClaw coverage (Jan–Feb 2026); Cerebras $10B contract and openai.com/index/introducing-gpt-5-3-codex-spark (12 Feb 2026, >1,000 tokens/s); code.claude.com/docs/en/fast-mode (same model, 2.5x). No AGI (00:02:17): Fast Company, 'OpenAI says the AGI era has begun. AI researchers aren't so sure' (Sept 2026); Brockman said it was not a formal declaration; Microsoft–OpenAI AGI clause removed 27 Apr 2026. Websites commoditised (00:13:06, Andy): TechCrunch, 'Anthropic launches Claude Design' (17 Apr 2026; generates interactive websites and prototypes from prompts); Figma down ~7%, Wix and GoDaddy also fell on the news."
     },
     {
       "kind": "comment",
