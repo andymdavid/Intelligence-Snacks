@@ -1,0 +1,52 @@
+---
+// Wide link previews (1200×630) for the quiz and each quiz result, so WhatsApp, iMessage, X and
+// LinkedIn show a large card rather than a cropped thumbnail of the tall share image.
+// scripts/rewind/render-share.mjs screenshots them to public/rewind/share/og-<name>.jpg.
+import '@/styles/rewind.css';
+import { rewind, type Persona } from '@/lib/rewind-data';
+
+export function getStaticPaths() {
+  return [
+    { params: { name: 'quiz' }, props: { persona: undefined } },
+    ...rewind.quiz.personas.map((persona) => ({ params: { name: persona.id }, props: { persona } })),
+  ];
+}
+
+const { persona } = Astro.props as { persona?: Persona };
+const personas = rewind.quiz.personas;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>{persona ? persona.name : 'Which snack are you?'} · link preview</title>
+  </head>
+  <body class="rw-share-body">
+    <article class="rw-og rw-og--snack" data-share-card>
+      <header class="rw-share-top">
+        <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
+        <span>Intelligence Snacks</span>
+        <strong>Unwrapped 2026</strong>
+      </header>
+      {persona ? (
+        <div class="rw-og-snack">
+          <div>
+            <p class="rw-og-eyebrow">Which snack are you?</p>
+            <h1 class="rw-og-name"><small>I'm</small>{persona.name}</h1>
+            <p class="rw-og-roast">{persona.roast}</p>
+          </div>
+          <img class="rw-og-snack-art" src={`/rewind/snacks/${persona.id}-large.webp`} alt="" width="1000" height="1000" />
+        </div>
+      ) : (
+        <div class="rw-og-quiz">
+          <h1 class="rw-og-name">Which snack are you?</h1>
+          <p class="rw-og-roast">Five questions. No login. One snack.</p>
+          <div class="rw-og-snacks">{personas.map((item) => <img src={`/rewind/snacks/${item.id}-large.webp`} alt="" width="1000" height="1000" />)}</div>
+        </div>
+      )}
+      <p class="rw-og-foot">intelligencesnacks.com/unwrapped</p>
+    </article>
+  </body>
+</html>

@@ -23,7 +23,7 @@ export const GET: APIRoute = async () => {
     { path: '/ideas/' },
     { path: '/for-agents/' },
     { path: '/unwrapped/', image: new URL('/rewind/share/og.jpg', site).href },
-    { path: '/unwrapped/quiz/' },
+    { path: '/unwrapped/quiz/', image: new URL('/rewind/share/og-quiz.jpg', site).href },
     ...pilotIdeas().map(idea => ({path: `/ideas/${idea.id}/`, lastmod: idea.guideUpdatedAt||idea.review.reviewedAt})),
     { path: '/contributors/' },
     ...people.map((person) => ({ path: `/contributors/${person.id}/`, image: person.data.image ? new URL(person.data.image, site).href : undefined })),
