@@ -34,7 +34,7 @@ const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) =>
       class="rw"
       data-rewind
       data-start={start}
-      data-total={rewind.totalScreens}
+      data-total={rewind.screens.length}
       data-frames={glyphFrames}
       data-fps={glyphFps}
       data-labels={JSON.stringify(labels)}
@@ -85,14 +85,14 @@ const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) =>
           <svg class="rw-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
         </button>
 
-        <div class="rw-tape" role="progressbar" aria-label="Story progress" aria-valuemin="1" aria-valuemax={rewind.totalScreens} aria-valuenow={start}>
+        <div class="rw-tape" role="progressbar" aria-label="Story progress" aria-valuemin="1" aria-valuemax={rewind.screens.length} aria-valuenow={start}>
           <svg class="rw-reel" viewBox="0 0 40 40" aria-hidden="true">
             <circle class="rw-reel-pack" data-pack cx="20" cy="20" r="16" />
             <g class="rw-reel-hub"><circle cx="20" cy="20" r="7" /><path d="M20 13v4M26 23.5l-3.5-2M14 23.5l3.5-2" /></g>
           </svg>
           <div class="rw-tape-strip">
             <div class="rw-tape-fill" data-tape-fill></div>
-            <div class="rw-tape-ticks" style={`--ticks:${rewind.totalScreens}`}></div>
+            <div class="rw-tape-ticks" style={`--ticks:${rewind.screens.length}`}></div>
           </div>
           <svg class="rw-reel" viewBox="0 0 40 40" aria-hidden="true">
             <circle class="rw-reel-pack" data-pack cx="20" cy="20" r="9" />

@@ -603,11 +603,67 @@ function setupReel() {
   };
 }
 
+// ---------- Quiz snacks ----------
+
+// A pixel-art snack extruded into voxels, swaying on a loop so the depth shows.
+async function setupSnack(name) {
+  const { SNACKS } = await import('./snack-art.js');
+  const { palette, art } = SNACKS[name];
+  const scene = new THREE.Scene();
+  const rows = art.length;
+  const cols = art[0].length;
+  const camera = new THREE.PerspectiveCamera(24, W / H, 1, 400);
+  const span = Math.max(cols, rows) * 1.42;
+  camera.position.set(0, 0, span / (2 * Math.tan(THREE.MathUtils.degToRad(12))));
+
+  scene.add(new THREE.HemisphereLight('#fff4ea', '#3a1d14', 1.3));
+  const key = new THREE.DirectionalLight('#fff3e6', 2.6);
+  key.position.set(-6, 9, 10);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(SIGNAL, 3.0);
+  rim.position.set(9, -3, -4);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight('#9fc4ff', 0.4);
+  fill.position.set(4, 2, 8);
+  scene.add(fill);
+
+  const DEPTH = 4;
+  const cubes = [];
+  art.forEach((line, j) => [...line].forEach((char, i) => {
+    if (char === '.') return;
+    const entry = palette[char];
+    const colour = new THREE.Color(typeof entry === 'string' ? entry : entry.colour);
+    const depth = typeof entry === 'string' ? DEPTH : entry.depth;
+    for (let z = 0; z < depth; z++) {
+      // Front and back faces carry the art; the slices between are a shade darker.
+      const shade = z === 0 || z === depth - 1 ? colour : colour.clone().multiplyScalar(0.62);
+      cubes.push({ position: new THREE.Vector3(i - (cols - 1) / 2, (rows - 1) / 2 - j, (depth - 1) / 2 - z), colour: shade });
+    }
+  }));
+  const geometry = new RoundedBoxGeometry(0.96, 0.96, 0.96, 2, 0.12);
+  const material = new THREE.MeshStandardMaterial({ roughness: 0.5 });
+  const mesh = new THREE.InstancedMesh(geometry, material, cubes.length);
+  cubes.forEach((cube, index) => {
+    mesh.setMatrixAt(index, new THREE.Matrix4().makeTranslation(cube.position.x, cube.position.y, cube.position.z));
+    mesh.setColorAt(index, cube.colour);
+  });
+  const group = new THREE.Group();
+  group.add(mesh);
+  scene.add(group);
+
+  window.renderFrame = (t) => {
+    const w = t * Math.PI * 2;
+    group.rotation.set(THREE.MathUtils.degToRad(-8) + Math.sin(w * 2) * 0.04, Math.sin(w) * 0.6, Math.sin(w) * -0.05);
+    renderer.render(scene, camera);
+  };
+}
+
 if (mode === 'glyph') window.setupInfo = await setupGlyph(params.get('char'));
 else if (mode === 'reel') setupReel();
 else if (mode === 'cells') window.setupInfo = await glyphCells(params.get('char'));
 else if (mode === 'warp') setupWarp();
 else if (mode === 'floaters') await setupFloaters();
+else if (mode === 'snack') await setupSnack(params.get('snack'));
 else setupRibbons();
 window.ready = true;
 </script>

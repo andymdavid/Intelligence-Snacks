@@ -2,8 +2,9 @@
 // One screen of the story. Elements marked data-in arrive in sequence: data-at is ms after the screen lands.
 import VoxelNumber from './VoxelNumber.astro';
 import GuestCard from './GuestCard.astro';
+import SnackSprite from './SnackSprite.astro';
 // Each screen's source and period stay in the data file for checking; they aren't shown on screen.
-import { pad, guestById, type RewindScreen } from '@/lib/rewind-data';
+import { rewind, pad, guestById, type RewindScreen } from '@/lib/rewind-data';
 
 interface Props { screen: RewindScreen; number: number }
 const { screen, number } = Astro.props;
@@ -333,6 +334,42 @@ const scatter = (index: number, count: number) => {
       </div>
     );
   })()}
+
+  {screen.kind === 'quiz' && (
+    <div class="rw-stack">
+      <div class="rw-snacks">
+        {rewind.quiz.personas.map((persona, index) => (
+          <SnackSprite id={persona.id} style={`--delay:${-index * 0.33}s`} data-in="bounce" data-at={300 + index * 220} />
+        ))}
+      </div>
+      <h2 class="rw-headline" id={headingId}>
+        <span class="rw-lead" data-in="rise" data-at="1900">{screen.lead}</span>
+        <span class="rw-quiz-title" data-in="rise" data-at="2300">{screen.title}</span>
+      </h2>
+      <p class="rw-note" data-in="type" data-at="2900">{screen.trail}</p>
+      <a class="rw-cta" href={screen.href} data-in="pop" data-at="3400">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+        {screen.cta}
+      </a>
+    </div>
+  )}
+
+  {screen.kind === 'outro' && (
+    <div class="rw-stack rw-stack--upper">
+      <p class="rw-eyebrow" data-in="rise" data-at="200">{screen.eyebrow}</p>
+      <h2 class="rw-headline" id={headingId}>
+        <span class="rw-lead" data-in="rise" data-at="500">{screen.lead}</span>
+        <VoxelNumber value={screen.value} class="rw-voxels--hero" at={800} />
+        <span class="rw-trail rw-trail--loading" data-in="rise" data-at="1700">{screen.trail}</span>
+      </h2>
+      <nav class="rw-outro-links" aria-label="What next">
+        {screen.links.map((link, index) => (
+          <a class:list={['rw-outro-link', { 'is-primary': index === 0 }]} href={link.href} data-in="pop" data-at={2400 + index * 250}
+            {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{link.label}</a>
+        ))}
+      </nav>
+    </div>
+  )}
 
   {screen.kind === 'flip' && (
     <div class="rw-stack">

@@ -1,5 +1,5 @@
 // Renders the pre-made Rewind assets: voxel glyph sprite sheets and the tape ribbon loops.
-// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|loops|ribbon|warp|floaters|reel]`.
+// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|snacks|loops|ribbon|warp|floaters|reel]`.
 // Needs Chrome for Testing (set REWIND_CHROMIUM) and ffmpeg on PATH.
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
@@ -80,6 +80,28 @@ if (!only || only === 'glyphs') {
     console.log(`glyph ${char}: ${width}px wide`);
   }
   await writeFile(join(outDir, 'glyphs', 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+}
+
+// ---------- Quiz snacks ----------
+const SNACK_FRAMES = 40; // 2 s at 20 fps; a WebP sheet tops out at 16,383 px wide
+const SNACK_SIZE = 360;
+
+if (!only || only === 'snacks') {
+  const { SNACKS } = await import('./snack-art.js');
+  await mkdir(join(outDir, 'snacks'), { recursive: true });
+  for (const name of Object.keys(SNACKS)) {
+    const page = await open({ mode: 'snack', snack: name, w: SNACK_SIZE, h: SNACK_SIZE }, SNACK_SIZE, SNACK_SIZE);
+    const frames = [];
+    for (let i = 0; i < SNACK_FRAMES; i++) frames.push(await frame(page, i / SNACK_FRAMES));
+    await page.close();
+    // One horizontal sprite sheet per snack, plus the first frame as a still.
+    await sharp({ create: { width: SNACK_SIZE * SNACK_FRAMES, height: SNACK_SIZE, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite(frames.map((input, i) => ({ input, left: i * SNACK_SIZE, top: 0 })))
+      .webp({ quality: 80, alphaQuality: 90, effort: 6 })
+      .toFile(join(outDir, 'snacks', `${name}.webp`));
+    await sharp(frames[0]).webp({ quality: 88, alphaQuality: 95 }).toFile(join(outDir, 'snacks', `${name}-still.webp`));
+    console.log(`snack ${name}: ${SNACK_FRAMES} frames`);
+  }
 }
 
 // ---------- Backdrop loops ----------

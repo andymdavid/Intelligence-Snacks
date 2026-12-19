@@ -1,0 +1,58 @@
+---
+// Which snack are you? Five questions, answered one at a time; the result is its own page.
+import RewindPage from '@/components/rewind/RewindPage.astro';
+import SnackSprite from '@/components/rewind/SnackSprite.astro';
+import { rewind } from '@/lib/rewind-data';
+
+const { questions, personas } = rewind.quiz;
+---
+
+<RewindPage title="Which snack are you? · Rewind 2026" description="Five questions about how you use AI, and one Intelligence Snacks snack that sums you up." loop="warp">
+  <div class="rw-quiz" data-quiz>
+    <div class="rw-quiz-snacks">{personas.map((persona, index) => <SnackSprite id={persona.id} style={`--delay:${-index * 0.33}s`} />)}</div>
+    <p class="rw-quiz-progress" aria-live="polite"><span data-quiz-count>1</span> of {questions.length}</p>
+    {questions.map((item, index) => (
+      <fieldset class="rw-quiz-question" data-question hidden={index > 0}>
+        <legend>{item.question}</legend>
+        <div class="rw-quiz-answers">
+          {item.answers.map(([answer, persona]) => (
+            <button class="rw-quiz-answer" type="button" data-persona={persona}>{answer}</button>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <noscript><p class="rw-quiz-noscript">The quiz needs JavaScript. Every snack is still worth a look: {personas.map((persona, index) => <>{index > 0 && ', '}<a href={`/rewind/snack/${persona.id}/`}>{persona.name}</a></>)}.</p></noscript>
+  </div>
+</RewindPage>
+
+<script>
+  // Count each answer towards its persona. On a tie, the most recent of the tied answers wins.
+  const quiz = document.querySelector<HTMLElement>('[data-quiz]')!;
+  const questions = [...quiz.querySelectorAll<HTMLFieldSetElement>('[data-question]')];
+  const count = quiz.querySelector('[data-quiz-count]')!;
+  const answers: string[] = [];
+
+  questions.forEach((question, index) => {
+    question.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-persona]');
+      if (!button) return;
+      answers[index] = button.dataset.persona!;
+      button.classList.add('is-picked');
+      window.setTimeout(() => {
+        const next = questions[index + 1];
+        if (next) {
+          question.hidden = true;
+          next.hidden = false;
+          count.textContent = String(index + 2);
+          next.querySelector('button')?.focus();
+          return;
+        }
+        const tally = new Map<string, number>();
+        answers.forEach((persona) => tally.set(persona, (tally.get(persona) ?? 0) + 1));
+        const best = Math.max(...tally.values());
+        const winner = answers.findLast((persona) => tally.get(persona) === best)!;
+        location.href = `/rewind/snack/${winner}/`;
+      }, 260);
+    });
+  });
+</script>

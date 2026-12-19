@@ -1,0 +1,54 @@
+---
+// A quiz result: the persona's voxel snack, a one-line roast and an episode to start with.
+import { getEntry } from 'astro:content';
+import RewindPage from '@/components/rewind/RewindPage.astro';
+import SnackSprite from '@/components/rewind/SnackSprite.astro';
+import { rewind, type Persona } from '@/lib/rewind-data';
+
+export function getStaticPaths() {
+  return rewind.quiz.personas.map((persona) => ({ params: { persona: persona.id }, props: { persona } }));
+}
+
+const { persona } = Astro.props as { persona: Persona };
+const episodeId = `episode-${String(persona.episode).padStart(3, '0')}`;
+const episode = await getEntry('episodes', episodeId);
+if (!episode) throw new Error(`No ${episodeId} for ${persona.name}`);
+const outro = rewind.screens.findIndex((screen) => screen.kind === 'outro') + 1;
+---
+
+<RewindPage title={`I'm ${persona.name} · Rewind 2026`} description={`${persona.roast} Which Intelligence Snacks snack are you?`}>
+  <article class="rw-result">
+    <p class="rw-result-eyebrow">Which snack are you?</p>
+    <SnackSprite id={persona.id} class="rw-snack--result" />
+    <h1 class="rw-result-name"><small>You're</small>{persona.name}</h1>
+    <p class="rw-result-roast">{persona.roast}</p>
+    <a class="rw-result-episode" href={`/episodes/${episodeId}/`}>
+      <small>Your episode to start with</small>
+      <span>{episode.data.title}</span>
+      <small>Episode {persona.episode}</small>
+    </a>
+    <div class="rw-result-actions">
+      <button class="rw-outro-link is-primary" type="button" data-share>Share your snack</button>
+      <a class="rw-outro-link" href="/rewind/quiz/">Take it again</a>
+      <a class="rw-outro-link" href={`/rewind/${outro}/`}>Back to the Rewind</a>
+    </div>
+    <p class="rw-toast" data-toast role="status" aria-live="polite"></p>
+  </article>
+</RewindPage>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-share]')!;
+  const toast = document.querySelector<HTMLElement>('[data-toast]')!;
+  button.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+      await navigator.clipboard.writeText(url);
+      toast.textContent = 'Link copied';
+    } catch {
+      toast.textContent = url;
+    }
+    toast.classList.add('is-visible');
+    window.setTimeout(() => toast.classList.remove('is-visible'), 1800);
+  });
+</script>

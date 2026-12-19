@@ -36,13 +36,19 @@ export interface VersusScreen extends ScreenBase { kind: 'versus'; lead: string;
 export interface QuoteScreen extends ScreenBase { kind: 'quote'; lead: string; quote: string; speaker: string; avatar: string; episode: number; title: string; source: string }
 
 export interface PredictionsScreen extends ScreenBase { kind: 'predictions'; lead: string; items: { text: string; who: string; hit: boolean }[]; source: string }
+export interface QuizScreen extends ScreenBase { kind: 'quiz'; lead: string; title: string; trail: string; cta: string; href: string }
+export interface OutroScreen extends ScreenBase { kind: 'outro'; eyebrow: string; lead: string; value: string; trail: string; links: { label: string; href: string }[] }
 export interface CommentScreen extends ScreenBase { kind: 'comment'; lead: string; comment: string; author: string; video: string; source: string }
 
 export type RewindScreen = IntroScreen | StatScreen | ListScreen | LabelScreen | FlipScreen | PostcardScreen | NumberOneScreen | ClipScreen
   | WordScreen | CompoundScreen | VersusScreen | QuoteScreen | PredictionsScreen | CommentScreen
-  | TakesScreen | TopicsScreen | GuestsScreen | GuestScreen;
+  | TakesScreen | TopicsScreen | GuestsScreen | GuestScreen | QuizScreen | OutroScreen;
 
-export interface RewindData { draft: boolean; period: string; totalScreens: number; screens: RewindScreen[]; guests: Guest[] }
+// Which snack are you? Each answer counts towards one persona; the most counted wins.
+export interface Persona { id: string; name: string; roast: string; episode: number }
+export interface Quiz { personas: Persona[]; questions: { question: string; answers: [string, string][] }[] }
+
+export interface RewindData { draft: boolean; period: string; screens: RewindScreen[]; guests: Guest[]; quiz: Quiz }
 
 export const rewind = raw as RewindData;
 

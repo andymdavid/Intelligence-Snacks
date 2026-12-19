@@ -1,0 +1,42 @@
+---
+// Shell for the Rewind pages outside the story (the quiz and its results): a voxel backdrop loop,
+// the Rewind pill and a centred column.
+import '@/styles/rewind.css';
+
+interface Props { title: string; description: string; loop?: 'floaters' | 'warp' | 'ribbon' }
+const { title, description, loop = 'floaters' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b1017" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="rw rw-page">
+      <video class="rw-page-loop" autoplay muted playsinline loop poster={`/rewind/${loop}-landscape-poster.webp`} aria-hidden="true">
+        <source media="(max-aspect-ratio: 1/1)" src={`/rewind/${loop}-portrait.webm`} type="video/webm" />
+        <source media="(max-aspect-ratio: 1/1)" src={`/rewind/${loop}-portrait.mp4`} type="video/mp4" />
+        <source src={`/rewind/${loop}-landscape.webm`} type="video/webm" />
+        <source src={`/rewind/${loop}-landscape.mp4`} type="video/mp4" />
+      </video>
+      <div class="rw-page-shade" aria-hidden="true"></div>
+      <div class="rw-grain" aria-hidden="true"></div>
+      <header class="rw-chrome rw-chrome--top">
+        <a class="rw-pill rw-logo" href="/rewind/">
+          <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
+          <span>Rewind 2026</span>
+        </a>
+      </header>
+      <div class="rw-page-body"><slot /></div>
+    </main>
+  </body>
+</html>

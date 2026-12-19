@@ -209,6 +209,16 @@ export function initRewind(root: HTMLElement) {
       { opacity: 1, transform: 'scale(1.06)', offset: 0.7 },
       { opacity: 1, transform: 'none' },
     ], 480),
+    // A voxel snack drops in from above, squashes on landing and settles.
+    bounce: (element) => {
+      element.animate([
+        { opacity: 0, transform: 'translateY(-70vh)', easing: 'cubic-bezier(.5,0,.9,.5)' },
+        { opacity: 1, transform: 'translateY(0) scale(1.15, .8)', offset: 0.55, easing: 'cubic-bezier(.2,.6,.4,1)' },
+        { opacity: 1, transform: 'translateY(-14%) scale(.95, 1.06)', offset: 0.78, easing: 'cubic-bezier(.5,0,.8,.5)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 900, fill: 'both' });
+      if (soundOn) sound?.click();
+    },
     slot: (element) => animateIn(element, [
       { opacity: 0, transform: 'translateX(-2.5rem)', filter: 'blur(4px)' },
       { opacity: 1, transform: 'none', filter: 'blur(0)' },
@@ -393,7 +403,10 @@ export function initRewind(root: HTMLElement) {
     mine.finished.then(() => {
       if (progress !== mine) return;
       tape.style.setProperty('--spin', 'paused');
-      if (index + 1 < screens.length) void go(index + 1);
+      if (index + 1 < screens.length) { void go(index + 1); return; }
+      // The last screen runs out: the tape clicks to a stop and the studio lights go down.
+      root.classList.add('is-ended');
+      if (soundOn) sound?.clunk();
     }).catch(() => {});
   };
 
@@ -419,7 +432,7 @@ export function initRewind(root: HTMLElement) {
     const id = ++run;
     // Moving on always resumes play.
     paused = false;
-    root.classList.remove('is-paused');
+    root.classList.remove('is-paused', 'is-ended');
     screens.forEach((other) => { if (other !== screen) other.hidden = true; });
     reset(screen);
     screen.hidden = false;
@@ -438,7 +451,7 @@ export function initRewind(root: HTMLElement) {
   async function go(target: number) {
     if (leaving || target === index || target < 0) return;
     if (target >= screens.length) {
-      say(target < total ? `Screen ${String(target + 1).padStart(2, '0')} isn't built yet` : "That's the end of the tape");
+      say("That's the end of the tape");
       return;
     }
     const direction = target > index ? 1 : -1;

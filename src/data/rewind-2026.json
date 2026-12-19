@@ -1,7 +1,6 @@
 {
   "draft": false,
   "period": "1 Jan to 18 Dec 2026",
-  "totalScreens": 29,
   "screens": [
     {
       "kind": "intro",
@@ -609,6 +608,55 @@
       "guest": "mark-suman",
       "lead": "And the guest you watched most…",
       "source": "YouTube watch time of their episode"
+    },
+    {
+      "kind": "stat",
+      "id": "newsletter",
+      "act": "Liner notes",
+      "label": "The newsletter",
+      "backdrop": "ribbon",
+      "lead": "And for your inbox…",
+      "value": "94",
+      "trail": "snacks, served across 28 newsletters.",
+      "note": "Every episode, boiled down to the bits worth keeping.",
+      "source": "Site newsletter issues for episodes 53 to 84, counting the snacks in each"
+    },
+    {
+      "kind": "quiz",
+      "id": "which-snack",
+      "act": "Bonus track",
+      "label": "Which snack are you?",
+      "backdrop": "warp",
+      "lead": "Your turn.",
+      "title": "Which snack are you?",
+      "trail": "Five questions. No login. One snack.",
+      "cta": "Take the quiz",
+      "href": "/rewind/quiz/"
+    },
+    {
+      "kind": "outro",
+      "id": "tape-stops",
+      "act": "Outro",
+      "label": "Tape stops",
+      "backdrop": "studio",
+      "lead": "Side",
+      "value": "2027",
+      "trail": "loading…",
+      "links": [
+        {
+          "label": "Subscribe on YouTube",
+          "href": "https://www.youtube.com/@IntelligenceSnacks"
+        },
+        {
+          "label": "Get the newsletter",
+          "href": "https://otherstuff.beehiiv.com/"
+        },
+        {
+          "label": "Rewind again",
+          "href": "/rewind/1/"
+        }
+      ],
+      "eyebrow": "Thanks for listening"
     }
   ],
   "guests": [
@@ -882,5 +930,152 @@
         }
       ]
     }
-  ]
+  ],
+  "quiz": {
+    "personas": [
+      {
+        "id": "espresso-shot",
+        "name": "The Espresso Shot",
+        "roast": "Ships an agent before breakfast and asks questions later.",
+        "episode": 64
+      },
+      {
+        "id": "slow-roast",
+        "name": "The Slow Roast",
+        "roast": "Reads the fine print, waits for version 2, and is usually right.",
+        "episode": 71
+      },
+      {
+        "id": "mystery-bag",
+        "name": "The Mystery Bag",
+        "roast": "Tried every new tool this year and kept almost none.",
+        "episode": 73
+      },
+      {
+        "id": "meal-prepper",
+        "name": "The Meal Prepper",
+        "roast": "Automates everything, then builds systems to run the automations.",
+        "episode": 61
+      },
+      {
+        "id": "salted-pretzel",
+        "name": "The Salted Pretzel",
+        "roast": "Twisted takes, salty about hype, and never misses an episode.",
+        "episode": 82
+      },
+      {
+        "id": "trail-mix",
+        "name": "The Trail Mix",
+        "roast": "A bit of everything, and quietly the most dangerous person here.",
+        "episode": 68
+      }
+    ],
+    "questions": [
+      {
+        "question": "A new model drops overnight. You…",
+        "answers": [
+          [
+            "Ship something with it before breakfast.",
+            "espresso-shot"
+          ],
+          [
+            "Wait a fortnight and read the fine print.",
+            "slow-roast"
+          ],
+          [
+            "Sign up, have a play, never log in again.",
+            "mystery-bag"
+          ],
+          [
+            "Post that it's mostly hype.",
+            "salted-pretzel"
+          ]
+        ]
+      },
+      {
+        "question": "Your browser, right now:",
+        "answers": [
+          [
+            "Fourteen AI tools, all on free trials.",
+            "mystery-bag"
+          ],
+          [
+            "One tab. Everything else is automated.",
+            "meal-prepper"
+          ],
+          [
+            "A thread about why everyone's wrong.",
+            "salted-pretzel"
+          ],
+          [
+            "A bit of everything. Don't ask.",
+            "trail-mix"
+          ]
+        ]
+      },
+      {
+        "question": "How do you listen to the show?",
+        "answers": [
+          [
+            "At 1.5x while an agent writes my code.",
+            "espresso-shot"
+          ],
+          [
+            "Saved for the weekend, with a coffee.",
+            "slow-roast"
+          ],
+          [
+            "Every episode. Then I argue with it.",
+            "salted-pretzel"
+          ],
+          [
+            "A script downloads it for me.",
+            "meal-prepper"
+          ]
+        ]
+      },
+      {
+        "question": "A good Saturday looks like…",
+        "answers": [
+          [
+            "Building a side project from scratch.",
+            "espresso-shot"
+          ],
+          [
+            "Rebuilding my home automations.",
+            "meal-prepper"
+          ],
+          [
+            "Whatever's trending on Product Hunt.",
+            "mystery-bag"
+          ],
+          [
+            "Nobody knows. That's the point.",
+            "trail-mix"
+          ]
+        ]
+      },
+      {
+        "question": "Your AI call for 2027:",
+        "answers": [
+          [
+            "Agents run the whole company.",
+            "espresso-shot"
+          ],
+          [
+            "It'll take longer than everyone thinks.",
+            "slow-roast"
+          ],
+          [
+            "Most of it is slop.",
+            "salted-pretzel"
+          ],
+          [
+            "The winners won't say how they did it.",
+            "trail-mix"
+          ]
+        ]
+      }
+    ]
+  }
 }
