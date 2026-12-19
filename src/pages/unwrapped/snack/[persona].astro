@@ -21,7 +21,7 @@ const post = `/rewind/share/${persona.id}-post.jpg`;
 const story = `/rewind/share/${persona.id}-story.jpg`;
 ---
 
-<RewindPage title={`I'm ${persona.name} · Rewind 2026`} description={`${persona.roast} Which Intelligence Snacks snack are you?`} image={post}>
+<RewindPage title={`I'm ${persona.name} · Unwrapped 2026`} description={`${persona.roast} Which Intelligence Snacks snack are you?`} image={post}>
   <article class="rw-result">
     <p class="rw-result-eyebrow">Which snack are you?</p>
     <SnackSprite id={persona.id} class="rw-snack--result" />
@@ -35,7 +35,7 @@ const story = `/rewind/share/${persona.id}-story.jpg`;
     <div class="rw-result-actions" data-share-images data-name={persona.name} data-id={persona.id}>
       <button class="rw-outro-link is-primary" type="button" data-share>Share your snack</button>
       <a class="rw-outro-link" href="/unwrapped/quiz/">Take it again</a>
-      <a class="rw-outro-link" href={`/unwrapped/${outro}/`}>Back to the Rewind</a>
+      <a class="rw-outro-link" href={`/unwrapped/${outro}/`}>Back to Unwrapped</a>
     </div>
     <dialog class="rw-share-panel" data-share-panel aria-labelledby="rw-share-panel-title">
       <img class="rw-share-panel-card" src={post} alt={`${persona.name}: ${persona.roast}`} width="1080" height="1350" loading="lazy" />

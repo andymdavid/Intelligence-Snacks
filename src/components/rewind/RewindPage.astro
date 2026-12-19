@@ -1,6 +1,6 @@
 ---
-// Shell for the Rewind pages outside the story (the quiz and its results): a voxel backdrop loop,
-// the Rewind pill and a centred column.
+// Shell for the Unwrapped pages outside the story (the quiz and its results): a voxel backdrop loop,
+// the Unwrapped pill and a centred column.
 import '@/styles/rewind.css';
 
 interface Props { title: string; description: string; image?: string; loop?: 'floaters' | 'warp' | 'ribbon' }
@@ -29,7 +29,7 @@ const { title, description, image, loop = 'floaters' } = Astro.props;
       <header class="rw-chrome rw-chrome--top">
         <a class="rw-pill rw-logo" href="/unwrapped/">
           <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
-          <span>Rewind 2026</span>
+          <span>Unwrapped 2026</span>
         </a>
       </header>
       <div class="rw-page-body"><slot /></div>

@@ -7,7 +7,7 @@ import { rewind } from '@/lib/rewind-data';
 const { questions, personas } = rewind.quiz;
 ---
 
-<RewindPage title="Which snack are you? · Rewind 2026" description="Five questions about how you use AI, and one Intelligence Snacks snack that sums you up." loop="warp">
+<RewindPage title="Which snack are you? · Unwrapped 2026" description="Five questions about how you use AI, and one Intelligence Snacks snack that sums you up." loop="warp">
   <div class="rw-quiz" data-quiz>
     <div class="rw-quiz-snacks">{personas.map((persona, index) => <SnackSprite id={persona.id} style={`--delay:${-index * 0.33}s`} />)}</div>
     <p class="rw-quiz-progress" aria-live="polite"><span data-quiz-count>1</span> of {questions.length}</p>

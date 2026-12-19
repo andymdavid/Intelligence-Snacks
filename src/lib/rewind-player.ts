@@ -1,4 +1,4 @@
-// Rewind 2026 story player: navigation, backdrops, arrival choreography, progress and sound.
+// Unwrapped 2026 story player: navigation, backdrops, arrival choreography, progress and sound.
 // Screens mark their parts with data-in (how it arrives) and data-at (ms after the screen lands).
 
 // Pacing: data-at times are stretched by TEMPO, and each screen then holds long enough to read.
@@ -572,7 +572,7 @@ export function initRewind(root: HTMLElement) {
   root.querySelector('[data-share]')!.addEventListener('click', async () => {
     const url = location.href;
     try {
-      if (navigator.share) await navigator.share({ title: 'Intelligence Snacks · Rewind 2026', url });
+      if (navigator.share) await navigator.share({ title: 'Intelligence Snacks · Unwrapped 2026', url });
       else { await navigator.clipboard.writeText(url); say('Link copied'); }
     } catch { /* share sheet dismissed */ }
   });

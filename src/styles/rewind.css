@@ -1292,7 +1292,7 @@ a.rw-cta { text-decoration: none; }
   color: var(--cream);
   text-align: center;
 }
-/* Pixel grain, so it reads as part of the Rewind rather than a flat graphic. */
+/* Pixel grain, so it reads as part of Unwrapped rather than a flat graphic. */
 .rw-share::after {
   content: '';
   position: absolute;
