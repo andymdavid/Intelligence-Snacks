@@ -1,0 +1,77 @@
+---
+// Shell for the Rewind pages outside the story (the quiz and its results): a voxel backdrop loop,
+// the Rewind pill and a centred column.
+import '@/styles/rewind.css';
+
+interface Props { title: string; description: string; image?: string; loop?: 'floaters' | 'warp' | 'ribbon' }
+const { title, description, image, loop = 'floaters' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1017" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="rw rw-page">
+      <video class="rw-page-loop" data-page-loop={loop} muted playsinline loop preload="auto" aria-hidden="true"></video>
+      <div class="rw-page-shade" aria-hidden="true"></div>
+      <div class="rw-grain" aria-hidden="true"></div>
+      <header class="rw-chrome rw-chrome--top">
+        <a class="rw-pill rw-logo" href="/unwrapped/">
+          <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
+          <span>Rewind 2026</span>
+        </a>
+      </header>
+      <div class="rw-page-body"><slot /></div>
+    </main>
+    <script>
+      // The backdrop loop is started from script and kept running: Safari pauses autoplaying video
+      // when it chooses to (power saving, a stall at the loop point), so restart it if it stops or freezes.
+      const video = document.querySelector<HTMLVideoElement>('[data-page-loop]')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const orientation = () => (matchMedia('(max-aspect-ratio: 1/1)').matches ? 'portrait' : 'landscape');
+      let loaded = '';
+      const load = () => {
+        const name = `${video.dataset.pageLoop}-${orientation()}`;
+        if (name === loaded) return;
+        loaded = name;
+        video.poster = `/rewind/${name}-poster.webp`;
+        if (still) return;
+        // The whole loop is fetched once and played from memory, so looping never goes back to the
+        // network (which Safari can stall on). Safari gets the MP4, since its WebM looping is flaky.
+        const safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        const type = !safari && video.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
+        void fetch(`/rewind/${name}.${type}`).then((response) => response.blob()).then((blob) => {
+          if (loaded !== name) return;
+          if (video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+          video.src = URL.createObjectURL(blob);
+          void video.play().catch(() => {});
+        }).catch(() => {});
+      };
+      const resume = () => { if (!still && !document.hidden && video.paused) void video.play().catch(() => {}); };
+      load();
+      addEventListener('resize', load);
+      video.addEventListener('pause', () => window.setTimeout(resume, 100));
+      video.addEventListener('ended', () => { video.currentTime = 0; resume(); });
+      document.addEventListener('visibilitychange', resume);
+      addEventListener('pointerdown', resume);
+      let last = -1;
+      window.setInterval(() => {
+        if (still || document.hidden) return;
+        if (!video.paused && video.currentTime === last) { video.currentTime = 0; void video.play().catch(() => {}); }
+        last = video.currentTime;
+        resume();
+      }, 2000);
+    </script>
+  </body>
+</html>

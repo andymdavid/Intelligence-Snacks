@@ -1,0 +1,23 @@
+---
+// A number built from pre-rendered voxel glyph sprites. The real value stays in the DOM as text.
+import { glyphsFor, glyphHeight } from '@/lib/rewind-data';
+
+interface Props { value: string; class?: string; at?: number }
+const { value, class: className, at = 0 } = Astro.props;
+const glyphs = glyphsFor(value);
+// Neighbouring sprites overlap by 12.5% of the height on each side.
+const OVERLAP = 0.125;
+const ratioSum = glyphs.reduce((sum, glyph) => sum + glyph.width / glyphHeight - OVERLAP * 2, 0);
+---
+
+<span class:list={['rw-voxels', className]} style={`--ratio-sum:${ratioSum.toFixed(3)}`} data-in="voxels" data-at={at}>
+  <span class="rw-sr">{value}</span>
+  {glyphs.map((glyph) => (
+    <span
+      class="rw-glyph"
+      aria-hidden="true"
+      data-glyph
+      style={`--sheet:url(/rewind/glyphs/${glyph.file});--ratio:${(glyph.width / glyphHeight).toFixed(4)}`}
+    ></span>
+  ))}
+</span>

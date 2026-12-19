@@ -1,0 +1,13 @@
+---
+// A voxel snack from public/rewind/snacks: a 40-frame sway played as a CSS sprite, or the still
+// with reduced motion. Rendered by scripts/rewind/render-assets.mjs snacks.
+interface Props { id: string; class?: string; style?: string; [key: `data-${string}`]: string | number }
+const { id, class: className, style, ...rest } = Astro.props;
+---
+
+<span
+  class:list={['rw-snack', className]}
+  style={`--sheet:url(/rewind/snacks/${id}.webp);--still:url(/rewind/snacks/${id}-still.webp);${style ?? ''}`}
+  aria-hidden="true"
+  {...rest}
+></span>

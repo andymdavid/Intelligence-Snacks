@@ -100,6 +100,11 @@ async function staticResponse(request: Request) {
     url.pathname = url.pathname.replace(/^\/people\//, '/contributors/');
     return Response.redirect(url, 308);
   }
+  // The year-end story moved from /rewind to /unwrapped; its assets stay under /rewind/.
+  if (/^\/rewind(\/|$)/.test(url.pathname) && !extname(url.pathname)) {
+    url.pathname = url.pathname.replace(/^\/rewind/, '/unwrapped');
+    return Response.redirect(url, 308);
+  }
   if (url.pathname !== '/' && !url.pathname.endsWith('/') && !extname(url.pathname)) {
     url.pathname += '/';
     return Response.redirect(url, 308);
@@ -119,7 +124,7 @@ async function staticResponse(request: Request) {
   for (const candidate of candidates) {
     const file = Bun.file(join(distDirectory, candidate));
     if (await file.exists()) {
-      const immutable = /\.(?:css|js|svg|png|jpe?g|webp|woff2?|otf)$/i.test(candidate);
+      const immutable = /\.(?:css|js|svg|png|jpe?g|webp|woff2?|otf|mp4|webm)$/i.test(candidate);
       return new Response(request.method === 'HEAD' ? null : file, {
         headers: {
           'Cache-Control': immutable ? 'public, max-age=2592000, immutable' : 'no-cache',

@@ -1,0 +1,37 @@
+---
+// The story's link preview, 1200×630, laid out at exact pixel size. scripts/rewind/render-share.mjs
+// screenshots it to public/rewind/share/og.jpg.
+import '@/styles/rewind.css';
+import { rewind, glyphsFor, glyphHeight } from '@/lib/rewind-data';
+
+const value = (id: string) => {
+  const screen = rewind.screens.find((item) => item.id === id);
+  if (!screen || !('value' in screen)) throw new Error(`No value on screen ${id}`);
+  return screen.value;
+};
+const stats = [[value('episodes'), 'episodes'], [value('plays'), 'plays'], [value('countries'), 'countries']];
+const year = glyphsFor('2026');
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Rewind 2026 · link preview</title>
+  </head>
+  <body class="rw-share-body">
+    <article class="rw-og" data-share-card>
+      <header class="rw-share-top">
+        <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
+        <span>Intelligence Snacks</span>
+      </header>
+      <h1 class="rw-og-title">
+        <span>Rewind</span>
+        <span class="rw-og-year">{year.map((glyph) => <img src={`/rewind/glyphs/${glyph.still}`} alt="" height={glyphHeight} width={glyph.width} />)}</span>
+      </h1>
+      <p class="rw-og-lead">Your year with the show, on tape.</p>
+      <p class="rw-og-stats">{stats.map(([number, label]) => <span><strong>{number}</strong> {label}</span>)}</p>
+    </article>
+  </body>
+</html>

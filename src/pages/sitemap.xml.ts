@@ -22,6 +22,8 @@ export const GET: APIRoute = async () => {
     { path: '/graph/', lastmod: iso(latest) },
     { path: '/ideas/' },
     { path: '/for-agents/' },
+    { path: '/unwrapped/', image: new URL('/rewind/share/og.jpg', site).href },
+    { path: '/unwrapped/quiz/' },
     ...pilotIdeas().map(idea => ({path: `/ideas/${idea.id}/`, lastmod: idea.guideUpdatedAt||idea.review.reviewedAt})),
     { path: '/contributors/' },
     ...people.map((person) => ({ path: `/contributors/${person.id}/`, image: person.data.image ? new URL(person.data.image, site).href : undefined })),

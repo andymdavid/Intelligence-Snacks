@@ -1,0 +1,1116 @@
+{
+  "draft": false,
+  "period": "1 Jan to 18 Dec 2026",
+  "screens": [
+    {
+      "kind": "intro",
+      "id": "press-play",
+      "act": "Intro",
+      "label": "Press play",
+      "backdrop": "studio",
+      "eyebrow": "Intelligence Snacks",
+      "lead": "Rewind",
+      "value": "2026",
+      "cta": "Press play"
+    },
+    {
+      "kind": "stat",
+      "id": "episodes",
+      "act": "Side A",
+      "label": "Episodes",
+      "backdrop": "ribbon",
+      "lead": "This year we pressed record",
+      "value": "47",
+      "trail": "times.",
+      "source": "YouTube, episodes 39 to 85"
+    },
+    {
+      "kind": "stat",
+      "id": "hours-recorded",
+      "act": "Side A",
+      "label": "Hours recorded",
+      "backdrop": "studio-close",
+      "lead": "That's",
+      "value": "55",
+      "trail": "hours of two blokes talking about AI.",
+      "source": "YouTube, episode runtimes"
+    },
+    {
+      "kind": "stat",
+      "id": "tape",
+      "act": "Side A",
+      "label": "Tape",
+      "backdrop": "reel",
+      "lead": "On cassette, that's",
+      "value": "9.4",
+      "trail": "kilometres of tape.",
+      "note": "Stood on end, it'd be taller than Everest.",
+      "source": "55 hours at standard cassette speed, 4.76 cm a second"
+    },
+    {
+      "kind": "stat",
+      "id": "plays",
+      "act": "Side A",
+      "label": "Plays",
+      "backdrop": "floaters",
+      "lead": "You hit play",
+      "value": "20,223",
+      "trail": "times.",
+      "source": "YouTube views and podcast plays"
+    },
+    {
+      "kind": "stat",
+      "id": "minutes",
+      "act": "Side A",
+      "label": "Minutes watched",
+      "backdrop": "ribbon",
+      "lead": "You spent",
+      "value": "29,174",
+      "trail": "minutes watching us on YouTube.",
+      "note": "We're not sure that's healthy.",
+      "source": "YouTube watch time",
+      "period": "12 months to 18 Dec 2026"
+    },
+    {
+      "kind": "stat",
+      "id": "growth",
+      "act": "Side A",
+      "label": "Growth",
+      "backdrop": "warp",
+      "lead": "Second half of the year:",
+      "value": "+204%",
+      "trail": "more YouTube views than the first.",
+      "note": "October alone brought 6,008.",
+      "source": "YouTube, July to December against January to June"
+    },
+    {
+      "kind": "clip",
+      "id": "statement",
+      "act": "Side A",
+      "label": "A statement",
+      "backdrop": "tv",
+      "intro": "We reached out for comment.",
+      "kicker": "Breaking",
+      "ticker": "Intelligence Snacks views up 204% · The world reacts · Experts stunned ·",
+      "clip": "statement",
+      "seconds": 8.3,
+      "captions": [
+        {
+          "at": 0.1,
+          "text": "Numbers that nobody's ever seen before."
+        },
+        {
+          "at": 3.35,
+          "text": "Massive, massive numbers."
+        },
+        {
+          "at": 4.9,
+          "text": "Billions. Could be a trillion."
+        },
+        {
+          "at": 6.15,
+          "text": "It could be over years, trillions."
+        }
+      ],
+      "credit": "The White House · Press conference, Miami, Dec 2026"
+    },
+    {
+      "kind": "stat",
+      "id": "countries",
+      "act": "Side A",
+      "label": "Countries",
+      "backdrop": "floaters",
+      "lead": "From Perth to",
+      "value": "91",
+      "trail": "countries.",
+      "note": "Albania to Vietnam, and 89 places in between.",
+      "source": "Podcast apps, all platforms"
+    },
+    {
+      "kind": "postcard",
+      "id": "hello-united-states",
+      "act": "Side A",
+      "label": "Hello",
+      "backdrop": "paper",
+      "lead": "Hello, United States.",
+      "to": "Our listeners in the United States",
+      "message": [
+        "One in four of our listeners is in the US.",
+        "Thanks for letting two blokes in Australia into your ears.",
+        "Big love to the UK, Canada, the Netherlands and Germany too."
+      ],
+      "signoff": "Pete & Andy",
+      "postmark": "Perth WA · 2026",
+      "source": "Podcast apps, all platforms",
+      "avatars": [
+        "/rewind/people/pete.webp",
+        "/rewind/people/andy.webp"
+      ]
+    },
+    {
+      "kind": "list",
+      "id": "top-episodes",
+      "act": "Side A",
+      "label": "Top 5 episodes",
+      "backdrop": "ribbon",
+      "lead": "Your most-played tracks.",
+      "items": [
+        {
+          "rank": 5,
+          "episode": 44,
+          "title": "Is This the Death of Software?"
+        },
+        {
+          "rank": 4,
+          "episode": 69,
+          "title": "Agents with Wallets"
+        },
+        {
+          "rank": 3,
+          "episode": 71,
+          "title": "Why the AI Industry Is Getting It Wrong",
+          "guest": "Paul Itoi"
+        },
+        {
+          "rank": 2,
+          "episode": 57,
+          "title": "Personal AI You Can Trust",
+          "guest": "Mark Suman"
+        }
+      ],
+      "source": "YouTube, ranked by watch time"
+    },
+    {
+      "kind": "number-one",
+      "id": "number-one",
+      "act": "Side A",
+      "label": "Number one",
+      "backdrop": "none",
+      "eyebrow": "No.",
+      "value": "1",
+      "lead": "The episode you couldn't stop watching.",
+      "title": "The Internet We Deserve",
+      "episode": 72,
+      "source": "YouTube, ranked by watch time",
+      "thumbnail": "/images/episodes/episode-072-thumbnail.webp",
+      "clip": "number-one",
+      "seconds": 6.6,
+      "captions": [
+        {
+          "at": 0.1,
+          "text": "Sorted."
+        },
+        {
+          "at": 2.25,
+          "text": "For [bleep]'s sake, this is what the internet was supposed to be."
+        },
+        {
+          "at": 5.45,
+          "text": "That's the takeaway."
+        }
+      ]
+    },
+    {
+      "kind": "label",
+      "id": "nutrition-facts",
+      "act": "Side A",
+      "label": "Nutrition facts",
+      "backdrop": "paper",
+      "title": "Nutrition Facts",
+      "subtitle": "Intelligence Snacks, 2026",
+      "servings": [
+        [
+          "Servings per year",
+          "47 episodes"
+        ],
+        [
+          "Serving size",
+          "70 min"
+        ]
+      ],
+      "rows": [
+        [
+          "Big ideas",
+          "203"
+        ],
+        [
+          "Shorts",
+          "134"
+        ],
+        [
+          "Countries",
+          "91"
+        ],
+        [
+          "Listeners who came back",
+          "78%"
+        ],
+        [
+          "Hype",
+          "100% Daily Value"
+        ]
+      ],
+      "footnote": "May contain traces of software opinions."
+    },
+    {
+      "kind": "flip",
+      "id": "flip-the-tape",
+      "act": "Flip",
+      "label": "Side B",
+      "backdrop": "warp",
+      "lead": "Flip the tape.",
+      "eyebrow": "Side",
+      "value": "B",
+      "trail": "The ideas."
+    },
+    {
+      "kind": "word",
+      "id": "word-of-the-year",
+      "act": "Side B",
+      "label": "Word of the year",
+      "backdrop": "ribbon",
+      "word": "agent",
+      "lead": "This year we said “agent”",
+      "value": "926",
+      "trail": "times.",
+      "note": "And that's only the episodes we transcribed.",
+      "source": "Transcripts of episodes 53 to 84"
+    },
+    {
+      "kind": "compound",
+      "id": "big-ideas-compound",
+      "act": "Side B",
+      "label": "Big ideas compound",
+      "backdrop": "reel",
+      "lead": "One idea kept coming back.",
+      "value": "26",
+      "trail": "of our last 30 episodes came back to agents.",
+      "episodes": [
+        {
+          "episode": 53,
+          "on": true
+        },
+        {
+          "episode": 57,
+          "on": true
+        },
+        {
+          "episode": 58,
+          "on": true
+        },
+        {
+          "episode": 59,
+          "on": false
+        },
+        {
+          "episode": 60,
+          "on": true
+        },
+        {
+          "episode": 61,
+          "on": true
+        },
+        {
+          "episode": 62,
+          "on": true
+        },
+        {
+          "episode": 63,
+          "on": false
+        },
+        {
+          "episode": 64,
+          "on": true
+        },
+        {
+          "episode": 65,
+          "on": true
+        },
+        {
+          "episode": 66,
+          "on": true
+        },
+        {
+          "episode": 67,
+          "on": true
+        },
+        {
+          "episode": 68,
+          "on": true
+        },
+        {
+          "episode": 69,
+          "on": true
+        },
+        {
+          "episode": 70,
+          "on": true
+        },
+        {
+          "episode": 71,
+          "on": true
+        },
+        {
+          "episode": 72,
+          "on": true
+        },
+        {
+          "episode": 73,
+          "on": true
+        },
+        {
+          "episode": 74,
+          "on": true
+        },
+        {
+          "episode": 75,
+          "on": true
+        },
+        {
+          "episode": 76,
+          "on": true
+        },
+        {
+          "episode": 77,
+          "on": true
+        },
+        {
+          "episode": 78,
+          "on": true
+        },
+        {
+          "episode": 79,
+          "on": true
+        },
+        {
+          "episode": 80,
+          "on": true
+        },
+        {
+          "episode": 81,
+          "on": false
+        },
+        {
+          "episode": 82,
+          "on": true
+        },
+        {
+          "episode": 83,
+          "on": false
+        },
+        {
+          "episode": 84,
+          "on": true
+        },
+        {
+          "episode": 85,
+          "on": true
+        }
+      ],
+      "source": "Transcripts of episodes 53 to 84, five or more mentions"
+    },
+    {
+      "kind": "topics",
+      "id": "top-topics",
+      "act": "Side B",
+      "label": "Top topics",
+      "backdrop": "ribbon",
+      "lead": "Your top topics",
+      "topics": [
+        {
+          "name": "Business & Markets",
+          "colour": "#f4bf58",
+          "ideas": 39
+        },
+        {
+          "name": "Agents",
+          "colour": "#d1ddd3",
+          "ideas": 29
+        },
+        {
+          "name": "Software Systems",
+          "colour": "#cdabfe",
+          "ideas": 20
+        },
+        {
+          "name": "AI Coding",
+          "colour": "#fe7141",
+          "ideas": 19
+        },
+        {
+          "name": "AI Models & Infrastructure",
+          "colour": "#75c9c8",
+          "ideas": 12
+        }
+      ],
+      "note": "Ranked by the big ideas we pulled out of this year's episodes.",
+      "source": "Site knowledge graph, idea themes"
+    },
+    {
+      "kind": "versus",
+      "id": "pete-vs-andy",
+      "act": "Side B",
+      "label": "Pete vs Andy",
+      "backdrop": "studio-close",
+      "lead": "Who got a word in?",
+      "hosts": [
+        {
+          "name": "Pete",
+          "share": 58,
+          "avatar": "/rewind/people/pete.webp"
+        },
+        {
+          "name": "Andy",
+          "share": 42,
+          "avatar": "/rewind/people/andy.webp"
+        }
+      ],
+      "source": "Speaking turns per host, episodes 73 to 85 (transcripts)"
+    },
+    {
+      "kind": "takes",
+      "id": "hottest-takes",
+      "act": "Side B",
+      "label": "Hottest takes",
+      "backdrop": "paper",
+      "lead": "The hottest takes of the year",
+      "takes": [
+        {
+          "quote": "This whole thing about replacing jobs with AI, I feel like it's definitely oversold.",
+          "speaker": "Mark Suman",
+          "avatar": "/rewind/people/mark-suman.webp",
+          "episode": 57
+        },
+        {
+          "quote": "There's no such thing as AI slop. It's human slop because you decided to release that.",
+          "speaker": "Jarrad Grigg",
+          "avatar": "/rewind/people/jarrad-grigg.webp",
+          "episode": 82
+        },
+        {
+          "quote": "Taste is literally just defining what is good and what is not good.",
+          "speaker": "Skyler Westby",
+          "avatar": "/rewind/people/skyler-westby.webp",
+          "episode": 76
+        },
+        {
+          "quote": "Code generation will probably be a thing we don't even remember.",
+          "speaker": "Paul Itoi",
+          "avatar": "/rewind/people/paul-itoi.webp",
+          "episode": 71
+        },
+        {
+          "quote": "There's no magic sauce anymore. There's no magic secret that somebody else can't do.",
+          "speaker": "Pete",
+          "avatar": "/rewind/people/pete.webp",
+          "episode": 82
+        },
+        {
+          "quote": "…the equivalent of hiring a bunch of interns with amnesia and just letting them run wild.",
+          "speaker": "Andy",
+          "avatar": "/rewind/people/andy.webp",
+          "episode": 57
+        }
+      ],
+      "source": "Episode transcripts: 57 (Mark, Andy on agents in a company), 82 (Jarrad, Pete), 76 (Skyler), 71 (Paul)"
+    },
+    {
+      "kind": "predictions",
+      "id": "called-it",
+      "act": "Side B",
+      "label": "Called it",
+      "backdrop": "ribbon",
+      "lead": "Last Christmas we made some predictions.",
+      "items": [
+        {
+          "text": "Agents leave the terminal and live on your computer.",
+          "who": "Pete",
+          "hit": true,
+          "proof": "Claude Cowork in January, OpenClaw going viral, OpenAI's Codex app in February.",
+          "avatar": "/rewind/people/pete.webp"
+        },
+        {
+          "text": "Fast beats big: speed becomes the selling point.",
+          "who": "Pete",
+          "hit": true,
+          "proof": "OpenAI signed a $10 billion deal with Cerebras, and Codex-Spark runs on them at over 1,000 tokens a second. Claude's fast mode runs the same Opus 2.5× faster.",
+          "avatar": "/rewind/people/pete.webp"
+        },
+        {
+          "text": "Building websites gets completely commoditised.",
+          "who": "Andy",
+          "hit": true,
+          "proof": "Claude Design now turns a prompt into an interactive website, and Figma, Wix and GoDaddy shares slid on the news.",
+          "avatar": "/rewind/people/andy.webp"
+        },
+        {
+          "text": "No AGI in 2026.",
+          "who": "Andy",
+          "hit": true,
+          "proof": "OpenAI welcomed us to “the AGI era” with GPT-6 in September, then said it wasn't a formal declaration. AI researchers weren't so sure.",
+          "avatar": "/rewind/people/andy.webp"
+        }
+      ],
+      "source": "Episode 37, AI Predictions for 2026, published 24 Dec 2025 (00:18–00:23, 00:45–00:47, 00:55). Checked against: claude.com/blog/cowork-research-preview (12 Jan 2026); openai.com/index/introducing-the-codex-app (2 Feb 2026); OpenClaw coverage (Jan–Feb 2026); Cerebras $10B contract and openai.com/index/introducing-gpt-5-3-codex-spark (12 Feb 2026, >1,000 tokens/s); code.claude.com/docs/en/fast-mode (same model, 2.5x). No AGI (00:02:17): Fast Company, 'OpenAI says the AGI era has begun. AI researchers aren't so sure' (Sept 2026); Brockman said it was not a formal declaration; Microsoft–OpenAI AGI clause removed 27 Apr 2026. Websites commoditised (00:13:06, Andy): TechCrunch, 'Anthropic launches Claude Design' (17 Apr 2026; generates interactive websites and prototypes from prompts); Figma down ~7%, Wix and GoDaddy also fell on the news."
+    },
+    {
+      "kind": "comment",
+      "id": "comment-of-the-year",
+      "act": "Side B",
+      "label": "Comment of the year",
+      "backdrop": "floaters",
+      "lead": "Comment of the year",
+      "comment": "I hate listening to this podcast, but it's only because I wish I could spend all day coding with AI.",
+      "author": "@domebuilder",
+      "video": "Intelligence Snacks 62 · AI for Freedom Tech",
+      "source": "YouTube comments on 2026 videos"
+    },
+    {
+      "kind": "guests",
+      "id": "featuring",
+      "act": "Liner notes",
+      "label": "Featuring",
+      "backdrop": "warp",
+      "lead": "Featuring",
+      "trail": "Just some of the people around the table this year.",
+      "guests": [
+        "mark-suman",
+        "paul-itoi",
+        "piers-cockram",
+        "jarrad-grigg",
+        "shawn-yeager",
+        "anthony",
+        "yo",
+        "kane-leersen",
+        "dpc",
+        "rod-bishop",
+        "skyler-westby",
+        "mitch-catterall",
+        "lincoln-elliot",
+        "glen-mcivor",
+        "brian-foody",
+        "justin-mcgee-odger"
+      ],
+      "source": "Site contributors with 2026 episodes"
+    },
+    {
+      "kind": "guest",
+      "id": "top-guest-3",
+      "act": "Liner notes",
+      "label": "Top guest No. 3",
+      "backdrop": "floaters",
+      "rank": 3,
+      "guest": "piers-cockram",
+      "lead": "Your top guests. At No. 3…",
+      "source": "YouTube watch time of their episode"
+    },
+    {
+      "kind": "guest",
+      "id": "top-guest-2",
+      "act": "Liner notes",
+      "label": "Top guest No. 2",
+      "backdrop": "ribbon",
+      "rank": 2,
+      "guest": "paul-itoi",
+      "lead": "At No. 2…",
+      "source": "YouTube watch time of their episode"
+    },
+    {
+      "kind": "guest",
+      "id": "top-guest-1",
+      "act": "Liner notes",
+      "label": "Top guest No. 1",
+      "backdrop": "floaters",
+      "rank": 1,
+      "guest": "mark-suman",
+      "lead": "And the guest you watched most…",
+      "source": "YouTube watch time of their episode"
+    },
+    {
+      "kind": "stat",
+      "id": "newsletter",
+      "act": "Liner notes",
+      "label": "The newsletter",
+      "backdrop": "ribbon",
+      "lead": "And for your inbox…",
+      "value": "94",
+      "trail": "snacks, served across 28 newsletters.",
+      "note": "Every episode, boiled down to the bits worth keeping.",
+      "source": "Site newsletter issues for episodes 53 to 84, counting the snacks in each"
+    },
+    {
+      "kind": "quiz",
+      "id": "which-snack",
+      "act": "Bonus track",
+      "label": "Which snack are you?",
+      "backdrop": "warp",
+      "lead": "Your turn.",
+      "title": "Which snack are you?",
+      "trail": "Five questions. No login. One snack.",
+      "cta": "Take the quiz",
+      "href": "/unwrapped/quiz/"
+    },
+    {
+      "kind": "outro",
+      "id": "tape-stops",
+      "act": "Outro",
+      "label": "Tape stops",
+      "backdrop": "studio",
+      "lead": "Side",
+      "value": "2027",
+      "trail": "loading…",
+      "links": [
+        {
+          "label": "Subscribe on YouTube",
+          "href": "https://www.youtube.com/@IntelligenceSnacks"
+        },
+        {
+          "label": "Get the newsletter",
+          "href": "https://otherstuff.beehiiv.com/"
+        },
+        {
+          "label": "Rewind again",
+          "href": "/unwrapped/1/"
+        }
+      ],
+      "eyebrow": "Thanks for listening"
+    }
+  ],
+  "guests": [
+    {
+      "id": "mark-suman",
+      "name": "Mark Suman",
+      "role": "Co-founder and CEO, Maple",
+      "episode": 57,
+      "title": "Personal AI You Can Trust",
+      "avatar": "/rewind/people/mark-suman.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "30%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "privacy"
+        }
+      ]
+    },
+    {
+      "id": "paul-itoi",
+      "name": "Paul Itoi",
+      "role": "Co-founder and CEO, Stakwork",
+      "episode": 71,
+      "title": "The AI Industry is Wrong",
+      "avatar": "/rewind/people/paul-itoi.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "68%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "marketplaces"
+        }
+      ]
+    },
+    {
+      "id": "piers-cockram",
+      "name": "Piers Cockram",
+      "role": "Founder, mineracks",
+      "episode": 69,
+      "title": "AI Agent Economies",
+      "avatar": "/rewind/people/piers-cockram.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "49%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "fiat"
+        }
+      ]
+    },
+    {
+      "id": "jarrad-grigg",
+      "name": "Jarrad Grigg",
+      "role": "Founder, OVRFLO",
+      "episode": 82,
+      "title": "The Slop Horizon",
+      "avatar": "/rewind/people/jarrad-grigg.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "53%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "proof"
+        }
+      ]
+    },
+    {
+      "id": "shawn-yeager",
+      "name": "Shawn Yeager",
+      "role": "Founder, Upshift",
+      "episode": 58,
+      "title": "The Future of Professional Services",
+      "avatar": "/rewind/people/shawn-yeager.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "48%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "compliance"
+        }
+      ]
+    },
+    {
+      "id": "anthony",
+      "name": "Anthony",
+      "role": "Bitcoin researcher and open-source builder",
+      "episode": 60,
+      "title": "Models or Harnesses",
+      "avatar": "/rewind/people/anthony.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "43%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "reasoning"
+        }
+      ]
+    },
+    {
+      "id": "yo",
+      "name": "Yo",
+      "role": "Builder, Sovereign Engineering",
+      "episode": 62,
+      "title": "AI for Freedom Tech",
+      "avatar": "/rewind/people/yo.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "46%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "programmer"
+        }
+      ]
+    },
+    {
+      "id": "kane-leersen",
+      "name": "Kane Leersen",
+      "role": "Regional Prosperity",
+      "episode": 63,
+      "title": "AI Is Great for Small Business",
+      "avatar": "/rewind/people/kane-leersen.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "63%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "succession"
+        }
+      ]
+    },
+    {
+      "id": "dpc",
+      "name": "dpc",
+      "role": "Software engineer and open-source contributor",
+      "episode": 64,
+      "title": "Vibe Coding with Power Tools",
+      "avatar": "/rewind/people/dpc.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "61%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "woodworking"
+        }
+      ]
+    },
+    {
+      "id": "rod-bishop",
+      "name": "Rod Bishop",
+      "role": "Founder, Shosho",
+      "episode": 68,
+      "title": "One-Person Startups",
+      "avatar": "/rewind/people/rod-bishop.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "56%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "e-commerce"
+        }
+      ]
+    },
+    {
+      "id": "skyler-westby",
+      "name": "Skyler Westby",
+      "role": "Founder, Finite Computer",
+      "episode": 76,
+      "title": "Humanmaxxing",
+      "avatar": "/rewind/people/skyler-westby.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "56%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "taste"
+        }
+      ]
+    },
+    {
+      "id": "mitch-catterall",
+      "name": "Dr. Mitch Catterall",
+      "role": "Managing Partner, Unveil",
+      "episode": 80,
+      "title": "Rise of the Microbusinesses",
+      "avatar": "/rewind/people/mitch-catterall.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "74%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "ethical"
+        }
+      ]
+    },
+    {
+      "id": "lincoln-elliot",
+      "name": "Lincoln Elliot",
+      "role": "Founder, Lexcen Consulting",
+      "episode": 81,
+      "title": "The Moat Is Community",
+      "avatar": "/rewind/people/lincoln-elliot.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "63%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "consultants"
+        }
+      ]
+    },
+    {
+      "id": "glen-mcivor",
+      "name": "Glen McIvor",
+      "role": "Founder and CEO, Safer",
+      "episode": 83,
+      "title": "Why Pay for Software?",
+      "avatar": "/rewind/people/glen-mcivor.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "57%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "niche"
+        }
+      ]
+    },
+    {
+      "id": "brian-foody",
+      "name": "Brian Foody",
+      "role": "Founder and CEO, VerticalAI",
+      "episode": 84,
+      "title": "AI and Human Attention",
+      "avatar": "/rewind/people/brian-foody.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "41%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "Shenzhen"
+        }
+      ]
+    },
+    {
+      "id": "justin-mcgee-odger",
+      "name": "Justin McGee Odger",
+      "role": "Data scientist and consultant",
+      "episode": 85,
+      "title": "The Death of Wisdom",
+      "avatar": "/rewind/people/justin-mcgee-odger.webp",
+      "stats": [
+        {
+          "label": "Mic share",
+          "value": "31%"
+        },
+        {
+          "label": "Favourite word",
+          "value": "knowledge"
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "personas": [
+      {
+        "id": "espresso-shot",
+        "name": "The Espresso Shot",
+        "roast": "Ships before breakfast. Asks questions after lunch.",
+        "episode": 64
+      },
+      {
+        "id": "slow-roast",
+        "name": "The Slow Roast",
+        "roast": "Waits for version 2. Is usually right.",
+        "episode": 71
+      },
+      {
+        "id": "mystery-bag",
+        "name": "The Mystery Bag",
+        "roast": "Signed up for everything this year. Still uses none of it.",
+        "episode": 73
+      },
+      {
+        "id": "meal-prepper",
+        "name": "The Meal Prepper",
+        "roast": "Automated the job. Now maintains the automations.",
+        "episode": 61
+      },
+      {
+        "id": "salted-pretzel",
+        "name": "The Salted Pretzel",
+        "roast": "Salty about the hype. Never misses an episode.",
+        "episode": 82
+      },
+      {
+        "id": "trail-mix",
+        "name": "The Trail Mix",
+        "roast": "A bit of everything. Quietly the most dangerous person in the room.",
+        "episode": 68
+      }
+    ],
+    "questions": [
+      {
+        "question": "A new model drops overnight. You…",
+        "answers": [
+          [
+            "Have something built with it by breakfast.",
+            "espresso-shot"
+          ],
+          [
+            "Wait a fortnight for the reviews.",
+            "slow-roast"
+          ],
+          [
+            "Sign up, have a play, never log in again.",
+            "mystery-bag"
+          ],
+          [
+            "Post that it's mostly hype.",
+            "salted-pretzel"
+          ]
+        ]
+      },
+      {
+        "question": "Your browser, right now:",
+        "answers": [
+          [
+            "Fourteen AI tools, all on free trials.",
+            "mystery-bag"
+          ],
+          [
+            "One tab. Everything else is automated.",
+            "meal-prepper"
+          ],
+          [
+            "A thread about why everyone's wrong.",
+            "salted-pretzel"
+          ],
+          [
+            "Closed. Nice try.",
+            "trail-mix"
+          ]
+        ]
+      },
+      {
+        "question": "How do you listen to the show?",
+        "answers": [
+          [
+            "At 1.5x while an agent writes my code.",
+            "espresso-shot"
+          ],
+          [
+            "Saved for the weekend, with a coffee.",
+            "slow-roast"
+          ],
+          [
+            "Every episode. Then I argue with it.",
+            "salted-pretzel"
+          ],
+          [
+            "A script downloads, transcribes and summarises it.",
+            "meal-prepper"
+          ]
+        ]
+      },
+      {
+        "question": "A good Saturday looks like…",
+        "answers": [
+          [
+            "Building a side project from scratch.",
+            "espresso-shot"
+          ],
+          [
+            "Rebuilding my home automations.",
+            "meal-prepper"
+          ],
+          [
+            "Whatever's trending on Product Hunt.",
+            "mystery-bag"
+          ],
+          [
+            "Nobody knows. That's the point.",
+            "trail-mix"
+          ]
+        ]
+      },
+      {
+        "question": "Your AI call for 2027:",
+        "answers": [
+          [
+            "Agents will run whole companies.",
+            "espresso-shot"
+          ],
+          [
+            "It'll take longer than everyone thinks.",
+            "slow-roast"
+          ],
+          [
+            "Most of it is slop.",
+            "salted-pretzel"
+          ],
+          [
+            "The winners won't say how they did it.",
+            "trail-mix"
+          ]
+        ]
+      }
+    ]
+  }
+}

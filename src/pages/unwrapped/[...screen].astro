@@ -1,0 +1,169 @@
+---
+// Rewind 2026: the story at /unwrapped, with a deep link to every screen at /unwrapped/<n>/.
+import '@/styles/rewind.css';
+import RewindScreen from '@/components/rewind/RewindScreen.astro';
+import { rewind, trackLabel, glyphFrames, glyphFps, glyphsFor } from '@/lib/rewind-data';
+
+export function getStaticPaths() {
+  return [
+    { params: { screen: undefined }, props: { start: 1 } },
+    ...rewind.screens.map((_, index) => ({ params: { screen: String(index + 1) }, props: { start: index + 1 } })),
+  ];
+}
+
+const { start } = Astro.props;
+const current = rewind.screens[start - 1]!;
+const labels = rewind.screens.map((screen, index) => trackLabel(screen, index + 1));
+const loops = ['ribbon', 'warp', 'floaters', 'reel'] as const;
+// The tracklist behind the menu button: screens grouped by act, like the inside of a J-card.
+const tracklist = rewind.screens.reduce<{ act: string; tracks: { number: number; label: string }[] }[]>((groups, screen, index) => {
+  const last = groups.at(-1);
+  const track = { number: index + 1, label: screen.label };
+  if (last?.act === screen.act) last.tracks.push(track);
+  else groups.push({ act: screen.act, tracks: [track] });
+  return groups;
+}, []);
+const canonical = new URL('/unwrapped/', Astro.site).href;
+const preview = new URL('/rewind/share/og.jpg', Astro.site).href;
+const description = 'Your year with Intelligence Snacks, on tape: the episodes, the numbers, the hottest takes and the guests of 2026.';
+const firstSheets = 'value' in current ? glyphsFor(current.value).map((glyph) => glyph.file) : [];
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1017" />
+    <title>Rewind 2026 · Intelligence Snacks</title>
+    <meta name="description" content={description} />
+    {/* Every screen shares one canonical page and one preview: the story itself. */}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content="Rewind 2026 · Intelligence Snacks" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[...new Set(firstSheets)].map((file) => <link rel="preload" as="image" href={`/rewind/glyphs/${file}`} />)}
+  </head>
+  <body>
+    <main
+      class="rw"
+      data-rewind
+      data-start={start}
+      data-total={rewind.screens.length}
+      data-frames={glyphFrames}
+      data-fps={glyphFps}
+      data-labels={JSON.stringify(labels)}
+      data-backdrop={current.backdrop}
+    >
+      <div class="rw-backdrops" aria-hidden="true">
+        {loops.map((loop) => (
+          <video class="rw-backdrop rw-loop" data-loop={loop} muted playsinline loop preload="none"></video>
+        ))}
+        <div class="rw-backdrop rw-studio" data-layer="studio">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="/images/hero-conversation-mobile-960.webp 960w, /images/hero-conversation-mobile-1440.webp 1440w" sizes="160vw" />
+            <img src="/images/hero-conversation-1600.webp" srcset="/images/hero-conversation-960.webp 960w, /images/hero-conversation-1600.webp 1600w, /images/hero-conversation-2400.webp 2400w" sizes="100vw" alt="" decoding="async" />
+          </picture>
+          <div class="rw-spotlight"></div>
+        </div>
+        <div class="rw-backdrop rw-paper" data-layer="paper"></div>
+        <div class="rw-vignette"></div>
+      </div>
+
+      <div class="rw-tracking" aria-hidden="true"></div>
+
+      <div class="rw-screens" data-screens>
+        {rewind.screens.map((screen, index) => <RewindScreen screen={screen} number={index + 1} />)}
+      </div>
+
+      <div class="rw-grain" aria-hidden="true"></div>
+
+      <header class="rw-chrome rw-chrome--top">
+        <a class="rw-pill rw-logo" href="/" aria-label="Intelligence Snacks home">
+          <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
+          <span>Rewind 2026</span>
+        </a>
+        <p class="rw-track"><span class="rw-rec" aria-hidden="true"></span><span data-track>{labels[start - 1]}</span></p>
+        <div class="rw-actions">
+          <button class="rw-icon" type="button" data-share aria-label="Share this screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5h14V12" /></svg>
+          </button>
+          <button class="rw-icon" type="button" data-menu aria-label="All screens">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <footer class="rw-chrome rw-chrome--bottom">
+        <button class="rw-icon" type="button" data-sound aria-pressed="false" aria-label="Turn sound on">
+          <svg class="rw-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="m16 9.5 5 5M21 9.5l-5 5" /></svg>
+          <svg class="rw-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></svg>
+        </button>
+
+        <div class="rw-tape" role="progressbar" aria-label="Story progress" aria-valuemin="1" aria-valuemax={rewind.screens.length} aria-valuenow={start}>
+          <svg class="rw-reel" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="rw-reel-pack" data-pack cx="20" cy="20" r="16" />
+            <g class="rw-reel-hub"><circle cx="20" cy="20" r="7" /><path d="M20 13v4M26 23.5l-3.5-2M14 23.5l3.5-2" /></g>
+          </svg>
+          <div class="rw-tape-strip">
+            <div class="rw-tape-fill" data-tape-fill></div>
+            <div class="rw-tape-ticks" style={`--ticks:${rewind.screens.length}`}></div>
+          </div>
+          <svg class="rw-reel" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="rw-reel-pack" data-pack cx="20" cy="20" r="9" />
+            <g class="rw-reel-hub"><circle cx="20" cy="20" r="7" /><path d="M20 13v4M26 23.5l-3.5-2M14 23.5l3.5-2" /></g>
+          </svg>
+        </div>
+
+        <div class="rw-actions">
+          <button class="rw-icon" type="button" data-prev aria-label="Previous screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          </button>
+          <button class="rw-icon" type="button" data-next aria-label="Next screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          </button>
+        </div>
+      </footer>
+
+      <p class="rw-toast" data-toast role="status" aria-live="polite"></p>
+
+      <dialog class="rw-menu" data-menu-panel aria-labelledby="rw-menu-title">
+        <header class="rw-menu-head">
+          <p class="rw-menu-title" id="rw-menu-title">Tracklist</p>
+          <button class="rw-icon" type="button" data-menu-close aria-label="Close tracklist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+        <div class="rw-menu-sides">
+          {tracklist.map((group) => (
+            <section class="rw-menu-side">
+              <h2>{group.act}</h2>
+              <ol>
+                {group.tracks.map((track) => (
+                  <li><button type="button" data-go={track.number - 1}><span>{String(track.number).padStart(2, '0')}</span>{track.label}</button></li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </dialog>
+
+      <svg class="rw-filters" aria-hidden="true" focusable="false">
+        <filter id="rw-smear" x="-20%" y="-10%" width="140%" height="120%" color-interpolation-filters="sRGB">
+          <feGaussianBlur data-smear-blur stdDeviation="0 0" />
+        </filter>
+      </svg>
+    </main>
+
+    <script>
+      import { initRewind } from '@/lib/rewind-player';
+      initRewind(document.querySelector<HTMLElement>('[data-rewind]')!);
+    </script>
+  </body>
+</html>
