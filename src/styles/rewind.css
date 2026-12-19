@@ -1190,9 +1190,28 @@ a.rw-cta { text-decoration: none; }
 .rw-result-episode span { font: 700 clamp(1.2rem, 2.2vw, 1.6rem)/1.1 var(--font-display); letter-spacing: -.03em; }
 .rw-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .75rem; }
 .rw-result .rw-toast { position: fixed; bottom: calc(var(--gutter) * 2); }
-.rw-result-save { margin: .25rem 0 0; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.rw-result-save a { margin-left: .75em; color: var(--cream); text-underline-offset: 3px; }
-.rw-result-save a:hover { color: var(--signal); }
+.rw-share-panel {
+  width: min(860px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 28px;
+  border: 1.5px solid rgba(245, 244, 239, .25);
+  border-radius: 20px;
+  background: #111821;
+  color: var(--cream);
+  text-align: left;
+}
+.rw-share-panel[open] { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.rw-share-panel::backdrop { background: rgba(5, 8, 12, .75); backdrop-filter: blur(6px); }
+.rw-share-panel-card { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .9); }
+.rw-share-panel-body { display: grid; gap: 14px; }
+.rw-share-panel-title { margin: 0; font: 700 2.2rem/1 var(--font-display); letter-spacing: -.045em; }
+.rw-share-panel-hint { margin: 0; max-width: 34ch; font: 400 .95rem/1.4 var(--font-body); color: var(--muted); }
+.rw-share-panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.rw-share-panel-actions .rw-outro-link { text-align: center; cursor: pointer; }
+.rw-share-panel-save { margin: 4px 0 0; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rw-share-panel-save a { margin-left: .75em; color: var(--cream); text-underline-offset: 3px; }
+.rw-share-panel-save a:hover { color: var(--signal); }
+.rw-share-panel .rw-share-panel-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; }
 
 /* ---------- Share cards: rendered to images, never shown on the site ---------- */
 
@@ -1252,6 +1271,8 @@ a.rw-cta { text-decoration: none; }
   .rw-outro-link { text-align: center; }
   .rw-quiz-answers { grid-template-columns: 1fr; }
   .rw-result-actions { flex-direction: column; align-items: stretch; width: min(320px, 100%); }
+  .rw-share-panel[open] { grid-template-columns: 1fr; justify-items: center; }
+  .rw-share-panel-card { width: min(220px, 60vw); }
   .rw-voxels--side { --max-h: 36vh; }
   .rw-lead, .rw-trail { font-size: clamp(1.75rem, 8.4vw, 2.75rem); }
   .rw-lead--hero { font-size: clamp(3.5rem, 20vw, 6rem); }
