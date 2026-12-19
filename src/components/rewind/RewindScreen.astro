@@ -254,13 +254,17 @@ const scatter = (index: number, count: number) => {
   )}
 
     {screen.kind === 'predictions' && (
-    <div class="rw-stack rw-stack--list">
+    <div class="rw-stack rw-stack--list rw-stack--predictions">
       <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
       <ol class="rw-predictions">
         {screen.items.map((item, index) => (
-          <li class:list={['rw-prediction', item.hit ? 'is-hit' : 'is-miss']} data-in="slot" data-at={900 + index * 2500}>
-            <p>{item.text}<small>{item.who}</small>{item.proof && <span class="rw-prediction-proof">{item.proof}</span>}</p>
-            <span class="rw-stamp-mark" data-in="stamp" data-at={1900 + index * 2500}>{item.hit ? 'Called it' : 'Missed it'}</span>
+          <li class:list={['rw-prediction', item.hit ? 'is-hit' : 'is-miss']} data-in="deal" data-at={900 + index * 2500}>
+            <p class="rw-prediction-text">{item.text}</p>
+            {item.proof && <p class="rw-prediction-proof">{item.proof}</p>}
+            <p class="rw-prediction-foot">
+              <small>{item.who}</small>
+              <span class="rw-stamp-mark" data-in="stamp" data-at={1900 + index * 2500}>{item.hit ? 'Called it' : 'Missed it'}</span>
+            </p>
           </li>
         ))}
       </ol>
