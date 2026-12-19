@@ -1,6 +1,6 @@
 ---
-// A guest's player card, in the spirit of Wrapped's artist cards: portrait, name, two stats,
-// and a side strip with the Rewind mark and the episode.
+// A guest's player card: a voxel slab with stepped corners and an extruded edge, a J-card spine
+// with the Rewind mark and the episode, then portrait, name and two stats.
 import type { Guest } from '@/lib/rewind-data';
 
 interface Props { guest: Guest; rank?: number; size?: 'small' | 'large'; style?: string }
@@ -10,14 +10,16 @@ const fit = (value: string) => (value.length > 9 ? 'is-long' : value.length > 6 
 ---
 
 <article class:list={['rw-card', `rw-card--${size}`]} style={style}>
-  <div class="rw-card-strip" aria-hidden="true">
-    <span class="rw-card-mark">Rewind 2026</span>
-    <span class="rw-card-ep">{rank ? `Top guest No. ${rank}` : `Episode ${guest.episode}`}</span>
+  <div class="rw-card-face">
+    <div class="rw-card-strip" aria-hidden="true">
+      <span class="rw-card-mark">Rewind 2026</span>
+      <span class="rw-card-ep">{rank ? `Top guest No. ${rank}` : `Episode ${guest.episode}`}</span>
+    </div>
+    <div class="rw-card-portrait"><img src={guest.avatar} alt="" width="320" height="320" loading="lazy" /></div>
+    <h3 class="rw-card-name">{guest.name}</h3>
+    <p class="rw-card-role">{guest.role}</p>
+    <dl class="rw-card-stats">
+      {guest.stats.map((stat) => <div><dt>{stat.label}</dt><dd class={fit(stat.value)}>{stat.value}</dd></div>)}
+    </dl>
   </div>
-  <div class="rw-card-portrait"><img src={guest.avatar} alt="" width="320" height="320" loading="lazy" /></div>
-  <h3 class="rw-card-name">{guest.name}</h3>
-  <p class="rw-card-role">{guest.role}</p>
-  <dl class="rw-card-stats">
-    {guest.stats.map((stat) => <div><dt>{stat.label}</dt><dd class={fit(stat.value)}>{stat.value}</dd></div>)}
-  </dl>
 </article>
