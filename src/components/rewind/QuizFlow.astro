@@ -1,0 +1,24 @@
+---
+// The five quiz questions, answered one at a time. src/lib/rewind-quiz.ts runs it; used on the quiz
+// page and inside the story, so the music keeps playing there.
+import SnackSprite from './SnackSprite.astro';
+import { rewind } from '@/lib/rewind-data';
+
+const { questions, personas } = rewind.quiz;
+---
+
+<div class="rw-quiz" data-quiz>
+  <div class="rw-quiz-snacks">{personas.map((persona, index) => <SnackSprite id={persona.id} style={`--delay:${-index * 0.33}s`} />)}</div>
+  <p class="rw-quiz-progress" aria-live="polite"><span data-quiz-count>1</span> of {questions.length}</p>
+  {questions.map((item, index) => (
+    <fieldset class="rw-quiz-question" data-question hidden={index > 0}>
+      <legend>{item.question}</legend>
+      <div class="rw-quiz-answers">
+        {item.answers.map(([answer, persona]) => (
+          <button class="rw-quiz-answer" type="button" data-persona={persona}>{answer}</button>
+        ))}
+      </div>
+    </fieldset>
+  ))}
+  <noscript><p class="rw-quiz-noscript">The quiz needs JavaScript. Every snack is still worth a look: {personas.map((persona, index) => <>{index > 0 && ', '}<a href={`/unwrapped/snack/${persona.id}/`}>{persona.name}</a></>)}.</p></noscript>
+</div>
