@@ -235,7 +235,7 @@ const scatter = (index: number, count: number) => {
           </div>
         ))}
       </div>
-      <p class="rw-trail" data-in="rise" data-at="3300">{screen.trail}</p>
+      {screen.trail && <p class="rw-trail" data-in="rise" data-at="3300">{screen.trail}</p>}
       {screen.note && <p class="rw-note" data-in="type" data-at="3900">{screen.note}</p>}
     </div>
   )}
