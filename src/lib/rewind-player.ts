@@ -591,8 +591,12 @@ export function initRewind(root: HTMLElement) {
     userMuted = !soundOn;
   });
   // Browsers only allow sound after a tap, so the first one (usually Press play) turns it on.
+  // On the opening screen only Press play (or next) does it; anyone who lands deeper in gets it from their first tap.
+  const onHome = () => screens[index]?.dataset.id === 'press-play';
   const firstTouch = (event: Event) => {
-    if (soundOn || userMuted || (event.target as HTMLElement).closest?.('[data-sound]')) return;
+    const target = event.target as HTMLElement;
+    if (soundOn || userMuted || target.closest?.('[data-sound]')) return;
+    if (onHome() && !target.closest?.('[data-play], [data-next]') && !['ArrowDown', 'ArrowRight', 'PageDown', 'Enter'].includes((event as KeyboardEvent).key)) return;
     setSound(true);
   };
   addEventListener('click', firstTouch, true);
@@ -623,6 +627,8 @@ export function initRewind(root: HTMLElement) {
     if (Math.abs(dy) > 50) { if (dy < 0) next(); else prev(); return; }
     if (held || Math.abs(event.clientX - x) > 30) return;
     if (onClip) { setPaused(!paused); return; }
+    // The opening screen waits for Press play rather than advancing on any tap.
+    if (screens[index]?.dataset.id === 'press-play') return;
     if (x < innerWidth / 3) prev(); else next();
   });
   addEventListener('pointercancel', () => {
