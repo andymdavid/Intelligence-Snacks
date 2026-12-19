@@ -16,7 +16,7 @@ if (!episode) throw new Error(`No ${episodeId} for ${persona.name}`);
 const outro = rewind.screens.findIndex((screen) => screen.kind === 'outro') + 1;
 ---
 
-<RewindPage title={`I'm ${persona.name} · Rewind 2026`} description={`${persona.roast} Which Intelligence Snacks snack are you?`}>
+<RewindPage title={`I'm ${persona.name} · Rewind 2026`} description={`${persona.roast} Which Intelligence Snacks snack are you?`} image={`/rewind/share/${persona.id}-post.jpg`}>
   <article class="rw-result">
     <p class="rw-result-eyebrow">Which snack are you?</p>
     <SnackSprite id={persona.id} class="rw-snack--result" />
@@ -27,28 +27,54 @@ const outro = rewind.screens.findIndex((screen) => screen.kind === 'outro') + 1;
       <span>{episode.data.title}</span>
       <small>Episode {persona.episode}</small>
     </a>
-    <div class="rw-result-actions">
+    <div class="rw-result-actions" data-share-images data-name={persona.name} data-id={persona.id}>
       <button class="rw-outro-link is-primary" type="button" data-share>Share your snack</button>
       <a class="rw-outro-link" href="/rewind/quiz/">Take it again</a>
       <a class="rw-outro-link" href={`/rewind/${outro}/`}>Back to the Rewind</a>
     </div>
+    <p class="rw-result-save">
+      Save the image:
+      <a href={`/rewind/share/${persona.id}-story.jpg`} download={`intelligence-snacks-${persona.id}-story.jpg`}>Story</a>
+      <a href={`/rewind/share/${persona.id}-post.jpg`} download={`intelligence-snacks-${persona.id}-post.jpg`}>Post</a>
+    </p>
     <p class="rw-toast" data-toast role="status" aria-live="polite"></p>
   </article>
 </RewindPage>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>('[data-share]')!;
+  // Share the result as an image, not a link: the story card on phones, the post card elsewhere.
+  // The image is fetched up front, because Safari only allows sharing straight after the tap.
+  const actions = document.querySelector<HTMLElement>('[data-share-images]')!;
+  const button = actions.querySelector<HTMLButtonElement>('[data-share]')!;
   const toast = document.querySelector<HTMLElement>('[data-toast]')!;
-  button.addEventListener('click', async () => {
-    const url = location.href;
-    try {
-      if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
-      await navigator.clipboard.writeText(url);
-      toast.textContent = 'Link copied';
-    } catch {
-      toast.textContent = url;
-    }
+  const { id, name } = actions.dataset;
+  const format = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'story' : 'post';
+  const filename = `intelligence-snacks-${id}-${format}.jpg`;
+  const image = fetch(`/rewind/share/${id}-${format}.jpg`).then((response) => response.blob()).then((blob) => new File([blob], filename, { type: 'image/jpeg' }));
+  let file: File | undefined;
+  void image.then((ready) => { file = ready; }).catch(() => {});
+
+  const say = (message: string) => {
+    toast.textContent = message;
     toast.classList.add('is-visible');
     window.setTimeout(() => toast.classList.remove('is-visible'), 1800);
+  };
+
+  const download = async () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file ?? await image);
+    link.download = filename;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    say('Image saved');
+  };
+
+  button.addEventListener('click', async () => {
+    const data = file && { files: [file], text: `I'm ${name}. Which snack are you? ${location.origin}/rewind/quiz/` };
+    if (data && navigator.canShare?.(data)) {
+      try { await navigator.share(data); } catch (error) { if ((error as Error).name !== 'AbortError') void download(); }
+      return;
+    }
+    void download();
   });
 </script>

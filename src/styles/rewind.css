@@ -1117,9 +1117,11 @@ a.rw-cta { text-decoration: none; }
   text-decoration: none;
   transition: background .2s ease, color .2s ease;
 }
-.rw-outro-link:hover { background: var(--cream); color: #000; }
 .rw-outro-link.is-primary { border-color: var(--signal); background: var(--signal); color: #000; }
-.rw-outro-link.is-primary:hover { background: var(--cream); border-color: var(--cream); }
+@media (hover: hover) {
+  .rw-outro-link:hover { background: var(--cream); color: #000; }
+  .rw-outro-link.is-primary:hover { background: var(--cream); border-color: var(--cream); }
+}
 .rw-outro-link:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 
 /* When the last screen runs out, the studio lights go down. */
@@ -1188,6 +1190,56 @@ a.rw-cta { text-decoration: none; }
 .rw-result-episode span { font: 700 clamp(1.2rem, 2.2vw, 1.6rem)/1.1 var(--font-display); letter-spacing: -.03em; }
 .rw-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .75rem; }
 .rw-result .rw-toast { position: fixed; bottom: calc(var(--gutter) * 2); }
+.rw-result-save { margin: .25rem 0 0; font: 500 .6875rem/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rw-result-save a { margin-left: .75em; color: var(--cream); text-underline-offset: 3px; }
+.rw-result-save a:hover { color: var(--signal); }
+
+/* ---------- Share cards: rendered to images, never shown on the site ---------- */
+
+.rw-share-body { overflow: visible; height: auto; }
+.rw-share {
+  --pad: 72px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--pad);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(11, 16, 23, .55), rgba(11, 16, 23, .9)),
+    var(--poster) center / cover,
+    var(--night);
+  color: var(--cream);
+  text-align: center;
+}
+/* Pixel grain, so it reads as part of the Rewind rather than a flat graphic. */
+.rw-share::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(245, 244, 239, .04) 2px, transparent 2px) 0 0 / 8px 8px, linear-gradient(90deg, rgba(245, 244, 239, .04) 2px, transparent 2px) 0 0 / 8px 8px;
+  pointer-events: none;
+}
+.rw-share > * { position: relative; z-index: 1; }
+.rw-share-top { display: flex; align-items: center; gap: 18px; width: 100%; font: 500 30px/1 var(--font-display); letter-spacing: -.01em; }
+.rw-share-top img { width: 84px; height: auto; }
+.rw-share-top strong { margin-left: auto; padding: 14px 20px; border: 2px solid var(--cream); border-radius: 14px; font: 500 26px/1 'Kanit', var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.rw-share-eyebrow { margin: 64px 0 0; font: 500 28px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 244, 239, .7); }
+.rw-share-snack { width: 470px; height: 470px; margin: 8px 0 -10px; }
+.rw-share-name { display: grid; margin: 0; font: 700 128px/.9 var(--font-display); letter-spacing: -.06em; text-wrap: balance; }
+.rw-share-name small { margin-bottom: 10px; font-size: 48px; letter-spacing: -.03em; color: rgba(245, 244, 239, .6); }
+.rw-share-roast { max-width: 20ch; margin: 30px 0 40px; font: 700 50px/1.05 var(--font-display); letter-spacing: -.04em; color: var(--signal); text-wrap: balance; }
+.rw-share-episode { display: grid; gap: 12px; margin: auto 0 0; padding: 26px 40px; border: 3px dashed rgba(245, 244, 239, .45); border-radius: 22px; background: rgba(11, 16, 23, .7); font: 700 44px/1.05 var(--font-display); letter-spacing: -.035em; }
+.rw-share-episode small { font: 500 22px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(245, 244, 239, .65); }
+.rw-share-foot { margin-top: 36px; font: 500 24px/1 var(--font-mono); letter-spacing: .04em; color: rgba(245, 244, 239, .7); }
+.rw-share-foot strong { color: var(--cream); font-weight: 500; }
+
+/* Stories keep clear of the app's own top and bottom bars, and give the snack more room. */
+.rw-share--story { padding: 210px var(--pad) 230px; }
+.rw-share--story .rw-share-eyebrow { margin-top: 110px; }
+.rw-share--story .rw-share-snack { width: 540px; height: 540px; }
+.rw-share--story .rw-share-name { font-size: 140px; }
+.rw-share--story .rw-share-roast { margin-top: 40px; font-size: 56px; }
 
 @media (max-aspect-ratio: 1/1) {
   .rw-screen { padding-top: calc(var(--gutter) + var(--button) + 56px); }

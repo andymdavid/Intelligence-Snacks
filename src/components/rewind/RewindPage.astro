@@ -3,8 +3,8 @@
 // the Rewind pill and a centred column.
 import '@/styles/rewind.css';
 
-interface Props { title: string; description: string; loop?: 'floaters' | 'warp' | 'ribbon' }
-const { title, description, loop = 'floaters' } = Astro.props;
+interface Props { title: string; description: string; image?: string; loop?: 'floaters' | 'warp' | 'ribbon' }
+const { title, description, image, loop = 'floaters' } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,6 +18,8 @@ const { title, description, loop = 'floaters' } = Astro.props;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>

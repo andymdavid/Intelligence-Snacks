@@ -1,0 +1,47 @@
+---
+// The shareable quiz result as an image: a 4:5 post and a 9:16 story per persona, laid out at
+// exact pixel size. scripts/rewind/render-share.mjs screenshots these into public/rewind/share/.
+import { getEntry } from 'astro:content';
+import '@/styles/rewind.css';
+import { rewind, type Persona } from '@/lib/rewind-data';
+
+type Format = 'post' | 'story';
+
+// getStaticPaths runs on its own, so it can't see constants from the rest of the frontmatter.
+export function getStaticPaths() {
+  return rewind.quiz.personas.flatMap((persona) =>
+    (['post', 'story'] as const).map((format) => ({ params: { slug: `${persona.id}-${format}` }, props: { persona, format } })));
+}
+
+const FORMATS = { post: [1080, 1350], story: [1080, 1920] } as const;
+
+const { persona, format } = Astro.props as { persona: Persona; format: Format };
+const [width, height] = FORMATS[format];
+const episodeId = `episode-${String(persona.episode).padStart(3, '0')}`;
+const episode = await getEntry('episodes', episodeId);
+if (!episode) throw new Error(`No ${episodeId} for ${persona.name}`);
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>{persona.name} · share card</title>
+  </head>
+  <body class="rw-share-body">
+    <article class:list={['rw-share', `rw-share--${format}`]} style={`width:${width}px;height:${height}px;--poster:url(/rewind/floaters-portrait-poster.webp)`} data-share-card>
+      <header class="rw-share-top">
+        <img src="/images/intelligence-snacks-cassette-transparent.webp" alt="" width="192" height="128" />
+        <span>Intelligence Snacks</span>
+        <strong>Rewind 2026</strong>
+      </header>
+      <p class="rw-share-eyebrow">Which snack are you?</p>
+      <img class="rw-share-snack" src={`/rewind/snacks/${persona.id}-large.webp`} alt="" width="1000" height="1000" />
+      <h1 class="rw-share-name"><small>I'm</small>{persona.name}</h1>
+      <p class="rw-share-roast">{persona.roast}</p>
+      <p class="rw-share-episode"><small>Start with episode {persona.episode}</small>{episode.data.title}</p>
+      <footer class="rw-share-foot">Find your snack at <strong>intelligencesnacks.com/rewind</strong></footer>
+    </article>
+  </body>
+</html>

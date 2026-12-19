@@ -85,6 +85,7 @@ if (!only || only === 'glyphs') {
 // ---------- Quiz snacks ----------
 const SNACK_FRAMES = 40; // 2 s at 20 fps; a WebP sheet tops out at 16,383 px wide
 const SNACK_SIZE = 360;
+const SNACK_LARGE = 1000; // a sharp still for the share images
 
 if (!only || only === 'snacks') {
   const { SNACKS } = await import('./snack-art.js');
@@ -100,6 +101,10 @@ if (!only || only === 'snacks') {
       .webp({ quality: 80, alphaQuality: 90, effort: 6 })
       .toFile(join(outDir, 'snacks', `${name}.webp`));
     await sharp(frames[0]).webp({ quality: 88, alphaQuality: 95 }).toFile(join(outDir, 'snacks', `${name}-still.webp`));
+    // The share images use a larger still, posed a little off-centre so the depth shows.
+    const large = await open({ mode: 'snack', snack: name, w: SNACK_LARGE, h: SNACK_LARGE }, SNACK_LARGE, SNACK_LARGE);
+    await sharp(await frame(large, 0.1)).webp({ quality: 90, alphaQuality: 95 }).toFile(join(outDir, 'snacks', `${name}-large.webp`));
+    await large.close();
     console.log(`snack ${name}: ${SNACK_FRAMES} frames`);
   }
 }
