@@ -282,7 +282,6 @@ export function initRewind(root: HTMLElement) {
         { opacity: 1, transform: 'translateY(-14%) scale(.95, 1.06)', offset: 0.78, easing: 'cubic-bezier(.5,0,.8,.5)' },
         { opacity: 1, transform: 'none' },
       ], { duration: 900, fill: 'both' });
-      if (soundOn) sound?.click();
     },
     slot: (element) => animateIn(element, [
       { opacity: 0, transform: 'translateX(-2.5rem)', filter: 'blur(4px)' },
@@ -308,13 +307,11 @@ export function initRewind(root: HTMLElement) {
         { opacity: 1, transform: 'translateY(-2%) rotate(2deg) scale(1.02)', offset: 0.75 },
         { opacity: 1, transform: 'none' },
       ], 700);
-      if (soundOn) sound?.click();
     },
     bar: (element) => animateIn(element, [{ opacity: 1, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)' }], 900),
-    // A rubber stamp: drops in big, lands with a thud.
+    // A rubber stamp: drops in big and lands.
     stamp: (element) => {
       animateIn(element, [{ opacity: 0, transform: 'scale(2.4) rotate(6deg)' }, { opacity: 1, transform: 'scale(.94)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 320);
-      if (soundOn) sound?.clunk();
     },
     // The word wall fills in row by row behind the number.
     wall: (element) => {
@@ -327,7 +324,6 @@ export function initRewind(root: HTMLElement) {
       [...element.children].forEach((cell, i) => setTimeout(() => {
         if (id !== run) return;
         cell.classList.add('is-lit');
-        if (soundOn && cell.classList.contains('is-on')) sound?.click();
       }, 200 + i * 55));
     },
     // VU meters bounce like live audio, then settle on each host's share.
@@ -348,14 +344,12 @@ export function initRewind(root: HTMLElement) {
           host.querySelector<HTMLElement>('[data-share-value]')!.textContent = String(Math.round(settle < 1 ? level * 100 : share));
         }
         if (t < BOUNCE_MS) setTimeout(() => requestAnimationFrame(tick), 70);
-        else if (soundOn) sound?.clunk();
       };
       requestAnimationFrame(tick);
     },
     // Cut to the clip: a flicker on, then the tape plays with captions and the counter running.
     tv: (element, id) => {
       animateIn(element, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0.25, offset: 0.35 }, { opacity: 1 }], 420);
-      if (soundOn) sound?.clunk();
       const video = element.querySelector<HTMLVideoElement>('[data-clip]');
       const osd = element.querySelector<HTMLElement>('[data-osd]');
       const caption = element.querySelector<HTMLElement>('[data-caption]');
@@ -388,7 +382,6 @@ export function initRewind(root: HTMLElement) {
         await wait(i * GLYPH_STAGGER);
         if (id !== run) return;
         await playSprite(glyph, id);
-        if (id === run && soundOn) sound?.clunk();
       });
       void Promise.all(landings).then(() => { if (id === run) element.classList.add('is-settled'); });
     },
