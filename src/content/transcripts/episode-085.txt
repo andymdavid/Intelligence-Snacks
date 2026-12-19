@@ -1,0 +1,743 @@
+Pete Winn (00:01.332)
+All right. Hello, and welcome to Intelligence Snacks, episode 85 another guest on today. We've got Justin. Justin, do you wanna introduce yourself
+
+Justin McGee Odger (00:11.174)
+Yeah, sure. Hey guys so it's good to be on the show I've known Andy for probably three or four years now and Pete we met about two years ago so myself I am data science by trade I've got an actuarial science background s- but I work a lot a lot with data science and of course that means AI these days. And that's typically across M&A so I work in search funds if anyone knows what those are.
+
+And helping on those transactions. But I also help a lot of companies just with their day-to-day operations. Could be something as simple as a financial model or a dashboard. But these days AI is touching everything, so I've really enjoyed exploring it over the over the last few years and seeing what data science has transformed into.
+
+Pete Winn (00:56.692)
+Alright. I'm I'm curious about something then, which is the like AI just used to mean a kind of like broad tent of like lots of different things that were AI and then we had like you know machine learning would become popular, big data would become popular, data science would be popular, different times and they all mean meant different things and then recently now AI just seems to mean I could talk to the computer and like everything else just like book us off. Like so like how's that like transition felt from going like no this was like a thing to
+
+now it's just everyone's talking to a computer.
+
+Justin McGee Odger (01:30.886)
+I guess it's like there there's half of it is you can see some of the traditional like machine learning data science come through even in the way that the chat determines itself and it gets towards going but I do have to kind of agree that I know there's like there's the school of thought that AI's been around for fifty years or something like that but the like Gen AI and the chat bots that we have now
+
+And the agents now, like it is a step change from what it was before, and I think it'd be silly not to recognize that Yeah, some of the stuff even in the last twelve months, if I feel like in so between was it twenty twenty-two twenty-three when ChatGPT first hit the big time I suppose the pace started accelerating really quickly. And I think that's kind of become normal now. Like over the last twelve months
+
+It doesn't feel like it's moved that much, but then when you look at what you were doing with it twelve months ago, it's so different, like it's so much more capable now. And it which feels odd because it felt like twelve months ago we were already had made such a big progress.
+
+Pete Winn (02:33.908)
+Yeah.
+
+Pete Winn (02:41.972)
+I feel like you might be the only person that would say that like it hasn't it feels like the pace has slowed down over the last twelve months like that is not the general vibe that I get. I think I can see where you're coming from but do you wanna like expand on that a little bit
+
+Justin McGee Odger (02:51.846)
+No.
+
+Justin McGee Odger (02:56.871)
+Yeah, I think it's the pace at which maybe maybe it's like a personal thing, but the pace has become comfortable in a way. Like we're so comfortable with things changing so quickly that originally it was like like it's COVID, things are kind of everything stopped for five years and we were used to like okay if things are the same today that's a good thing.
+
+Then ChatGPT comes out every I suppose for like the first eight months or so it was kind of the one model and now it's a new model every week. But yeah the way we like perceive the change I think change has become the normal. So it's when a new model comes out it's like yeah it's another day at the office like we've gotta integrate these improved capabilities we need to make sure that we're upgrading only for the things that need it. But that is the standard it's not like the new model's out
+
+Andy David (03:23.438)
+Yeah.
+
+Justin McGee Odger (03:51.751)
+This changes everything in a way, if that makes sense, if that's coming across.
+
+Andy David (03:55.726)
+I thought there's maybe even an illusion baked into some of these new models like the hype on Twitter at the moment is Astra like the latest Astra model and everyone's generating games and 3D and Three.js and like it's I my my theory on this stuff is like whenever you see like these models over index on stuff that is like socially very palatable it's that they're like there is no real improvement under the hood in the model it's just this is more marketable so we'll just focus on this stuff.
+
+Justin McGee Odger (04:07.194)
+yeah.
+
+Andy David (04:25.814)
+And I've noticed that like I don't actually think like the latest Astra model is like particularly good for what I'd use it for. Cuz I don't I'm not actually using it to go and like generate games because it's not what I'm focused on. But that plays really well on social media. So I just wonder as well whether there's some like some like marketing shenanigans here as well. I mean OpenAI wanting to go and like publicly list as well, trying to just drum up as much support. And these these like two companies basically you know
+
+pulling and pushing customers back and forth like ping pong balls trying to get that little bit of supremacy so the numbers look good. And yeah I'm not convinced either that there's been like this big breakthrough since I think like Opus 5.5 for me has just been like that was the last big jump and I'm like yeah okay I l- I like this. This is this is now like a daily driver for me I don't really notice
+
+I don't really notice too many of the other things because I'm not using them so much. And then on the other side of the coin, I was listening to a podcast this morning and a guy's like he- he- their like monthly budget on AI spend is like 30 million. And they have like they have like swarms of these agents just doing all of this work. And I'm like, yeah, okay, I can't comprehend how that actually functions in a business. Like I'm still kind of pair bonded to my my agents. Like it I just don't have this like
+
+Justin McGee Odger (05:34.662)
+my goodness.
+
+Andy David (05:51.439)
+This ability to comprehend like how you just go and spend 30 million a month on this stuff, so I think there's like.
+
+Pete Winn (05:55.988)
+I don't believe that's doing anything useful. I can't.
+
+Andy David (05:59.116)
+Neither, but there's just broad variance, right, in how people are perceiving this stuff as well. So I think that's the other the other thing to consider there.
+
+Justin McGee Odger (06:08.391)
+Yeah, I think you're I think actually that brings up a good point. You guys would know this or like I'm probably understand the technical side a little bit, but there's like the central engine of the LLM, which is like the language model itself. And I feel like that bit hasn't actually improved that much in the last while. It's all the pieces they're putting around it that are getting a lot better.
+
+Pete Winn (06:25.332)
+Yes
+
+Yes, I could not agree more. This has been my this has been my take all year. This this is my like controversial take for like last year's prediction show was that the models aren't gonna really improve, but all the tooling around it is gonna improve. So like the harnesses, the tools, the way like even with
+
+Justin McGee Odger (06:34.982)
+yeah.
+
+Pete Winn (06:47.782)
+A lot of the stuff with the game things that have become so big recently is they just got really good at using like computer use stuff and using Blender and reviewing like what it's doing and then creating these things and you're like yeah that's that's really useful but it's not it's not necessarily like a core model component.
+
+And I think you see it in the releases, right? Like we were in the four series of models for a very long time with Claude and then we've been in the five series for quite a long time. So it's not like we're getting like major rebuilds of the core model
+
+You know, like the big, big like multi-billion dollar training runs don't happen that quick, but you get all these point increases of like the reinforcement learning or the tooling that they're putting around stuff and I swear half the time they just give it a new number because the last one wasn't very popular and then they like adjust one parameter or adjust something about the tools and then pretend it's a new thing. Like I mean you'll never know because you're not you know we don't see any of the weights of these things but I suspect that is what's happening
+
+is they've just they're becoming more integrated into stuff. More than they are becoming like significantly better. Like even with the did you see the skydive stuff that OpenAI put out yesterday where it sits on your Mac and c- it's better computer use but I w- I would suspect that is more aligned with say like what Jev was doing where they've they've decided to do like quicker decision models that are baked into the harness
+
+Justin McGee Odger (07:57.862)
+Yeah, I think that's the case. Cause like.
+
+Justin McGee Odger (08:07.622)
+Yeah, that's a little bit.
+
+Pete Winn (08:22.098)
+So it says that like, this new Astra model is really quick, but what they're doing is they're just using decision models to figure stuff out on screen and then applying the language model. But you just won't ever see any of that stuff. That would be my guess, because that's that's where I would expect s- I mean we I think we had a thing on this when Jeff came out and was saying like that's where you could expect this to be like a good commercial application would be much better computer use.
+
+Justin McGee Odger (08:33.83)
+that's clever.
+
+Pete Winn (08:50.356)
+But it'll probably be sold, like packaged as something else, because it's.
+
+Justin McGee Odger (08:56.967)
+That makes sense, cuz I guess like a lot of the rhetoric is pick the right model for the right task. That's how you get the return on investment when it comes to AI. And you could see that being just baked right into the model. Cuz they've w- it used to be the case that you needed a specially trained model or like a fine trained in a particular domain.
+
+But now the Opus 5.5, like you said, it's a daily driver. It can do pretty much any task. You don't need a Excel focused task or you don't need a game building model. Now it does everything. And you can see how we're right now the harnesses are the ones doing the model switching. You could just bake that right into Opus 7.3 and then all of a sudden it's going up and down between the cost levels.
+
+Although that does change the economics for a company like Anthropic who kind of benefits from token burn.
+
+Pete Winn (09:55.636)
+Yes, they seem to.
+
+Andy David (09:57.359)
+Yeah, they have no incentive to model switch. They just want everyone throwing all of their questions, all of their like, make me this recipe for dinner tonight, like kind of questions that the frontier models that it kind of doesn't make sense. But they also need to go into the verticals in order to reduce switching costs. Like this this is the or increase switching costs rather. This is the this is the problem they've they've all got like as the models models commoditize like they need to find a way to prevent their customers from just switching to the next
+
+Best one. You know, like the last few weeks have all been about Neon. Like everyone's been like, Anthropic and OpenAI suck. Gonna go use Gonna use Google now and figure out their onboarding, which is painful, but the model's worth it, so I'm gonna go through all of the pain. And yeah, this is every few months, and I feel like the pace of that is just increasing. So you kind of see why OpenAI and Anthropic are like releasing all of these little domain-specific products to try and lock you in. I feel like that's all I've got, really.
+
+Justin McGee Odger (10:33.542)
+That's right.
+
+Andy David (10:56.278)
+As the models continue to commoditize. And as you say, if they're not improving, then yeah, that's all they can really do.
+
+Justin McGee Odger (11:03.463)
+Yeah, that's right. It almost feels like they're they used to they were they were competing in like a blue ocean way previously and now they're competing with the likes of Microsoft and Google and like it's they're gonna in- integrate email and I think the Anthropic just launched a social network as well. So it's like all the pro users or the ultra users go in and get your handle early so you can get at Andy while it's still available.
+
+Pete Winn (11:23.284)
+Really?
+
+Pete Winn (11:30.258)
+I don't know if there would be a more extractive, untrusted social network that I'd wanna be part of.
+
+Andy David (11:33.23)
+Yeah.
+
+Justin McGee Odger (11:35.174)
+That's funny Metal's already on it, right?
+
+Andy David (11:40.526)
+Yeah, one is enough.
+
+Pete Winn (11:42.784)
+Yeah, it's like if Facebook's not evil enough for you, then here's it's another sort of slightly more evil version.
+
+Justin McGee Odger (11:49.159)
+That's exactly right. Yeah, I was looking on I don't know if you guys ever look on artificial analysis. They do a pretty good in-depth look at all the different models that are available. I was on there today and the OpenAI stuff is like their cost is so low for a pretty good amount of intelligence compared to Anthropic. And it's like it seems like for me it seems like a no-brainer if you're to build
+
+With OpenAI. And I tend to use OpenAI stuff more so, probably for that reason. But the business model for them does it like it's unpa- when Anthropic for the same intelligence is charging 10 times as much. Like of course the company's gonna be more successful when people are choosing it.
+
+Pete Winn (12:37.748)
+It is interesting, because I've I feel like early days I was quite an early adopter of Claude because I kind of liked the writing style of it and like how it worked and sounded for stuff. And that would've been in the I don't know maybe in the free 3.5 sort of series I felt it was pretty good. And then maybe just fourteen fifteen months ago I got so annoyed at just working with Claude Code just like
+
+solidly gaslighting me or just constantly asking for permissions about stuff. I was like I'm not doing this. And I tried Codex like when early Codex came out and I was like this is fantastic. And then I pretty much sat out all Claude models until five like Opus 5.5. And I was like look look GPT is good enough and it works with
+
+Justin McGee Odger (13:22.278)
+Okay.
+
+Pete Winn (13:26.58)
+The way I work quite nicely, like it doesn't ask me too many questions, it's not too verbose, it's not trying to do something else, it's reasonably aligned with where I'm going. Maybe just like my own harness and stuff is just solves a lot of the problems there. And then it wasn't until
+
+Like maybe it's not even because of like Opus 5.5 like I wasn't necessarily moving for the model but it just was the GPT just became such like a dipshit in the last sort of month. Like so the six the six maybe six was okay and then was it like the six point one six point two models were just awful like they just didn't seem to work and I had a c- a few moments where I was like you've gotta talk me through this decision that we've done here with this code base because this is just
+
+Justin McGee Odger (14:05.766)
+Okay.
+
+Pete Winn (14:13.844)
+reverting. And then it just like made all of these like decisions in the background that were just all wrong from an architectural point of view and we're just like slowly breaking f- shit over and over again. I was like, God, this is not good. And we had to like get all of that taken out and redone. And now the 6.31 with Bastro I've been trying again, it seems fine. Like so it's just like. So these these models like these companies they're like their own worst enemy sometimes because I feel like
+
+I'm almost pushed on to these new models and they just turn them into like idiots all of a sudden because they must just be optimizing for one thing over another thing and I just it feels like shifting sands like all the time. Like I almost need to keep all of the subscriptions open so I can just move between whatever is the most useful at a particular point in time. They're all probably sharing one big computer in the background and it's just it gets the most useless. Yeah.
+
+Justin McGee Odger (15:07.943)
+The same data center, yeah, that's right. Yeah, I think that's right. That's true. Yeah, I'll have like multiple running at the same time. And if you if one's not working, you kind of switch over to the other one and see what it can do And then like i- i- like you're right, it used to be the case that Claude was much better at writing. But now like they come out so often and these little things change and it's Yeah, the variance and the variability of them, I think, is the new constant.
+
+Pete Winn (15:37.172)
+Well, I think it's also that the thing that adds the you know the taste, the quality, the whatever is the iterations through the human. So you know we've said before on this podcast like we think there's this thing called the Slop Horizon. And the Slop Horizon is the point at which a person can no longer pay attention. So like when Andy a minute ago was talking about the company spending $30 million a month on tokens, you're like yeah no no human is
+
+Justin McGee Odger (15:51.302)
+The slumpers.
+
+Pete Winn (16:03.572)
+kind of aware of what's going on, so it's gonna be making decisions with no sort of tie back to like a human experience. So it won't be a surprise when stuff comes out of that and you're like this doesn't quite make sense. Whereas like if you're writing with an AI and you actually go backwards and forwards on it a lot and you're reviewing it and you're like, nah that sounds crap. I- even if your prompts are kind of like that shit make beautiful, like it gets better if you tell it like what is bad and what is good.
+
+And you see like much better quality come out of it. I think it's the same with websites, I think it's the same with writing, imagery, like generating films and stuff. Like all these films where people are like, I just said, make a nice video and impress me and it made this masterpiece. And you're like, no, it didn't, because I did the same prompt and it gave me something that looked like a fucking BBC computer intro screen. This is like, this is not this is not what happened.
+
+Justin McGee Odger (17:00.807)
+That's a good point. And I think what you said about 6.2 sol cuz I use 6.2 sol quite a bit now. And I find it's okay but I do now that you've said that I've realized that you know how like when you type in a prompt and then it says like thinking it's now it's fathoming now it's working through a code and you can open it up and see what it's actually doing? And you really do need to watch that now because
+
+It'll just go out, like you said, it just goes off and makes decisions and now it's doing it this way even though you haven't asked for it. You're like, it's nice that you can type while it's working. Cuz you're like, hold on a second, I notice you're doing it this way, let's take a bit of a different direction on that one. Where did you come up with this? What's the decision making process? Curious. Have you guys used any of the always-on agents like Muse or Grokbot or even OpenClaw earlier this year?
+
+Which feels like it was a while ago, but that's crazy that it was this year.
+
+Pete Winn (17:59.57)
+Not explicitly. So I first built something I used to call Wingman maybe like eighteen months ago, which was my. Okay, here's the computer. You have the computer, that's yours, and then I built like a web interface for it. So and so I've been running various like forms of this for a good eighteen months now
+
+Justin McGee Odger (18:05.766)
+Okay.
+
+You can remember that, yeah.
+
+Pete Winn (18:21.458)
+And to the point where we've now got an application which is gonna go out over Christmas for everybody to play with is the idea into that empty period for every experience with new tools called Ambulando which is all about like try it like the it's the best we can come up with at the moment for like how you can work with multiple people and multiple agents in one space and remain the same and
+
+Justin McGee Odger (18:27.622)
+So.
+
+Justin McGee Odger (18:44.326)
+cool, okay.
+
+Pete Winn (18:45.042)
+And a lot of that is based on the idea of you know you've got to give the com- the agent its own computer, you've got to give various like build up these different agents, build up these different ways of talking to it, different ways of managing it not the rest of it but that's yeah so I haven't used a lot of those programs just because it's never really fit into my my life. I think with my GPT subscription like
+
+I could get a dot and I started a dot up and I asked it a question to do something and the answer was just so overwhelming. I was like, right, I'm probably never gonna ask a second question now. It's terrible. Like, what's going on? I hear a lot of people talk good stuff about Grow Pop, but there's so many like I mean, what's your experience? Because I see so many of these products that just get shilled to hell for like a week and then it stops. I'm just like it always it kind of looks and feels a bit like
+
+No one's really using them. There's just kind of a coordinated push. I mean, o- the open claw thing was quite real. A lot of people experimented. But then a lot of people I know just got rid of it like three or four weeks later. Hermes seems to have stuck around quite well for a lot of people, but like yeah, like where are you at?
+
+Justin McGee Odger (19:53.574)
+That's true. Yeah, for some people. Yeah, I tried to open claw when it I don't know if it was right when it first came out, but I did try it out and it was like you mentioned gaslighting on one of the recent models. I found it to be very much like that where like it stated that it was doing a lot of work and then when you'd go and check if it had done anything it like kind of did the bare minimum and sold it really well so I only use again I only use that one just for experiments and I was like it's not quite ready for what I need.
+
+Pete Winn (20:19.828)
+Yeah.
+
+Justin McGee Odger (20:22.918)
+Grokbot I tried more recently and that I think about Grokbot with that $30 million a month bill on tokens because the Grokbot subscription's not super cheap either like ChatGPT's $20 and Grokbot is 50 or something like that. And I ran out of usage within I think it was within my weekly usage ran out in 3 hours. And it was like just getting to do one task.
+
+Andy David (20:47.31)
+Yeah.
+
+Justin McGee Odger (20:51.014)
+And it like just keeps going at it and I'll tell you what the use case was. So I was I wanted to see if it could build a website and then like a system so you kind of just implement ag- agile approach to software development and company product development. So I implemented agile and I had my CEO bot and then you had like a product manager and a chief marketing officer essentially so front and back end.
+
+Pete Winn (20:51.092)
+Yeah.
+
+Justin McGee Odger (21:21.478)
+And or an engineer in a in a marketing. And then I had my QA agent that would check to make sure everything went out well. And the use case was a way for people to record their memories and then create a digital copy of themselves that would survive beyond themselves. So you'd use it with like aged care and capturing memories for families and things like that. And it did a like it did a quite good job with the website.
+
+But as soon as it came time to actually build like one one thing was a lead magnet so it was a guide on how you could capture your grandparents' memories and things like that.
+
+And the amount it just like kept going around in circles and then the QA bot would be like, this isn't quite right and it would go back to the first one and then you know they kind of like cut corners in the areas that haven't specifically been said to improve. And then so it would come back to QA and then like within 3 hours they just messaged each other a few thousand times.
+
+Pete Winn (22:14.58)
+Yeah.
+
+Justin McGee Odger (22:20.996)
+And within my one month trial of Grokbot, they didn't produce the book at all. It got so close so many times. Every time it was like 98, 99% of the way there. And the week would roll over, and three months later or sorry three hours later it'd be like we ran out right before it was about to be published
+
+And I so I could see like the way they work in that way where they're just like driving each other a bit mad. 30 million doesn't seem crazy. Like if you left it on, you'd be destroying tokens. And if you had much like four or five agents, if you had hundreds or thousands, you would go wild on tokens.
+
+Pete Winn (22:42.1)
+It's.
+
+Pete Winn (23:00.628)
+So I was kind of thinking I had this experience earlier where I was I was thinking like it's when you when you leave them to themselves like it's they do make bad decisions they can make decisions and some tasks they can do like if you doing you know you have like convergent and divergent thinking in a project so you know at the start you wanna be divergent and then you come back into convergent they're very divergent this is my experience it's like just go off
+
+Justin McGee Odger (23:18.725)
+Yeah.
+
+Pete Winn (23:26.93)
+And they're hard to rein in. And it's kind of like your job as the human to like be part of it to bring them back to like the meaningful thing. And I think they just have no concept of what is meaningful to the human because they're just not like that. And it's not ne- like if they're replicating exactly this but in rust, fine.
+
+They can do it. They're amazing. They're really good at it. If it's like make a lean proof that compiles, they can do at it because it's a thing that they can like target towards. But if it's like it should feel good or it should feel nice or I need I'm experiencing this, they'll just create something that kinda works but you as a person come in and kinda hate it. And I feel like a lot of the stuff that works well is I have to work with it in a way where I almost hide my intent
+
+Justin McGee Odger (23:49.021)
+yeah.
+
+Pete Winn (24:17.268)
+And I have to like slowly reveal the thing to it. It's like I'm doing a magic trick on it every time. I'm like, maybe we'll just look into this. What's going on over there? And it's like we slowly build up this content context until the point where I can go, reveal now just fucking fix it, like we just talked about. Like it's just and I al- I always knew that was where I was going, but like I can't tell it. I have to like weirdly lead it along this path so that it can generate its context and then we can and we can do it.
+
+Justin McGee Odger (24:17.35)
+Yeah.
+
+Pete Winn (24:46.836)
+And it's I feel like because of that, it's you end up keeping a lot of stuff in your head when you're working with these things, which is like I can't write this into the box, because the moment I write this into the box, you think it's the most important thing right now, and then you're gonna like with dog with two dicks, you're just gonna go off and go all over this. Whereas if I can like lead you on
+
+And it's like I always feel like what you kind of need is like where's the place where I can secretly write down what I'm gonna do and then just have it revealed like one bit at a time to like take you along that path but it's a bit crazy I mean do you get the same sort of thing where you just you feel like you internalize a bunch of stuff into your head that you kind of wish you could tell it in one go but it doesn't work when you do that like is that common or is this just me being weird
+
+Justin McGee Odger (25:36.135)
+No, I think you explained that really well actually, the especially with the divergence stuff where they say that like some of the studies look at error rates and say it's 10% it's r- wrong 10% of the time. It's not like nine times out of ten it'll be right and you just want those outputs. It's like every time it's 10% wrong. And it's just like and the next time it's like 20% wrong cuz it's 10% out of 10%. Like how that works out.
+
+that's funny. But I think that's true. I've been I've been trying the approach where you only tell it the goal and let it figure out the path, which sometimes seems to work pretty well, which is an I think it's like a newer way you're supposed to approach these more powerful models. It kind of works but then you don't get that chance to put your own
+
+Flavor into there? Like cuz it cuz you have your own unique insights that are worth bringing to the table. And it just kinda removes you from the equation completely. And if everyone's saying like write me this report for this purpose, all the reports are the same at the end of the day and then none of the reports are important when they're all the same. The I might try that. I don't think I've done the don't reveal the whole story.
+
+Andy David (26:51.566)
+Yeah.
+
+Justin McGee Odger (26:51.879)
+I think the reason I keep stuff in my head is because I get a bit excited and then the usage window runs out and I'm like next time we're gonna do that but I need to remember it for 3.5 days until the usage resets and make sure to write that down when I do it.
+
+Andy David (27:07.15)
+I mean it sounds like we might have the product for you, Justin. That's there's a little little chill there, but yeah. But I think you're right. I think the other thing is like knowing not to be too broad with the objective really early on. I think it really depends on like what type of work you're trying to do. But I find even if I know I've got a website to build, I won't just be like we've got a website to build. I will start with like a very small part of it which
+
+Justin McGee Odger (27:12.054)
+is that right? Okay.
+
+Andy David (27:35.535)
+Naturally tends to be it's the homepage hero. And the first thing we're gonna do is just get the layout and then work on like the H1 copy and that's it. You know like that's the objective. The objective isn't the full website because then the agent can take this off in a number of different ways and start injecting a whole heap of like s- thoughts and decisions around how it's gonna get there that I haven't even contemplated yet because in my head
+
+If we don't get the H1 copyright in the hero on the homepage, don't worry about the rest of the website. It's pointless. And even then, it's like so for instance, like right now I'm building the Ambulando website. It's like 500 commits, man. Like it was not just like a one shot here you go go smash this out. It's like if anything I would say there's more effort that's gone into this than like I don't know pretty much any other website I've ever built. And it's still the agents that are doing the work. It's just
+
+Justin McGee Odger (28:19.141)
+Yeah, absolutely. Yeah.
+
+Andy David (28:33.007)
+I'm taking like a way more granular approach. And I kinda don't understand it goes back to what we were saying earlier about the guys with the $30 million AI spend every month. It's like how how are you doing this? Like what are you getting out of that? Like I r- I really can't comprehend this because when I want to get the most out of these things, I'm still sat there pair bonded to them and we're going back and forth because I haven't yet figured out exactly what it should be doing that's repeatable. Like that comes way later.
+
+Once everything is like really dialed in, then I'm like okay I can reverse engineer how to automate some of this stuff so we don't need to do it again. But that like piece of work upfront I find is like you kind of need to be there, you know, you need to understand what you're doing and you need to like break it down in ways for the agent to actually go and work through it. I find there's no like real short cutting that if you wanna still be effective and you still want like quality on the other side.
+
+So I'm always curious when like, cuz I did try Grokbot as well just briefly. I had the same experience, like it just smashed through the usage tokens and I got really nothing out of it. But I think similarly to what Pete was saying, like my experience was prejudice because I was using Ambulando and I'm like this is just kind of purpose built for us. So this makes more sense. But yeah, I kind of feel like you need to sit with the work still a little bit. Or like think about what it is you're trying to do, like you probably shouldn't
+
+Necessarily abdicate that
+
+Pete Winn (30:03.044)
+I mean, I think it goes back to the slop the Slop Horizon thing as well. I'm gonna keep bringing this up every week, I think, for a while, so I think it's important where it's because you care, that's why it takes time, right? It's you know you wanna make something that's good and I also don't think this is necessarily a new thing as we've talked about, like it's like amb- you know Microsoft have been pumping out slop software for fucking years like it really is. It's a function of like a lack of care and enough capacity to just do something. And what you end up with is something that like really just doesn't feel good. It's like Google when they first started used to make beautiful software. And I remember early on with
+
+Gmail just being so impressed at like how well like multiple accounts behaved on my computer. Cuz like having had like a personal Microsoft account and a business Microsoft account, I was like I need like I need to have two different computers in two different houses in order to use two accounts. What the f- what the fuck is going on here? It just it just wouldn't work I mean it may be slightly better now. It's still a bit painful. You use different browsers or something. It's like whereas Google just kind of worked. I was like wow they nailed it. But then
+
+But then Google is so big now, like there's stuff like I ended up like getting a neon subscri- I said, I'll just get this like one year subscription, give it a try. And then I was like and then I'll just upgrade it. And it's like no, no, there's no upgrade path. It's like no, if you wanna move up to the next level, you've gotta throw away that $200 and just get a new $300 a month subscription. I was like, well no. And then I so I reached out and I said, you know I'm just gonna upgrade, can I just get the credit back and I'll flick it on, it's within a week.
+
+Like I've it's you know it's been quite impressive, I'll just do that and they're like no. It's like all right well fuck you in that case and so they just don't care it's just all slop like none of it seems to work because nobody really cares about it and I think like even to the goal point right like it's I have a f- I have a feeling that this is just one of those things where it's the process of like you describing in an adequate level of detail
+
+Justin McGee Odger (31:50.982)
+No. It's against policy. Wow.
+
+Pete Winn (32:17.396)
+Like what the goal really is that's in your head is the same process as building the thing. Like I think this is kind of what we discovered in Agile which is that you actually can't spec upfront. You need to like move in small small steps towards a goal because you actually even though you think you know what you want, you don't and you're only gonna discover it by doing it anyway. So you just need to start working on it.
+
+And then adjusting. I mean, the amount of stuff that in our product development that I just try and then throw away is like insane. Like it's just it needs to needs to see. So I don't know if you can short circuit it. And I think with the $30 million spend, it seems reasonably clear that what people are doing is saying like I don't wanna have to make any decisions. Can you make the decisions? And then what happens is you end up with stuff that you just throw away afterwards.
+
+And then you run it again and again. And there is like there's something to that. But then like what's the point of having like 1 million different versions of your software that you're not really using day to day? Like none of them are gonna get any better. Like you need you kinda need like I do everything like on one main branch. Stuff comes in, I get annoyed, it goes back out. Like it's just you know you get that feel pretty quickly on it.
+
+And I think the benefit and where the value is gonna be in this future if anybody can slop out whatever they want is gonna be where are the small teams that are paying attention to a particular niche and subject? Because I think that's where you get something that's gonna it's just gonna feel and delight like that human a bit better.
+
+Justin McGee Odger (34:04.779)
+Yeah, there's some research that we were looking at recently that showed for very very like technical roles, not technical in the sense of like software, hardware, this kind of stuff. Just like a role that requires very specific knowledge and very specific tasks to be done like it could be an engineer, it could be someone in like deep in finance, it could be a doctor. It's the
+
+AI makes them better and makes them more employable and makes them more capable. But for more general skill sets, it is it kind of like replaces you. It makes you less employable because these skills are now more available. I think it kind of like aligns to that. It's not maybe it's not so much the knowledge base or the education or anything, but it's that commitment to the little details of a particular field that make you better because
+
+Pete Winn (34:57.524)
+Yeah.
+
+Justin McGee Odger (35:01.317)
+Yeah, you could work on like, say, the H1 copy, and you could write it a few ways, but it's kind of like one task you're thinking of, but if you can hand it over and make the agent think about it in 10 different ways all at once, we can really break that down. As long as the piece is small enough. I like the I like trying the big picture thing and get it to break it down, cuz you're right, it's not good at breaking cuz you could be like build the homepage and it'll know that it should have H1 copy.
+
+And then it should have a call to action somewhere and then it should have a lead magnet somewhere. But it won't do a great job in each of those until you actually like dive into each individual piece. And I love these big projects to throw at it to see how well it does that, cuz I think it is getting better over time at it. The question is like will it ever get good enough? And it's
+
+Andy David (35:53.839)
+Well if it does then the medium is broken in my opinion because that like it's like if you can automate something then everyone can automate it and then no one pays attention to it and so therefore it was pointless automating. It's like that I think just means that the website becomes like essentially a pointless medium for really anything because people are not gonna read them. That'll become more formulaic or there's like a barbell approach where you're like okay my audience is like one of two groups, humans or
+
+Justin McGee Odger (35:58.373)
+okay.
+
+Andy David (36:23.566)
+Or bots. And the worst possible thing I could do is have like a run-of-the-mill like average website that doesn't cater well to either. Which means you either need to go to the full opposite end of the spectrum and just create these like really incredible digital experiences for humans that they will actually seek out and go, do you know what, that's really cool. Or like it's basically just like how do I present this data so that an agent can pick up and run with it really easily and efficiently, in which case you don't need most of the UI.
+
+And I think like there is a world where both of those exist. And I think you get there like as the models keep improving because average is just kind of pointless.
+
+Justin McGee Odger (37:03.973)
+Mm. Yeah, that's a good point. We're starting to see some of those bot-friendly websites come out or bot-friendly products where it's they don't they barely have a front page and then it's just an API or a something else you can an MCP that you can click into. Yeah.
+
+Pete Winn (37:19.284)
+So you stirred a thought in my mind a second ago when you talked about is it like you know there's a certain set of jobs that are gonna be improved by AI in some way it feels like it's gonna like take over and like what's what what is it about the job or the knowled- is it like a routine knowledge or something else that's the issue and w- one thing I was building into I mean like this is like one of the last bits I need to get done before we go live was
+
+I was I was discussing with it the concept of like routines. And I was saying that like there's th- there's two different types of work that we're trying to do. There's and we broadly classify them as like goals and routines. I mean so and a routine is just a goal that's been done and we know how to do it. And like the point is that once I know how to do something there is a way to do it and then you can do it and I get it off my plate. But for the goals
+
+Justin McGee Odger (37:55.238)
+Okay.
+
+Pete Winn (38:19.732)
+Like, it's just a completely different thing. Like, I need to be involved in the goal.
+
+because we're producing something that is my goal. I n- I understand whether we're getting closer to it or not, but I can't describe it. I can only like work with you towards it. Seems to be like how that works. Whereas once I've achieved a goal, I might go like, cool, that's a good way of doing that. Now let's go and analyze that and turn it into a routine and how the routine can run. And we can do that now at a much like higher scale. So I suspect that might be where we end up like with the work that gets automated is. It's not so much that it's a particular domain or a particular person or a particular job. It's just like, well, the routine bits of your job are the bits that
+
+Like they don't deserve to be thought about afresh every time, like they're supposed to be repetitive, you know, like they're supposed to be done in a certain way and you're supposed to understand the correct way to do it. And then maybe every now and again you revisit that and you pull out of it and you say, okay, like what are my routines? What am I doing badly? Okay, that needs to change. Let's experiment. Ooh, that's better. Now there's a new routine and it goes on. But I reckon that's probably where where the line is. It's like is this some sort of
+
+Something like you're doing that's fresh that you don't really understand, which is quite common. I mean this is like all project management was built for was just like yeah we know how to make a website but we don't know how to make this website for instance. We're operating in this environment where we don't know what the answer is yet so here's our way of going about it together. And then there's the like I just need this report to exist, I don't care
+
+Justin McGee Odger (39:48.389)
+Yeah.
+
+Pete Winn (40:00.66)
+Like I know exactly how it should look and exactly where the data comes from, I just need to push all the buttons and like that stuff can be routine. But the first time you create that report, maybe it's a you know I don't know what should be in this. You know I don't know where the correct data is, like let's get the data let's let's try it out and see how it all works. And so I can imagine that being quite a natural flow of stuff where it's all more about like you spend your time kind of exploring and figuring out the best way to do stuff and then it gets done
+
+Justin McGee Odger (40:33.446)
+Yeah, that's such a clever way to think about it, the goals and routines. I love that. That's the way I think about it a little bit in my work, cuz I do some consulting, is like people are always keen to automate processes. And what I've found is generally if it's automatable, it's usually better to go with like a more deterministic model. But elements of that deterministic model can be an LLM, so maybe it's writing maybe n- writing an email as part of that.
+
+process or that routine. And it's better to have an LLM write that rather than just have the same email every single time. And but there but there's this period before you know exactly what those steps are where using an LLM to do the automation completely or for large chunks of it is more helpful because there's a couple of decision points that may need to be made that aren't that well defined yet and it helps with that definition process.
+
+Pete Winn (41:04.564)
+Yep.
+
+Justin McGee Odger (41:28.484)
+So I guess it's be- it becomes rather than a distinction maybe it's a spectrum of on the far end you have goal where it's something we've never done and we don't know how to do. On the far other end is we've done this so many times we know exactly what to do in every single situation we might face. And then in the middle there's this how involved are you versus how automatable it is it in the in the process where it's kind of it's a routine that has some goals along the way.
+
+Pete Winn (41:56.468)
+Yeah. And I can imagine that in that world as well, like we don't know what the shape of that looks like at the moment. This is new, so it's not so simple to just throw a bunch of LLMs like and go here you go, this is how this works. It's like, no, it's go- it's probably gonna look a little bit different because the decisions are quicker but different.
+
+Justin McGee Odger (42:03.205)
+No.
+
+Pete Winn (42:20.276)
+You know, like the creation of stuff is different, the risks involved can be different, because maybe now I'm doing 20 times as much stuff. Well, do I wanna throw out 20 times as much like uncontrolled like content into the world, or does that then affect battling on something else? Like it's, yeah, there's like a lot to be balanced, I think.
+
+Justin McGee Odger (42:40.901)
+Yeah. Pretty amazing stuff.
+
+Andy David (42:42.015)
+It also changes changes like the roles that people play in those businesses too because if you think about like a mature business, it's mature because it doesn't really have any long-stated goals anymore. It's just becomes a bit of a cash cow. It's like we know how to do a set number of things really efficiently. And most of those things are like well orchestrated, they're like process driven. People plug into various points in the process to keep things moving along. Like
+
+There is just a question whether or not those businesses now could go, yeah, okay, we could automate a lot of this work, but then what do we become? And that's where the goals become like quite interesting again. It's it just I think it allows like pretty much everyone to just level up the ambition and that's the bit that I think is missing still from a lot of the conversation. So we can do a lot of the stuff we do today and we can automate a lot of that stuff, but then what? You know, it's like
+
+What what's the next bit that is really valuable for us? And then I think it's really interesting for businesses potentially who in the past would almost write off because you know not ma- maybe not from an investment perspective, you look at it and go that business is cash cow great. But I you do kind of wonder like okay where could you take this business now? It's mature, you have a bunch of let's say not moats but like you have some like defensive qualities that make you attractive
+
+And now all of a sudden you can go, maybe we could go and do some things that no one's expecting. Let's go and set some pretty lofty goals and go after them because now we've just got all of this additional intelligence that we can we can throw at trying to work work out how to solve those problems we wouldn't have looked at before. And I f- I feel like there's probably some overlap with what you guys are doing as well with the with the search space as well and how you'd approach some of these like M&A problems potentially too. That would be like something I'd be keen to
+
+Justin McGee Odger (44:12.005)
+yeah.
+
+Andy David (44:35.95)
+Pick your brain on as well.
+
+Justin McGee Odger (44:39.238)
+Yeah, I think I think we're still, because none of the businesses in our portfolio, so most of our businesses are doing, there's seven businesses overall together that do just over 100 million in revenue. And they so none of them are really of that size yet where any of the work done is that routine.
+
+But I see like I definitely could see that for a very large business. The I think the factor that becomes important is apparently only 3% of people are ambitious. So for most people they don't actually want more ambition. They'd rather just do their job. There was and I think that then becomes a societal question because the classic one I used to ask people was
+
+Andy David (45:19.182)
+Yeah.
+
+Justin McGee Odger (45:27.856)
+in Sydney they implemented driverless trains and there was a big union uproar against these trains. And I was like the question I would ask people is for the same exact same cost to the city, exact same cost to the taxpayer, would you rather the train be driverless or with a driver? Would you rather that money go to a business who's running the train or a person who's driving the train?
+
+And the like the th- there isn't really a clear answer to that one because you could that person could potentially go do something more interesting than driving a train but maybe that's all they've ever wanted was to become a conductor so it's it there's not really an easy answer to that one. I think that's a big piece of it. In the search fund space we the biggest benefits we're seeing is there's so when we when we buy a business there's a transition from an owner who's usually run the business for 20 or thirty years
+
+And with these smaller businesses where there's maybe 20-50 people working there, so much of the day-to-day knowledge isn't routine because it lives in the founder's head. He knows how to serve this client this way, he knows how to solve this problem when this machine breaks down. And he's he's a he's a salesman, he's a mechanic, he's doing every job, and he knows a lot of it just it's just that tacit knowledge, if you guys know knowledge management a little bit.
+
+So the a lot of the value we're seeing is in the transition getting that information out of the founder in the twelve to twenty-four months in which they kind of start slowly stepping away from the business so that the right customers can be treated the right way and what happens when the one thing that's happened one time in twenty years happens again five years from now, what do we do? It's been super helpful to build that knowledge base and have a lot of that information centralized.
+
+And then you can also, rather than having one person have all that knowledge, now everyone in the business or everyone who needs that particular area of knowledge has access to it, and that's helping the businesses grow. It's because rather than having one expert technician or one expert solutions architect, they have a whole team of them now that have the same knowledge base as the founder used to have. That's probably the number one use of the technology that I've seen, in search funds at least.
+
+Andy David (47:51.119)
+It's interesting beca- Sorry, go ahead babe. I was gonna I was gonna say like it's interesting isn't it? Because you could you could perceive a situation inside of a company where a company would get better at doing something at the same time the people inside the company understand less how it gets done if you it feels like that's like a it's almost like there's a death of wisdom potentially inside of a company because you
+
+Pete Winn (47:51.294)
+That's it. You go. No, you go.
+
+Andy David (48:18.862)
+It's the it's the Frank Herbert quote from Dune, right? So you kind of hand it over over your thinking to machines hoping it would set you free. It's that, right? I think in a business where there's a tenden- cuz cuz the bigger question is like, okay, why does knowledge tend to sit in a few people's heads inside of a company when you have a lot of people in there? Like why doesn't the information freely disseminate? And I'd say it's the same problem. It's just incentives for the most part and then
+
+And also longevity, you know, especially where it's a founder, like the incentive aligns and they've spent enough time to accrue all of that, like wisdom and experience. I'm just like, what what happens here exactly? It's like you've got a knowledge base, the AI kind of understands some of these scenarios, but like fewer and fewer people are like actively experiencing those scenarios that gave the founder the wisdom in the first place. You know what I'm saying, like I kinda wonder if there's like a weird dichotomy there where business is getting smarter but the people are not necessarily keeping up.
+
+Justin McGee Odger (49:24.933)
+Yeah, that's curious. The classic knowledge management story that I've heard is there's an oil rig. The oil rig's not producing as much oil as it used to. It's got something going wrong. Nobody knows what it is. And so they bring in the expert who's been working on this problem for 40 years, and they've got him on a helicopter flying out to the middle of the ocean. And as soon as he steps off the helicopter, he's like, it's this part in the engine room.
+
+And then like how did y- how did you know that? I mean it's like he can tell by the vibrations of the platform just right in his feet immediately. But like he can't really like he can't capture that. That's that's crazy. Yeah So cuz then I guess like we become the being able to work with the machine better. You become the processor, you become the eyes and ears of the knowledge base which is the machine.
+
+Pete Winn (50:19.796)
+I wonder like how much of this is a new problem though in a way, cause it's it feels like it's the same shape of thing that's always happened, like you know like what's the who who wrote the ar- you know the I, Pencil article where they.
+
+Justin McGee Odger (50:20.485)
+Just.
+
+Pete Winn (50:35.028)
+Is it Friedman Warner or is it somebody else there? He just talks through like how nobody understands like how a pencil is made, like if you try and figure out like you know the making of the wood, the rubber, the graphite, like where it's mined, how it comes together, like you know it's such a big thing that like one human just left to their own devices just wouldn't come up with this or invent this process like over a thousand years sort of thing. It's kind of weird that these are things that we can now deliver and throw away for like pennies and we just don't care about them.
+
+And we've always had this like level of abstraction where like we really don't care about most complexity of all the things that we rely on like you know everybody uses computers and doesn't understand how the computers work at all like for the most part.
+
+everybody will use, you know, internet banking and they won't understand like why like how anything is secured on the internet or whether it is secured on the internet or back door, which is a separate conversation that's going on at the moment. But there's like just so many layers of abstraction. You kind of wonder like I mean at what point when you start encoding this knowledge into a machine and we forget it, like is that just okay because that's just where it lives now and we it's more about maintaining the machine that knows and having the backups and
+
+Andy David (51:32.026)
+Yeah.
+
+Pete Winn (51:51.254)
+Like it's like it feels like a problem we've dealt with constantly through just division of labor if anything, we're talking about like con- we're constantly talking about how no one's gonna have a job and it's like but then everyone's gonna forget. It's like, well, what if you're just the guy that really understands like what used to happen there and then that your job is every couple of years you come out and you stand on the oil rig and just go, yes, this thing. You know, like it's just
+
+Like it feels like there's gotta be some sort of balance there where this this can't it doesn't feel new as a problem. I feel like we just treat it as new because it's a different package. Does that make sense?
+
+Justin McGee Odger (52:32.229)
+Yeah, I think you're right about that. I think the machine exists. It's the right now it's processes, it's like papers, it's all the different tools that are put together. That machine does exist, cuz you only do one piece of it, like you said. Nobody knows the full pencil recipe. That's pretty good. There's a
+
+Andy David (52:48.751)
+So the guy standing on the oil rig feeling the vibrations, he can do that because he's a product of a bygone era. It's who can do it after he's gone. And that's the problem, because presumably the rig will still be around and we'll still have the same problems. But we won't necessarily have someone that will that will have that experience.
+
+Pete Winn (53:04.692)
+I don't know if.
+
+Pete Winn (53:10.26)
+It may it may not be a problem though, right? Maybe there's just a different solution to that. You know, maybe the solution is, because it comes up a lot with you know, like we're gonna have no junior developers or we're gonna have no junior lawy- lawyers, like my example might not work as well for those, because you know, fuck them, who cares but like a junior developer is like a really good developer. They're not like they didn't really get into computers at the age of ten
+
+Justin McGee Odger (53:10.533)
+Yeah, unless you have a sensor.
+
+Pete Winn (53:38.772)
+Because they thought, this might be a good way to earn X hundred thousand dollars a year working for Google. That's just like where they ended up at the end of it, right? It's they got into it because they were just really excited about it and interested in it. And the ones that are actually really good at it that move the thing forwards, they were always juniors, they were always excited about it. So yeah, maybe it's not like the only industry that exists anymore that has well-paid jobs, but there's just gonna be people that find it really exciting, like
+
+So maybe there's a guy that's really into oil rigs that like gets really like drawn to it and spends a lot of time there. It doesn't feel like it would work as well, but we could also just solve that a different way. We could have better monitoring on things, we can have better predictive maintenance stuff, we can do better analysis, like we'll just I think we'll just solve it a different way is my guess. And it'll be a more robust solution when you do solve it that way. It's like
+
+Something like a robot that cleans your floor, right? Like I might be, let's say I'm 99% efficient at cleaning my floor but I can never be bothered to do it. And I can only do it like every two months or something like that. Whereas I could have a robot that cleans my floor that's like 50% as efficient, but it will do it every night. I'm going to end up with a cleaner floor from the robot
+
+because it just does it over and over and over and over again. And like this is usually how we throw technology at that sort of problem is that there's there often is something magical about the human can do it really well but the technology is cheaper and can do it consistently and doesn't complain and therefore the human kind of loses out not because they're worse but because the other thing just is consistent in a way that we're not. So maybe it's like that sort of thing where some of these things like they look like
+
+You know, like the guy on the oil rig looks like a big problem, but we just solve it a different way that's not as good. And we'd get there in the end and we'd be slightly less efficient, but then over time it just gets better because it's just so consistent. It's like. Yeah.
+
+Andy David (55:38.286)
+Yeah.
+
+Andy David (55:43.822)
+I think that makes a lot of sense for those examples, but the pushback I would have is also that enshittification exists for a reason. And there are plenty of examples where that has been dominant. Yeah, right. I mean that's d- absolutely. But also like look at cities. Like building standards have like basically like we say they're better and we have like higher co- higher standards that we apply to building controls. But like these buildings are nowhere near as nice as what we used to build like a hundred years ago.
+
+Pete Winn (55:51.508)
+Yeah, because of the government.
+
+Pete Winn (55:59.316)
+Yeah.
+
+Pete Winn (56:11.028)
+Yeah, that's true.
+
+Andy David (56:12.62)
+And part of the reason is cost, but part of it is because we've made it like just too difficult to do any of this stuff, and part of it is lost expertise. And so, yeah, I think you're right, like we'll definitely solve the oil rig problem, but I think we've had like five decades of enshittification. And I think there are examples around like all around us, like you kind of see it around Christmas time, there's like this renewed nostalgia for like Christmas in the nineties. It's like and part of it is not just Christmas, it's just that like there's so mu- so many things have just gotten worse.
+
+In some ways, like a lot of things have gotten better, and that's why nostalgia is like a really dangerous drug to some degree. But there is just I think there is just knowledge loss and craft that gets lost sometimes in like a relentless drive for automation and things get worse.
+
+Pete Winn (57:00.02)
+True. Lo- if nothing else, then at least we're gonna have time to rediscover some of these crafts.
+
+Justin McGee Odger (57:01.349)
+Yeah.
+
+Andy David (57:05.39)
+Yeah.
+
+Justin McGee Odger (57:06.629)
+Yeah, hopefully. It depends, it all depends on what you optimize for. Like there's the example I ran into of enshittification was we buy a certain brand of laundry detergent and part of the appeal was it has a spout when you open the bottle. It's like a liquid one, it's got the spout. But the latest bottle no longer has a spout, which I'm sure is you know a quarter of a cent cheaper to make the bottle and
+
+a little bit better for the environment cuz there's a little less plastic now. But are we opt- it depends what you're optimizing for. So maybe they're optimizing for cost, maybe they're optimizing for their ESG report. But they've now it drips it does like a dribble of soap down the side of the bottle and it's terrible like cuz now that's my problem instead of their problem but they've optimized for something. So if they're optimizing for the consumer experience even if it meant a little less
+
+A little more plastic they had to put into it, maybe a little less profit, then you w- I think we'd see the opposite. So for us it's the enshittification. But for the person who made the other end of the decision, they've actually benefited quite a bit from this change. Yeah. And
+
+Pete Winn (58:14.548)
+So so then ma- maybe my, because I would buy what you've said there, I think that's correct I hopefully the white pill on that then is that if everybody does lose their jobs, is that like people y- y- don't just lose jobs. I was I was gonna mention this today, because you said like there's only 3% of people who are like happy taking risk and like being entrepreneurial and stuff, and I was like it's interesting. And I always think of like somewhere like Vietnam, and I'll be like Vietnam is like
+
+It's socialism for the rich people in charge of the party and it is just like rabid capitalism for the family on the street. It's like you get all the shit bits of socialism but also we're not gonna give you anything and if you want to eat you have to have like a shop in your s- in your house that's the only way you're gonna survive. And I kind of feel like you go somewhere like that and you're like wow there's like a real like
+
+entrepreneurial energy here because there's not a family that doesn't have its own business that isn't doing something in order to survive. And like yeah mainly it's just making the sandwiches and the food that's outside the front of everyone's shop but it's like I'm I'm sure it wasn't the case that's been like bred into them. That's more of like a survival instinct. And you could imagine that like okay well if people do start losing jobs it's not like you lose your job and you just like well what are you gonna do? You're gonna do something
+
+And the most likely thing you're gonna do is something that's pretty similar to what you were just doing. And then you're gonna go, all right, well I'll do what I was just doing, but now I don't have the overheads of said company, so I'm gonna have to compete at that. So hopefully somebody just lost their job in the laundry bottle thing, and they're like, you know what, I'm gonna put the fucking spout back on the bottle, because I argued against that shit. I think people buy it and then you're gonna be like, we call it big spout laundry and be like, we're gonna go buy it because we're just sick to death.
+
+Of having these like little I know exactly what you mean. It's like the dribble down the side and then some will like spill out onto the washing machine and then there'll be a dribble down your washing machine and it's like I'm not gonna I'm not gonna clean that because I'm busy. So now I'm gonna live with a dribble of laundry liquid that's dried up on my washing machine. What are we doing here? This isn't progress. Like let's go back and then
+
+Justin McGee Odger (01:00:10.181)
+Yeah.
+
+Justin McGee Odger (01:00:14.053)
+Exactly.
+
+Justin McGee Odger (01:00:30.859)
+It's so accurate, that's funny.
+
+Pete Winn (01:00:32.212)
+So hopefully we get the competition and we get the choice, cuz like I think it's the only way anything gets better like but I don't know what we do about the building, so that's good it does feel it's you know what's interesting is it feels like the outside of buildings is worse. Some of the inside is although I don't know actually, cuz I think about like there's a bunch of like heritage buildings that will go like I was in I was in Sydney recently.
+
+Andy David (01:00:51.662)
+Yeah.
+
+Pete Winn (01:01:00.372)
+I was in, what's it called, the Pillars Club, something like that, I think it was. It's just like a twin of the club, like of Lawson over here. And I was like, this is this is sweet. This is like really nice place to hang out and just like really nicely done, like old heritage building in Martin Place. And I was like, yeah, I can like we should just have more stuff like this. It's just it's just like good for the soul to be in those environments. So why do we make so much crap?
+
+I do think some of this is just downstream of like just money and debt. I think building a society on debt just robs, because you're constantly like robbing from the future. I think it's just entirely the wrong way to run a society. You want a society built on accumulation, not on robbing the future, which is like what we've decided to do. But that's that's a tough switch
+
+Andy David (01:01:34.702)
+Yeah.
+
+Justin McGee Odger (01:01:54.405)
+Yeah, it sure is. I'd say that the average average home average family home must be absolutely insane to someone from a hundred years ago for what it is now. It's like marble everywhere and like and just like a general family home they've got pretty impressive stuff in there.
+
+So there's yeah you're right it's like there's been exactly it. It's like built into the wall somehow like instead of instead of an outhouse that's right.
+
+Pete Winn (01:02:15.74)
+I mean even just a toilet inside, it's like, come on.
+
+Andy David (01:02:27.439)
+But e- but equally, you could go and have a look at a Roman villa and then go, wait, how is this retaining heat in the winter and keeping the heat out in the summer? And yet we can't do any of this stuff here now. We have like really big expensive air conditioning and heating systems running twenty-four hours a day. We have like a lot of glass. And like all of these are solvable, but and you know we solved them a couple of thousand years ago, but we don't
+
+bring those same lessons through to building today. And some of it is just cost for sure. And I think I think you're right. Like I think Pete's right. Like there's bang on like this is a system this is a systemic problem. Like we've just basically ransomed ourselves to a debt-based system. And this is the byproduct. Like it's just gradual enshittification.
+
+Pete Winn (01:03:16.532)
+I mean, we're an hour in, so maybe we should bring up pyramids because like at this point, because you look at something like that and you go as a best example of like, well, you know, like what the fuck were we doing there? Like that was that's nuts, like we can't do any of that now, like that's huge, like how did we used to do this stuff with stone? So you can there's a knowledge management problem, it's like what happened what happened there?
+
+Justin McGee Odger (01:03:16.677)
+Yeah.
+
+Andy David (01:03:20.846)
+Yeah. Yeah.
+
+Andy David (01:03:29.102)
+Yeah.
+
+Justin McGee Odger (01:03:29.765)
+Yeah.
+
+Justin McGee Odger (01:03:43.909)
+Yeah, I think that's right. We're more distributed now. Like it's more the person who's at the 50% mark probably has a much better life than say in Roman times or Egyptian times But yeah, I think that's right. Like the ai- even the with AI, right? Like the amount of debt to fuel the AI, is it a boom? When you c- account for debt, it's not really a boom I was looking this morning at the Oracle statements, cuz Oracle
+
+Andy David (01:03:44.11)
+Yeah.
+
+Justin McGee Odger (01:04:11.621)
+Their revenue is up 80% or something like that. But of course they use accrual revenue. So their so their cash receipts were some odd 20 billion or something like that. Or sorry, their revenue was 22 billion, I think. But their cash receipts, so how much was actually paid to them, was only 6 billion compared to their 22 accrued revenue Pretty normal actually. Like a year ago it was even more extreme and
+
+The other three quarters it's not so extreme. Some of them are more than 100% on cash receipts. But it's you wonder how far you can push it. And it some days it feels like we're getting close to the edge of how far you can push it.
+
+Pete Winn (01:04:50.292)
+I mean I felt like we should have been like having a big b- like bust moment for a while now so it's kinda I do feel like the world feels very like crisis adjacent currently like there's
+
+I think it was like last weekend there was a big like repo was it last weekend or two weekends ago there was like a big repo market spike and like there was a lot of talk about like ooh that was pretty that was pretty tasty like a lot of issues in the bond market at the time and you're like okay like there's this seems to happen fairly frequently these days and then there's like an excuse where we just have to like give the same people another $10 trillion and you're like come on like
+
+There's gotta be a better way of doing this. Like it's just Yeah. I mean it does like I don't know even on the enshittification thing like we had to replace our dishwasher after ten years and like I think we bought like a bog standard like crap dishwasher when we moved in from IKEA like kind of ten fifteen years ago or something like that. And it worked until it no longer worked but it was always fine and then we just bought a similar like level of dishwasher.
+
+it was just like it's like it couldn't even dissolve the soap, we were like.
+
+Justin McGee Odger (01:06:08.631)
+no.
+
+Pete Winn (01:06:09.204)
+Like what what is going on here? Like there there was no you couldn't use the simple mo- the simple mode did nothing. It was just like eco just meant like yeah I'm just gonna like play a tune in the background and then you can take your dirty waste dishes back out. Like it's just they had to put everything was on like a heavy wash. I was like why is this so much worse than we I think I mentioned it to somebody in the industry and they were like yeah it's just it's just cost like to keep something at that price level. Like
+
+Everything has just got so much worse, whereas if you were buying like you know this like nice Miele brand or something like that would have been, they're still fine, but anything at that low at that it basically doesn't ex- we can't make that anymore for that price level. It's just gone, so we just create something crap and tell you it's a dishwasher and it's like all right, it's like
+
+Justin McGee Odger (01:06:44.261)
+Yeah.
+
+Justin McGee Odger (01:06:48.549)
+my goodness.
+
+Justin McGee Odger (01:06:55.077)
+We should reach out to the Miele Marketing Department. Miele, still fine. That's accurate though. That's true. I sometimes I wonder if we're that's a very good example that kinda goes against what I was gonna say but sometimes I wonder if we just have crisis muscles that are keen for the next one after like dot com, GFC
+
+Pete Winn (01:07:03.354)
+Not only shitified.
+
+Pete Winn (01:07:20.66)
+Yeah.
+
+Justin McGee Odger (01:07:22.212)
+COVID, and we're just like, what's the next one? We're ready, bring it on. We're just a bit like the horse in the starting gate.
+
+Pete Winn (01:07:27.732)
+I mean, it feels like we've gone through a lot, right, for our generation of just like from, you know, nine eleven, dot com busts, like all sorts of stuff. It feels like every five to ten years there's been some major world shattering once in a lifetime thing. Like I similarly though, I do kind of wonder like is it was it always like that? Like I you know I used to have a neighbor that was a hundred years old and I go,
+
+Okay, so you would have, you know, you'd have never had indoor plumbing, like the idea of driving your own car was probably insane, like like travel, like getting on a plane and going to the other side, all of this stuff was just nonsensical and you just lived through the whole thing up to the internet and AI and you're like.
+
+Yeah, like maybe it's always changed a lot and maybe there's always been these big crises and you just when you come in at like a normal base level of like this is just how the world is, you just can't see anything that got you here. It just doesn't register in the same way. You can only feel the change that happens to you. I think that would make sense to me, like I could buy that.
+
+Andy David (01:08:30.895)
+Yeah, it's information spread as well, right? Like it's every crisis is everyone's crisis, which is like if there's like a small regional bank run in like Wisconsin, like that's somehow newsworthy for us over here in Western Australia. It's just and you start thinking, shit, our bank I like how like you know how safe are our banks over here? We got like you know some of the biggest banks in the world. It's you know like all of this stuff just gets like extrapolated out 1 million different ways.
+
+And then feeds different news cycles and everyone has a take on it and then yeah there's like well I we're guilty of like creating a lot of panic for a lot of this stuff. But I do feel like you're also right that the underlying just seems a little bit more crisis-y in general like foundationally everything seems like a little bit less what's the right word stable
+
+Pete Winn (01:09:20.756)
+I think what you said is that we are more interconnected. So I mean, if like if you take bonds, for instance, like s- again, we're an hour in, so we can say whatever we want now. But like you know, we had forty years of bonds just going down like this, and then in 2021 they turn around and they've been doing this. And it's like, all right, well, if that goes on for forty years, like we're just assuming that it's gonna stop and reverse and go back down towards zero as if that was ever the natural place for any of this stuff. So
+
+Andy David (01:09:30.414)
+Yeah.
+
+Pete Winn (01:09:51.644)
+And like everybody's like everybody's house, like everybody's living arrangement is like predicated on no they do this. It's like no no no now they do this. And it's like but that's that's different to what they used to do and it's like yeah like maybe that's a systemic thing that's just maybe now we get twenty years of up and buying a house at like the max leverage is a really bad idea. And we should be accumulating the money beforehand and it's like crap.
+
+Like, what do you like that would just I know just kill everybody. It's I mean it's well not kill everybody, you know what I mean. It's just how do you protect yourself against that? It's just like a full on systemic change of stuff that people don't understand in society. And then you have the hovering like job worries that everyone's got at the moment but because of AI where I mean to me it's more of the same automation and I think we end up with different jobs but it's not
+
+Justin McGee Odger (01:10:28.196)
+Yeah.
+
+Pete Winn (01:10:50.164)
+I think it's gonna go quite quick and I think the change is gonna be messy so I you know how you manage those two things of like money is now becoming expensive and bond rates are just gonna go up and up and up for potentially a long period of time plus your job might not be what you think it is like cuz at least on the margin if you can do the same thing with less people then people's salaries would expect to go down
+
+But then the value of your money is going down. Like it's this is messy. Like I this is not a nice setup for not having a crisis. It feels like it's just it's like if I wanted to design a crisis this would be pretty pretty solid. Like Yeah.
+
+Justin McGee Odger (01:11:29.38)
+One thing.
+
+Yeah, it's got all the pieces. In our in our house, we talk often about the it's almost like a regime change of the there's the baby boomer generation that is you know the largest generation and then the next hump is the millennial generation or the kids of the boomers. And f- where we're at now is most of the boomers are retiring or right around the 50% mark where the power of the decisions is being transferred to the generation below.
+
+And the wh- yeah like it's we kind of anticipate that it'll change a lot of how we do things and the priorities we have as a people and but that transition period will be I think like you said it'll be a bit messy as it kind of has to be I think. Twenty years from now life will be pretty good for us but for ten years it might be a bit.
+
+Pete Winn (01:12:19.54)
+I think so. I think so I can't. Yeah. I know you mean, but I can't see how having more intelligence on demand from a machine I can talk to that just does stuff is bad. Like that sounds that sounds great. Like I'm worried about centralization of too much power into too few companies. I think that could be very bad I think
+
+As long as it's spread out and people have free access to this stuff, I think it's generally good. But even in the world where it's good, I think it's still horribly messy to transfer there and you know you can only like look after yourself in that. There's no big mandate that just says like all right this is how we're gonna deal with rising interest rates. It's gotta be people like deleveraging and planning new careers and all the rest of it. And you can only really do that one person at a time. But you know.
+
+But not everybody listens to Intelligence Snacks eighty-five to one hour and fifteen in, so they won't know. So it'll come as a massive surprise. This is this is the this is the alpha. Everybody that's listening to this is like shit, I need a smaller mortgage and they'll be they'll be fine and we'll get the plaudits in twenty years. Nice. All right is there anywhere else you wanna go? I feel like we could do with a more positive ending.
+
+Justin McGee Odger (01:13:18.954)
+That's the golden nugget. Yeah, that's right.
+
+Justin McGee Odger (01:13:32.324)
+That's funny.
+
+Justin McGee Odger (01:13:43.81)
+no, I think that's great. I think what we're ending on is change is good, change is constant There'll be new opportunities, which is always fun. And it sounds like we're all gonna have a lot more cash, which sounds nice rather than a lot more debt. I think that's something to celebrate.
+
+Pete Winn (01:13:55.092)
+Yeah.
+
+Pete Winn (01:14:04.532)
+I think that would be good if we could move that if we can move the world that way where we actually focus on capital accumulation as opposed to just funding everything through debt and then constantly like running to keep up. I mean I think I saw like the Aussie budget didn't have like some like two or $3 billion of just debt payments that we're paying now and you're like
+
+Justin McGee Odger (01:14:22.34)
+Yeah, it's a lot.
+
+Pete Winn (01:14:23.54)
+It's a lot. And we just sold RBA sold half the gold I saw yesterday. That was that could be a generational trade. They got a better they got a better deal than Gordon Brown did when he sold all the British gold, but I could have had but.
+
+Andy David (01:14:34.766)
+I don't I don't think they sold it yesterday. I think they announced it yesterday. So I think they would have sold it at like a much higher prices, because it has like come back to earth quite a bit recently. But yeah, I think they were doing it progressively and then they announced it. But yeah, that could end up being like genius or it could just be a disaster, who knows?
+
+Pete Winn (01:14:38.516)
+Okay.
+
+Pete Winn (01:14:43.924)
+Okay, well hopefully then.
+
+Pete Winn (01:14:53.588)
+Well, I look forward to the announcement where they say we just actually just dollar costed into Bitcoin as it went down. So that's okay. All right, then we might be all right.
+
+Andy David (01:14:58.286)
+Yeah.
+
+Justin McGee Odger (01:15:00.402)
+Transferring assets, yeah. It's a buy opportunity. Yeah, that's right.
+
+Pete Winn (01:15:05.502)
+All right. All right. Well, on that note, is there if you want people to look you up or do you not want anybody to find you? Like, not that anybody's gonna find you from this point.
+
+Justin McGee Odger (01:15:14.756)
+no, come and come and find me one in a one in a few hours then Justin McGeeogier, you can find me on LinkedIn you can find my website, hybriddna dot com dot au, or check out the work we're doing with search funds at wayfindercapital dot com dot au.
+
+Pete Winn (01:15:22.42)
+Alright.
+
+Pete Winn (01:15:31.06)
+Alright, nice. Okay, on that note, that's that's our intelligence snacks for the week.
+
+Justin McGee Odger (01:15:37.797)
+Thanks so much.
