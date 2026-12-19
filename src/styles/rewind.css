@@ -1359,7 +1359,7 @@ a.rw-cta { text-decoration: none; }
   .rw-share-panel-card { width: min(220px, 60vw); }
   .rw-voxels--side { --max-h: 36vh; }
   .rw-lead, .rw-trail { font-size: clamp(1.75rem, 8.4vw, 2.75rem); }
-  .rw-lead--hero { font-size: clamp(3.5rem, 20vw, 6rem); }
+  .rw-lead--hero { font-size: clamp(3rem, 18vw, 6rem); }
   .rw-screen--stat .rw-lead, .rw-screen--flip .rw-lead { max-width: 12ch; }
   .rw-track { top: calc(var(--button) + 22px); }
   .rw-tape { flex-basis: auto; flex-grow: 1; }
