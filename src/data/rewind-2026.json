@@ -518,32 +518,30 @@
       "kind": "predictions",
       "id": "called-it",
       "act": "Side B",
-      "label": "Called it, missed it",
+      "label": "Called it",
       "backdrop": "ribbon",
       "lead": "Last Christmas we made some predictions.",
       "items": [
         {
-          "text": "Agents leave the terminal and run in the background on your own computer.",
+          "text": "Agents leave the terminal and run as an app on your computer. Someone does it first, then everyone copies.",
           "who": "Pete",
-          "hit": true
+          "hit": true,
+          "proof": "Claude Cowork in January, OpenClaw going viral, OpenAI's Codex app in February."
         },
         {
           "text": "Fast beats big: chips built just for running AI.",
           "who": "Pete",
-          "hit": true
+          "hit": true,
+          "proof": "OpenAI signed a $10 billion deal with Cerebras. Its first model on them runs at over 1,000 tokens a second."
         },
         {
-          "text": "No AGI in 2026.",
-          "who": "Andy",
-          "hit": true
-        },
-        {
-          "text": "People should start using coding agents. They won't.",
-          "who": "Pete",
-          "hit": false
+          "text": "Labs will sell speed as the new thing: a model you already know, running much faster.",
+          "who": "Pete & Andy",
+          "hit": true,
+          "proof": "GPT-5.3-Codex-Spark, a smaller Codex on Cerebras chips, and Claude's fast mode: the same Opus, 2.5× faster."
         }
       ],
-      "source": "Episode 37, AI Predictions for 2026, recorded December 2025"
+      "source": "Episode 37, AI Predictions for 2026, published 24 Dec 2025 (00:18–00:23, 00:45–00:47, 00:55). Checked against: claude.com/blog/cowork-research-preview (12 Jan 2026); openai.com/index/introducing-the-codex-app (2 Feb 2026); OpenClaw coverage (Jan–Feb 2026); Cerebras $10B contract and openai.com/index/introducing-gpt-5-3-codex-spark (12 Feb 2026, >1,000 tokens/s); code.claude.com/docs/en/fast-mode (same model, 2.5x)."
     },
     {
       "kind": "comment",

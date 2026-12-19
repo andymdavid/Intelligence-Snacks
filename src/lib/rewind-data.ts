@@ -35,7 +35,7 @@ export interface Guest { id: string; name: string; role: string; episode: number
 export interface VersusScreen extends ScreenBase { kind: 'versus'; lead: string; hosts: { name: string; share: number; avatar: string }[]; trail?: string; note?: string; source: string }
 export interface QuoteScreen extends ScreenBase { kind: 'quote'; lead: string; quote: string; speaker: string; avatar: string; episode: number; title: string; source: string }
 
-export interface PredictionsScreen extends ScreenBase { kind: 'predictions'; lead: string; items: { text: string; who: string; hit: boolean }[]; source: string }
+export interface PredictionsScreen extends ScreenBase { kind: 'predictions'; lead: string; items: { text: string; who: string; hit: boolean; proof?: string }[]; source: string }
 export interface QuizScreen extends ScreenBase { kind: 'quiz'; lead: string; title: string; trail: string; cta: string; href: string }
 export interface OutroScreen extends ScreenBase { kind: 'outro'; eyebrow: string; lead: string; value: string; trail: string; links: { label: string; href: string }[] }
 export interface CommentScreen extends ScreenBase { kind: 'comment'; lead: string; comment: string; author: string; video: string; source: string }

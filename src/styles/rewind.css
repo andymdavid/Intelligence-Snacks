@@ -779,6 +779,8 @@ button { font: inherit; }
 .rw-prediction small { display: block; margin-top: .35rem; font: 400 .6875rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .rw-stamp-mark { flex: none; padding: .35em .6em .25em; border: 3px solid currentColor; border-radius: 6px; font: 400 clamp(1.1rem, 2vw, 1.6rem)/1 var(--font-pixel); text-transform: uppercase; rotate: -8deg; mix-blend-mode: screen; }
 .is-hit .rw-stamp-mark { color: #7be38f; }
+/* What actually happened, under the prediction. */
+.rw-prediction-proof { display: block; margin-top: .55rem; padding-top: .55rem; border-top: 1px dashed rgba(245, 244, 239, .2); font: 400 clamp(.8rem, 1.1vw, .95rem)/1.35 var(--font-body); letter-spacing: 0; color: var(--chrome); }
 .is-miss .rw-stamp-mark { color: var(--signal); }
 
 /* ---------- Comment of the year ---------- */
@@ -1308,6 +1310,11 @@ a.rw-cta { text-decoration: none; }
   .rw-feature-copy { justify-items: center; text-align: center; }
   .rw-feature-card { --card-w: min(62vw, 250px); }
   .rw-stack--takes { width: calc(100vw - 32px); }
+  .rw-stack--list:has(.rw-predictions) .rw-lead { font-size: 1.6rem; }
+  .rw-prediction { gap: .75rem; padding: .65rem .8rem; }
+  .rw-prediction p { font-size: .95rem; }
+  .rw-prediction-proof { margin-top: .4rem; padding-top: .4rem; font-size: .75rem; }
+  .rw-stamp-mark { font-size: .95rem; }
   .rw-takes { grid-template-columns: 1fr 1fr; gap: .6rem; }
   .rw-take { gap: .6rem; padding: .85rem .75rem .75rem; }
   .rw-take blockquote p { font-size: .9rem; }

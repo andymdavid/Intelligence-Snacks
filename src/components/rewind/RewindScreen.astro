@@ -258,9 +258,9 @@ const scatter = (index: number, count: number) => {
       <h2 class="rw-lead" id={headingId} data-in="rise" data-at="200">{screen.lead}</h2>
       <ol class="rw-predictions">
         {screen.items.map((item, index) => (
-          <li class:list={['rw-prediction', item.hit ? 'is-hit' : 'is-miss']} data-in="slot" data-at={900 + index * 1500}>
-            <p>{item.text}<small>{item.who}</small></p>
-            <span class="rw-stamp-mark" data-in="stamp" data-at={1600 + index * 1500}>{item.hit ? 'Called it' : 'Missed it'}</span>
+          <li class:list={['rw-prediction', item.hit ? 'is-hit' : 'is-miss']} data-in="slot" data-at={900 + index * 2500}>
+            <p>{item.text}<small>{item.who}</small>{item.proof && <span class="rw-prediction-proof">{item.proof}</span>}</p>
+            <span class="rw-stamp-mark" data-in="stamp" data-at={1900 + index * 2500}>{item.hit ? 'Called it' : 'Missed it'}</span>
           </li>
         ))}
       </ol>
