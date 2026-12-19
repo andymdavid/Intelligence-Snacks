@@ -673,6 +673,7 @@ button { font: inherit; }
 
 .rw-tv-sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .rw.is-sound-on .rw-tv-sound { display: none; }
+.rw.is-sound-on .is-muted-fallback .rw-tv-sound { display: inline-flex; }
 
 @keyframes rw-nudge { 50% { scale: 1.06; } }
 

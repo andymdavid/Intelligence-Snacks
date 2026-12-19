@@ -12,7 +12,7 @@ const SPRITE_SPEED = 0.8;
 const TYPE_MS = 30;
 const LOOPS = ['ribbon', 'warp', 'floaters', 'reel'];
 
-type Tape = { click: () => void; clunk: () => void; whoosh: () => void; setHiss: (on: boolean) => void };
+type Tape = { context: AudioContext; click: () => void; clunk: () => void; whoosh: () => void };
 
 function createTape(): Tape {
   const context = new AudioContext();
@@ -49,26 +49,43 @@ function createTape(): Tape {
     osc.stop(now + 0.13);
   };
 
-  // A quiet bed of tape hiss while sound is on.
-  const hiss = context.createBufferSource();
-  hiss.buffer = noise;
-  hiss.loop = true;
-  const hissFilter = context.createBiquadFilter();
-  hissFilter.type = 'highpass';
-  hissFilter.frequency.value = 3500;
-  const hissGain = context.createGain();
-  hissGain.gain.value = 0;
-  hiss.connect(hissFilter).connect(hissGain).connect(context.destination);
-  hiss.start();
-
   return {
+    context,
     click: () => burst(2600, 0.035, 0.5),
     clunk: () => { burst(1200, 0.06, 0.6); thump(); },
     // Fast-forward: noise sweeping up, like tape winding past the head.
     whoosh: () => burst(500, 0.32, 0.25, 4200),
-    setHiss: (on) => {
-      void context.resume();
-      hissGain.gain.setTargetAtTime(on ? 0.012 : 0, context.currentTime, 0.2);
+  };
+}
+
+// The show's theme ("Podcast Power-Up") under the whole story. theme.m4a runs from the track's first
+// downbeat; after the opening bars it loops a 48-bar stretch of the groove, cut on detected downbeats.
+const THEME = { url: '/rewind/audio/theme.m4a', loopStart: 4.319, loopEnd: 107.276 };
+const MUSIC_LEVEL = 0.34;
+const DUCKED_LEVEL = 0.05;
+
+type Music = { setLevel: (level: number, seconds?: number) => void };
+
+function createMusic(context: AudioContext, file: Promise<ArrayBuffer>): Music {
+  const gain = context.createGain();
+  gain.gain.value = 0;
+  gain.connect(context.destination);
+  let target = 0;
+  void file.then((bytes) => context.decodeAudioData(bytes.slice(0))).then((buffer) => {
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.loopStart = THEME.loopStart;
+    source.loopEnd = THEME.loopEnd;
+    source.connect(gain);
+    source.start();
+    gain.gain.setTargetAtTime(target, context.currentTime, 0.4);
+  }).catch(() => {});
+  return {
+    setLevel: (level, seconds = 0.6) => {
+      target = level;
+      gain.gain.cancelScheduledValues(context.currentTime);
+      gain.gain.setTargetAtTime(level, context.currentTime, seconds / 3);
     },
   };
 }
@@ -119,9 +136,57 @@ export function initRewind(root: HTMLElement) {
   let index = Number(root.dataset.start) - 1;
   let run = 0;
   let sound: Tape | undefined;
+  let music: Music | undefined;
   let soundOn = false;
+  // Set once the viewer turns sound off themselves, so a later tap doesn't turn it back on.
+  let userMuted = false;
+  // Fetched up front so the theme is ready the moment sound comes on.
+  const themeFile = fetch(THEME.url).then((response) => response.arrayBuffer());
   let paused = false;
   let liveClip: HTMLVideoElement | undefined;
+
+  // ---------- Sound ----------
+  // The theme sits under everything and ducks while a clip plays; it fades out when the tape stops.
+  const clipPlaying = () => Boolean(liveClip && !liveClip.paused && !liveClip.ended && !liveClip.muted);
+  const updateMusic = () => {
+    if (!music) return;
+    if (!soundOn || root.classList.contains('is-ended')) music.setLevel(0);
+    else music.setLevel(clipPlaying() ? DUCKED_LEVEL : MUSIC_LEVEL);
+  };
+  root.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => {
+    for (const type of ['play', 'pause', 'ended', 'volumechange']) video.addEventListener(type, updateMusic);
+  });
+
+  // Phones only let a video play with sound if it was started from a tap, so the tap that turns
+  // sound on also starts and stops each clip silently, which unlocks it for later.
+  let primed = false;
+  const primeClips = () => {
+    if (primed) return;
+    primed = true;
+    root.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => {
+      if (video === liveClip) return;
+      // Pausing straight away keeps it silent; the play() call inside the tap is what counts.
+      video.muted = false;
+      void video.play().catch(() => {});
+      video.pause();
+    });
+  };
+
+  // Called from a tap or key press, so the audio context and clips are allowed to start.
+  const setSound = (on: boolean) => {
+    soundOn = on;
+    sound ??= createTape();
+    music ??= createMusic(sound.context, themeFile);
+    if (on) { void sound.context.resume(); primeClips(); sound.click(); }
+    if (liveClip) {
+      liveClip.muted = !on;
+      if (on) liveClip.closest('[data-in="tv"]')?.classList.remove('is-muted-fallback');
+    }
+    root.classList.toggle('is-sound-on', on);
+    soundButton.setAttribute('aria-pressed', String(on));
+    soundButton.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    updateMusic();
+  };
 
   // ---------- Backdrops ----------
   const orientation = () => (innerHeight > innerWidth ? 'portrait' : 'landscape');
@@ -299,7 +364,13 @@ export function initRewind(root: HTMLElement) {
         liveClip = video;
         video.muted = !soundOn;
         video.currentTime = 0;
-        if (!paused) void video.play().catch(() => {});
+        // If the browser won't play it with sound, play it muted and offer the sound button instead.
+        if (!paused) void video.play().catch(() => {
+          video.muted = true;
+          element.classList.add('is-muted-fallback');
+          void video.play().catch(() => {});
+        });
+        updateMusic();
       }
       const start = performance.now();
       const tick = () => {
@@ -406,6 +477,7 @@ export function initRewind(root: HTMLElement) {
       if (index + 1 < screens.length) { void go(index + 1); return; }
       // The last screen runs out: the tape clicks to a stop and the studio lights go down.
       root.classList.add('is-ended');
+      music?.setLevel(0, 4);
       if (soundOn) sound?.clunk();
     }).catch(() => {});
   };
@@ -433,6 +505,7 @@ export function initRewind(root: HTMLElement) {
     // Moving on always resumes play.
     paused = false;
     root.classList.remove('is-paused', 'is-ended');
+    updateMusic();
     screens.forEach((other) => { if (other !== screen) other.hidden = true; });
     reset(screen);
     screen.hidden = false;
@@ -463,6 +536,7 @@ export function initRewind(root: HTMLElement) {
     current.getAnimations().forEach((animation) => animation.cancel());
     current.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((video) => video.pause());
     liveClip = undefined;
+    updateMusic();
     index = target;
     leaving = false;
     show(screens[index]!, direction);
@@ -475,7 +549,13 @@ export function initRewind(root: HTMLElement) {
   prevButton.addEventListener('click', prev);
   root.querySelectorAll('[data-play]').forEach((button) => button.addEventListener('click', next));
   // The clip screen offers sound inline, since the joke lands better heard.
-  root.querySelectorAll('[data-sound-nudge]').forEach((button) => button.addEventListener('click', () => { if (!soundOn) soundButton.click(); }));
+  root.querySelectorAll('[data-sound-nudge]').forEach((button) => button.addEventListener('click', () => {
+    if (!soundOn) setSound(true);
+    if (!liveClip) return;
+    liveClip.muted = false;
+    void liveClip.play().catch(() => {});
+    liveClip.closest('[data-in="tv"]')?.classList.remove('is-muted-fallback');
+  }));
   // The tracklist: pauses the story while open, and jumps to any screen.
   const menu = root.querySelector<HTMLDialogElement>('[data-menu-panel]')!;
   let pausedBeforeMenu = false;
@@ -507,14 +587,20 @@ export function initRewind(root: HTMLElement) {
   });
 
   soundButton.addEventListener('click', () => {
-    soundOn = !soundOn;
-    sound ??= createTape();
-    sound.setHiss(soundOn);
-    if (soundOn) sound.click();
-    if (liveClip) liveClip.muted = !soundOn;
-    root.classList.toggle('is-sound-on', soundOn);
-    soundButton.setAttribute('aria-pressed', String(soundOn));
-    soundButton.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
+    setSound(!soundOn);
+    userMuted = !soundOn;
+  });
+  // Browsers only allow sound after a tap, so the first one (usually Press play) turns it on.
+  const firstTouch = (event: Event) => {
+    if (soundOn || userMuted || (event.target as HTMLElement).closest?.('[data-sound]')) return;
+    setSound(true);
+  };
+  addEventListener('click', firstTouch, true);
+  addEventListener('keydown', firstTouch, true);
+  document.addEventListener('visibilitychange', () => {
+    if (!sound) return;
+    if (document.hidden) void sound.context.suspend();
+    else if (soundOn) void sound.context.resume();
   });
 
   // Tap the right two-thirds to advance, the left third to go back, swipe up or down, hold to pause.
