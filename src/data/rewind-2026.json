@@ -523,7 +523,7 @@
       "lead": "Last Christmas we made some predictions.",
       "items": [
         {
-          "text": "Agents leave the terminal and run as an app on your computer. Someone does it first, then everyone copies.",
+          "text": "Agents leave the terminal and live on your computer.",
           "who": "Pete",
           "hit": true,
           "proof": "Claude Cowork in January, OpenClaw going viral, OpenAI's Codex app in February.",
