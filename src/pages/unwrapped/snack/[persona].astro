@@ -11,7 +11,7 @@ export function getStaticPaths() {
 const { persona } = Astro.props as { persona: Persona };
 ---
 
-<RewindPage title={`I'm ${persona.name} · Unwrapped 2026`} description={`${persona.roast} Which Intelligence Snacks snack are you?`} image={`/rewind/share/${persona.id}-post.jpg`}>
+<RewindPage title={`I'm ${persona.name} · Unwrapped 2026`} description={`${persona.roast} Which Intelligence Snacks snack are you?`} image={`/rewind/share/og-${persona.id}.jpg`}>
   <SnackResult persona={persona} />
 </RewindPage>
 
