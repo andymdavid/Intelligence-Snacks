@@ -529,16 +529,16 @@
           "proof": "Claude Cowork in January, OpenClaw going viral, OpenAI's Codex app in February."
         },
         {
-          "text": "Fast beats big: chips built just for running AI.",
+          "text": "Fast beats big: chips built just for running AI, with speed sold as the new thing.",
           "who": "Pete",
           "hit": true,
-          "proof": "OpenAI signed a $10 billion deal with Cerebras. Its first model on them runs at over 1,000 tokens a second."
+          "proof": "OpenAI signed a $10 billion deal with Cerebras, and Codex-Spark runs on them at over 1,000 tokens a second. Claude's fast mode runs the same Opus 2.5× faster."
         },
         {
-          "text": "Labs will sell speed as the new thing: a model you already know, running much faster.",
-          "who": "Pete & Andy",
+          "text": "Building websites gets completely commoditised.",
+          "who": "Andy",
           "hit": true,
-          "proof": "GPT-5.3-Codex-Spark, a smaller Codex on Cerebras chips, and Claude's fast mode: the same Opus, 2.5× faster."
+          "proof": "Lovable passed $500 million a year in revenue, with a million new projects started every week."
         },
         {
           "text": "No AGI in 2026.",
@@ -547,7 +547,7 @@
           "proof": "OpenAI welcomed us to “the AGI era” with GPT-6 in September, then said it wasn't a formal declaration. AI researchers weren't so sure."
         }
       ],
-      "source": "Episode 37, AI Predictions for 2026, published 24 Dec 2025 (00:18–00:23, 00:45–00:47, 00:55). Checked against: claude.com/blog/cowork-research-preview (12 Jan 2026); openai.com/index/introducing-the-codex-app (2 Feb 2026); OpenClaw coverage (Jan–Feb 2026); Cerebras $10B contract and openai.com/index/introducing-gpt-5-3-codex-spark (12 Feb 2026, >1,000 tokens/s); code.claude.com/docs/en/fast-mode (same model, 2.5x). No AGI (00:02:17): Fast Company, 'OpenAI says the AGI era has begun. AI researchers aren't so sure' (Sept 2026); Brockman said it was not a formal declaration; Microsoft–OpenAI AGI clause removed 27 Apr 2026."
+      "source": "Episode 37, AI Predictions for 2026, published 24 Dec 2025 (00:18–00:23, 00:45–00:47, 00:55). Checked against: claude.com/blog/cowork-research-preview (12 Jan 2026); openai.com/index/introducing-the-codex-app (2 Feb 2026); OpenClaw coverage (Jan–Feb 2026); Cerebras $10B contract and openai.com/index/introducing-gpt-5-3-codex-spark (12 Feb 2026, >1,000 tokens/s); code.claude.com/docs/en/fast-mode (same model, 2.5x). No AGI (00:02:17): Fast Company, 'OpenAI says the AGI era has begun. AI researchers aren't so sure' (Sept 2026); Brockman said it was not a formal declaration; Microsoft–OpenAI AGI clause removed 27 Apr 2026. Websites commoditised (00:13:06, Andy): TechCrunch, 'Lovable says it has hit $500M in annualized revenue, with 1 million new projects a week' (9 Jun 2026)."
     },
     {
       "kind": "comment",
