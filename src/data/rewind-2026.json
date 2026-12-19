@@ -474,37 +474,43 @@
       "lead": "The hottest takes of the year",
       "takes": [
         {
-          "quote": "Right now we're going through a SaaS apocalypse, and SaaS is dead.",
-          "speaker": "Pete",
-          "avatar": "/rewind/people/pete.webp",
-          "episode": 83
+          "quote": "This whole thing about replacing jobs with AI, I feel like it's definitely oversold.",
+          "speaker": "Mark Suman",
+          "avatar": "/rewind/people/mark-suman.webp",
+          "episode": 57
         },
         {
-          "quote": "SaaS isn't dead, but… I think VC SaaS is dead.",
-          "speaker": "Andy",
-          "avatar": "/rewind/people/andy.webp",
-          "episode": 82
-        },
-        {
-          "quote": "For any product that has AI in it… the per-seat model is dead.",
+          "quote": "There's no such thing as AI slop. It's human slop because you decided to release that.",
           "speaker": "Jarrad Grigg",
           "avatar": "/rewind/people/jarrad-grigg.webp",
           "episode": 82
         },
         {
-          "quote": "The industry is wrong and doomerism is wrong, but the benefits are real and they're here right now.",
+          "quote": "Taste is literally just defining what is good and what is not good.",
+          "speaker": "Skyler Westby",
+          "avatar": "/rewind/people/skyler-westby.webp",
+          "episode": 76
+        },
+        {
+          "quote": "Code generation will probably be a thing we don't even remember.",
           "speaker": "Paul Itoi",
           "avatar": "/rewind/people/paul-itoi.webp",
           "episode": 71
         },
         {
-          "quote": "It feels like within five years this disruption will happen.",
-          "speaker": "Glen McIvor",
-          "avatar": "/rewind/people/glen-mcivor.webp",
-          "episode": 83
+          "quote": "There's no magic sauce anymore. There's no magic secret that somebody else can't do.",
+          "speaker": "Pete",
+          "avatar": "/rewind/people/pete.webp",
+          "episode": 82
+        },
+        {
+          "quote": "…the equivalent of hiring a bunch of interns with amnesia and just letting them run wild.",
+          "speaker": "Andy",
+          "avatar": "/rewind/people/andy.webp",
+          "episode": 57
         }
       ],
-      "source": "Episode transcripts"
+      "source": "Episode transcripts: 57 (Mark, Andy on agents in a company), 82 (Jarrad, Pete), 76 (Skyler), 71 (Paul)"
     },
     {
       "kind": "predictions",
