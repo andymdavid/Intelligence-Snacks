@@ -1152,6 +1152,16 @@ a.rw-cta { text-decoration: none; }
 
 /* ---------- Tracklist menu ---------- */
 
+/* The tracklist and quiz layer are dark panels inside the frame, so they keep light type
+   even when the screen behind them is on Paper. */
+.rw .rw-menu,
+.rw .rw-quiz-layer {
+  --type: var(--cream);
+  --muted: rgba(245, 244, 239, .55);
+  --chrome: rgba(245, 244, 239, .8);
+  --chrome-fill: rgba(11, 16, 23, .55);
+  --rule: rgba(245, 244, 239, .2);
+}
 .rw-menu {
   width: min(760px, calc(100vw - 32px));
   max-height: calc(100dvh - 32px);
@@ -1204,9 +1214,9 @@ a.rw-cta { text-decoration: none; }
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(11, 16, 23, .78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(11, 16, 23, .86);
+  backdrop-filter: blur(24px) saturate(.8);
+  -webkit-backdrop-filter: blur(24px) saturate(.8);
   color: var(--cream);
   overflow-y: auto;
 }
@@ -1239,7 +1249,7 @@ a.rw-cta { text-decoration: none; }
   padding: 1.1rem 1.25rem;
   border: 1.5px solid rgba(245, 244, 239, .35);
   border-radius: 14px;
-  background: rgba(11, 16, 23, .6);
+  background: rgba(17, 24, 33, .92);
   color: var(--cream);
   font: 600 clamp(1rem, 1.6vw, 1.2rem)/1.25 var(--font-body);
   text-align: left;
