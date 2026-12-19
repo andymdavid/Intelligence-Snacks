@@ -1243,11 +1243,11 @@ a.rw-cta { text-decoration: none; }
 .rw-share-top { display: flex; align-items: center; gap: 18px; width: 100%; font: 500 30px/1 var(--font-display); letter-spacing: -.01em; }
 .rw-share-top img { width: 84px; height: auto; }
 .rw-share-top strong { margin-left: auto; padding: 14px 20px; border: 2px solid var(--cream); border-radius: 14px; font: 500 26px/1 'Kanit', var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
-.rw-share-eyebrow { margin: 64px 0 0; font: 500 28px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 244, 239, .7); }
-.rw-share-snack { width: 470px; height: 470px; margin: 8px 0 -10px; }
-.rw-share-name { display: grid; margin: 0; font: 700 128px/.9 var(--font-display); letter-spacing: -.06em; text-wrap: balance; }
+.rw-share-eyebrow { margin: 48px 0 0; font: 500 28px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 244, 239, .7); }
+.rw-share-snack { width: 400px; height: 400px; margin: 4px 0 -6px; }
+.rw-share-name { display: grid; margin: 0; font: 700 116px/.9 var(--font-display); letter-spacing: -.06em; text-wrap: balance; }
 .rw-share-name small { margin-bottom: 10px; font-size: 48px; letter-spacing: -.03em; color: rgba(245, 244, 239, .6); }
-.rw-share-roast { max-width: 20ch; margin: 30px 0 40px; font: 700 50px/1.05 var(--font-display); letter-spacing: -.04em; color: var(--signal); text-wrap: balance; }
+.rw-share-roast { max-width: 20ch; margin: 26px 0 36px; font: 700 50px/1.05 var(--font-display); letter-spacing: -.04em; color: var(--signal); text-wrap: balance; }
 .rw-share-episode { display: grid; gap: 12px; margin: auto 0 0; padding: 26px 40px; border: 3px dashed rgba(245, 244, 239, .45); border-radius: 22px; background: rgba(11, 16, 23, .7); font: 700 44px/1.05 var(--font-display); letter-spacing: -.035em; }
 .rw-share-episode small { font: 500 22px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(245, 244, 239, .65); }
 .rw-share-foot { margin-top: 36px; font: 500 24px/1 var(--font-mono); letter-spacing: .04em; color: rgba(245, 244, 239, .7); }

@@ -936,37 +936,37 @@
       {
         "id": "espresso-shot",
         "name": "The Espresso Shot",
-        "roast": "Ships an agent before breakfast and asks questions later.",
+        "roast": "Ships before breakfast. Asks questions after lunch.",
         "episode": 64
       },
       {
         "id": "slow-roast",
         "name": "The Slow Roast",
-        "roast": "Reads the fine print, waits for version 2, and is usually right.",
+        "roast": "Waits for version 2. Is usually right.",
         "episode": 71
       },
       {
         "id": "mystery-bag",
         "name": "The Mystery Bag",
-        "roast": "Tried every new tool this year and kept almost none.",
+        "roast": "Signed up for everything this year. Still uses none of it.",
         "episode": 73
       },
       {
         "id": "meal-prepper",
         "name": "The Meal Prepper",
-        "roast": "Automates everything, then builds systems to run the automations.",
+        "roast": "Automated the job. Now maintains the automations.",
         "episode": 61
       },
       {
         "id": "salted-pretzel",
         "name": "The Salted Pretzel",
-        "roast": "Twisted takes, salty about hype, and never misses an episode.",
+        "roast": "Salty about the hype. Never misses an episode.",
         "episode": 82
       },
       {
         "id": "trail-mix",
         "name": "The Trail Mix",
-        "roast": "A bit of everything, and quietly the most dangerous person here.",
+        "roast": "A bit of everything. Quietly the most dangerous person in the room.",
         "episode": 68
       }
     ],
@@ -975,11 +975,11 @@
         "question": "A new model drops overnight. You…",
         "answers": [
           [
-            "Ship something with it before breakfast.",
+            "Have something built with it by breakfast.",
             "espresso-shot"
           ],
           [
-            "Wait a fortnight and read the fine print.",
+            "Wait a fortnight for the reviews.",
             "slow-roast"
           ],
           [
@@ -1008,7 +1008,7 @@
             "salted-pretzel"
           ],
           [
-            "A bit of everything. Don't ask.",
+            "Closed. Nice try.",
             "trail-mix"
           ]
         ]
@@ -1029,7 +1029,7 @@
             "salted-pretzel"
           ],
           [
-            "A script downloads it for me.",
+            "A script downloads, transcribes and summarises it.",
             "meal-prepper"
           ]
         ]
@@ -1059,7 +1059,7 @@
         "question": "Your AI call for 2027:",
         "answers": [
           [
-            "Agents run the whole company.",
+            "Agents will run whole companies.",
             "espresso-shot"
           ],
           [
