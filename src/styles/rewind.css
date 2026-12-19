@@ -1313,6 +1313,28 @@ a.rw-cta { text-decoration: none; }
 .rw-share-foot { margin-top: 36px; font: 500 24px/1 var(--font-mono); letter-spacing: .04em; color: rgba(245, 244, 239, .7); }
 .rw-share-foot strong { color: var(--cream); font-weight: 500; }
 
+/* The story's link preview. */
+.rw-og {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  width: 1200px;
+  height: 630px;
+  padding: 56px 72px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(11, 16, 23, .92) 30%, rgba(11, 16, 23, .35)), url(/rewind/ribbon-landscape-poster.webp) center / cover, var(--night);
+  color: var(--cream);
+}
+.rw-og .rw-share-top { position: absolute; top: 48px; left: 72px; }
+.rw-og-title { display: flex; align-items: flex-end; gap: 44px; margin: 40px 0 0; font: 700 150px/.8 var(--font-display); letter-spacing: -.06em; }
+.rw-og-year { display: flex; height: 150px; }
+.rw-og-year img { height: 100%; width: auto; margin: 0 -18.75px; } /* the same 0.125 × height overlap as VoxelNumber */
+.rw-og-lead { margin: 6px 0 0; font: 700 46px/1 var(--font-display); letter-spacing: -.04em; color: var(--signal); }
+.rw-og-stats { display: flex; gap: 34px; margin: 18px 0 0; font: 500 24px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(245, 244, 239, .75); }
+.rw-og-stats strong { font: 400 40px/1 var(--font-pixel); letter-spacing: 0; color: var(--cream); }
+
 /* Stories keep clear of the app's own top and bottom bars, and give the snack more room. */
 .rw-share--story { padding: 210px var(--pad) 230px; }
 .rw-share--story .rw-share-eyebrow { margin-top: 110px; }

@@ -1,4 +1,5 @@
-// Screenshots the quiz share cards (/rewind/card/<persona>-<post|story>/) into public/rewind/share/
+// Screenshots the quiz share cards (/unwrapped/card/<persona>-<post|story>/) and the story's link preview
+// (/unwrapped/card/og/) into public/rewind/share/
 // as JPEGs, ready to share as files. Run with the site served: `node scripts/rewind/render-share.mjs [base url]`.
 import { chromium } from 'playwright-core';
 import { mkdir } from 'node:fs/promises';
@@ -18,12 +19,21 @@ const browser = await chromium.launch({
 for (const persona of rewind.quiz.personas) {
   for (const [format, [width, height]] of Object.entries(FORMATS)) {
     const page = await browser.newPage({ viewport: { width, height } });
-    await page.goto(`${base}/rewind/card/${persona.id}-${format}/`, { waitUntil: 'networkidle' });
+    await page.goto(`${base}/unwrapped/card/${persona.id}-${format}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     const png = await page.locator('[data-share-card]').screenshot();
     await sharp(png).jpeg({ quality: 90, mozjpeg: true }).toFile(join(outDir, `${persona.id}-${format}.jpg`));
     await page.close();
     console.log(`${persona.id}-${format}.jpg`);
   }
+}
+// The story's link preview.
+{
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.goto(`${base}/unwrapped/card/og/`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await sharp(await page.locator('[data-share-card]').screenshot()).jpeg({ quality: 90, mozjpeg: true }).toFile(join(outDir, 'og.jpg'));
+  await page.close();
+  console.log('og.jpg');
 }
 await browser.close();

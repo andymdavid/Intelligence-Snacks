@@ -438,7 +438,7 @@ export function initRewind(root: HTMLElement) {
     screen.hidden = false;
     setBackdrop(screen.dataset.backdrop!);
     prevButton.disabled = index === 0;
-    history.replaceState(null, '', `/rewind/${index + 1}/`);
+    history.replaceState(null, '', `/unwrapped/${index + 1}/`);
     void typeInto(track, labels[index] ?? '', id, 16);
     runProgress(screen);
     preload(screens[index + 1]);

@@ -648,7 +648,7 @@
       "title": "Which snack are you?",
       "trail": "Five questions. No login. One snack.",
       "cta": "Take the quiz",
-      "href": "/rewind/quiz/"
+      "href": "/unwrapped/quiz/"
     },
     {
       "kind": "outro",
@@ -670,7 +670,7 @@
         },
         {
           "label": "Rewind again",
-          "href": "/rewind/1/"
+          "href": "/unwrapped/1/"
         }
       ],
       "eyebrow": "Thanks for listening"

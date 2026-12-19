@@ -15,7 +15,7 @@ const episode = await getEntry('episodes', episodeId);
 if (!episode) throw new Error(`No ${episodeId} for ${persona.name}`);
 const outro = rewind.screens.findIndex((screen) => screen.kind === 'outro') + 1;
 // Desktop sharing posts the result link, which unfurls into the post card (its og:image).
-const resultUrl = new URL(`/rewind/snack/${persona.id}/`, Astro.site).href;
+const resultUrl = new URL(`/unwrapped/snack/${persona.id}/`, Astro.site).href;
 const shareText = `I'm ${persona.name}. Which snack are you?`;
 const post = `/rewind/share/${persona.id}-post.jpg`;
 const story = `/rewind/share/${persona.id}-story.jpg`;
@@ -34,8 +34,8 @@ const story = `/rewind/share/${persona.id}-story.jpg`;
     </a>
     <div class="rw-result-actions" data-share-images data-name={persona.name} data-id={persona.id}>
       <button class="rw-outro-link is-primary" type="button" data-share>Share your snack</button>
-      <a class="rw-outro-link" href="/rewind/quiz/">Take it again</a>
-      <a class="rw-outro-link" href={`/rewind/${outro}/`}>Back to the Rewind</a>
+      <a class="rw-outro-link" href="/unwrapped/quiz/">Take it again</a>
+      <a class="rw-outro-link" href={`/unwrapped/${outro}/`}>Back to the Rewind</a>
     </div>
     <dialog class="rw-share-panel" data-share-panel aria-labelledby="rw-share-panel-title">
       <img class="rw-share-panel-card" src={post} alt={`${persona.name}: ${persona.roast}`} width="1080" height="1350" loading="lazy" />
@@ -86,7 +86,7 @@ const story = `/rewind/share/${persona.id}-story.jpg`;
   if (phone) void load('story').then((blob) => { story = new File([blob], `intelligence-snacks-${id}-story.jpg`, { type: 'image/jpeg' }); }).catch(() => {});
 
   button.addEventListener('click', async () => {
-    const data = story && { files: [story], text: `I'm ${name}. Which snack are you? ${location.origin}/rewind/quiz/` };
+    const data = story && { files: [story], text: `I'm ${name}. Which snack are you? ${location.origin}/unwrapped/quiz/` };
     if (phone && data && navigator.canShare?.(data)) {
       try { await navigator.share(data); return; } catch (error) { if ((error as Error).name === 'AbortError') return; }
     }

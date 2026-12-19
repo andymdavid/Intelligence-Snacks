@@ -21,7 +21,7 @@ const { questions, personas } = rewind.quiz;
         </div>
       </fieldset>
     ))}
-    <noscript><p class="rw-quiz-noscript">The quiz needs JavaScript. Every snack is still worth a look: {personas.map((persona, index) => <>{index > 0 && ', '}<a href={`/rewind/snack/${persona.id}/`}>{persona.name}</a></>)}.</p></noscript>
+    <noscript><p class="rw-quiz-noscript">The quiz needs JavaScript. Every snack is still worth a look: {personas.map((persona, index) => <>{index > 0 && ', '}<a href={`/unwrapped/snack/${persona.id}/`}>{persona.name}</a></>)}.</p></noscript>
   </div>
 </RewindPage>
 
@@ -51,7 +51,7 @@ const { questions, personas } = rewind.quiz;
         answers.forEach((persona) => tally.set(persona, (tally.get(persona) ?? 0) + 1));
         const best = Math.max(...tally.values());
         const winner = answers.findLast((persona) => tally.get(persona) === best)!;
-        location.href = `/rewind/snack/${winner}/`;
+        location.href = `/unwrapped/snack/${winner}/`;
       }, 260);
     });
   });
