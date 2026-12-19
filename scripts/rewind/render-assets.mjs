@@ -1,5 +1,5 @@
 // Renders the pre-made Rewind assets: voxel glyph sprite sheets and the tape ribbon loops.
-// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|snacks|loops|ribbon|warp|floaters|reel]`.
+// Run once after design changes: `node scripts/rewind/render-assets.mjs [glyphs|snacks|tv|loops|ribbon|warp|floaters|reel]`.
 // Needs Chrome for Testing (set REWIND_CHROMIUM) and ffmpeg on PATH.
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
@@ -107,6 +107,29 @@ if (!only || only === 'snacks') {
     await large.close();
     console.log(`snack ${name}: ${SNACK_FRAMES} frames`);
   }
+}
+
+// ---------- Retro TV ----------
+// One still of the voxel TV set with its screen cut out. tv.json records where the opening sits,
+// as percentages of the trimmed image, so the page can place the clip behind it.
+if (!only || only === 'tv') {
+  const [width, height] = [2000, 1700];
+  const page = await open({ mode: 'tv', w: width, h: height }, width, height);
+  const { corners } = await page.evaluate(() => window.setupInfo);
+  const png = await frame(page, 0);
+  await page.close();
+  const { info } = await sharp(png).trim({ threshold: 1 }).toBuffer({ resolveWithObject: true });
+  const left = -(info.trimOffsetLeft ?? 0), top = -(info.trimOffsetTop ?? 0);
+  const xs = corners.map(([x]) => x - left), ys = corners.map(([, y]) => y - top);
+  const pct = (value, of) => Number(((value / of) * 100).toFixed(2));
+  const hole = {
+    x: pct(Math.min(...xs), info.width), y: pct(Math.min(...ys), info.height),
+    w: pct(Math.max(...xs) - Math.min(...xs), info.width), h: pct(Math.max(...ys) - Math.min(...ys), info.height),
+  };
+  await sharp(png).extract({ left, top, width: info.width, height: info.height }).resize({ width: 1400 })
+    .webp({ quality: 86, alphaQuality: 95, effort: 6 }).toFile(join(outDir, 'tv.webp'));
+  await writeFile(join(outDir, 'tv.json'), `${JSON.stringify({ width: 1400, height: Math.round(info.height * 1400 / info.width), hole }, null, 2)}\n`);
+  console.log('tv', hole);
 }
 
 // ---------- Backdrop loops ----------

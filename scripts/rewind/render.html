@@ -658,12 +658,109 @@ async function setupSnack(name) {
   };
 }
 
+// ---------- Retro TV for the number-one screen ----------
+
+// A voxel TV set, turned a little towards the copy. The screen is an opening right through the
+// cabinet, so the page can play the clip behind the image; setupInfo reports where it lands.
+function setupTV() {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(22, W / H, 1, 1000);
+  camera.position.set(0, 0, 230);
+  scene.add(new THREE.HemisphereLight('#fff4ea', '#2a1208', 1.25));
+  const key = new THREE.DirectionalLight('#fff1e2', 2.6);
+  key.position.set(-10, 14, 12);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(SIGNAL, 2.4);
+  rim.position.set(12, -4, -8);
+  scene.add(rim);
+  const cool = new THREE.DirectionalLight('#8fb8ff', 0.5);
+  cool.position.set(-12, -6, 6);
+  scene.add(cool);
+
+  const COLS = 64, ROWS = 38, DEPTH = 10;
+  const HOLE = { x0: 4, x1: 43, y0: 4, y1: 33 };
+  const ORANGE = '#e8350a', TRIM = '#a82603', CREAM = '#f1ece0', PANEL = '#1c2027', SLOT = '#0b0d11', DARK = '#4a4f58', CHROME = '#c9ccd2';
+  const cells = [];
+  const add = (x, y, z, colour) => cells.push({ x, y, z, colour: new THREE.Color(colour) });
+  // Stepped rounding for a rectangle's corners, r cells deep.
+  const cornerCut = (x, y, x0, x1, y0, y1, r) => {
+    const dx = Math.max(x0 + r - x, x - (x1 - r), 0);
+    const dy = Math.max(y0 + r - y, y - (y1 - r), 0);
+    return dx * dx + dy * dy > r * r;
+  };
+  const inHole = (x, y) => x >= HOLE.x0 && x <= HOLE.x1 && y >= HOLE.y0 && y <= HOLE.y1 && !cornerCut(x, y, HOLE.x0, HOLE.x1, HOLE.y0, HOLE.y1, 4);
+  const near = (x, y) => !inHole(x, y) && [-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => inHole(x + dx, y + dy)));
+  const knob = (x, y, cx, cy, r) => (x - cx) ** 2 + (y - cy) ** 2 <= r * r;
+
+  // Distance in cells to the screen opening, so the cabinet can thin out around it.
+  const toHole = (x, y) => Math.max(HOLE.x0 - x, x - HOLE.x1, HOLE.y0 - y, y - HOLE.y1, 0);
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    if (cornerCut(x, y, 0, COLS - 1, 0, ROWS - 1, 3)) continue;
+    if (inHole(x, y)) continue;
+    const panel = x >= 47 && x <= 60 && y >= 4 && y <= 33;
+    const grilleSlot = panel && y >= 25 && y <= 32 && x >= 49 && x <= 58 && y % 2 === 1;
+    const shell = y >= ROWS - 3 ? TRIM : ORANGE;
+    // Around the screen the cabinet is only two cells deep, so nothing shows through the opening
+    // except the clip the page plays behind it.
+    const back = toHole(x, y) <= 2 ? -1 : -(DEPTH - 1);
+    // The control panel sits one cell back in dark plastic; grille slots go one deeper.
+    const front = grilleSlot ? -2 : panel ? -1 : 0;
+    for (let z = front; z >= back; z--) add(x, y, z, z === front && panel ? (grilleSlot ? SLOT : PANEL) : shell);
+    if (panel && knob(x, y, 53.5, 10.5, 3.6)) { add(x, y, 0, CREAM); add(x, y, 1, CREAM); if (x === 53 && y <= 10) add(x, y, 2, SIGNAL); }
+    if (panel && knob(x, y, 53.5, 19, 2.4)) { add(x, y, 0, CREAM); if (!(x === 53 && y === 19)) add(x, y, 1, CREAM); }
+    // A cream bezel stands proud around the screen.
+    if (near(x, y)) add(x, y, 1, CREAM);
+  }
+  // Legs, splaying out under the cabinet.
+  for (let i = 0; i < 6; i++) {
+    for (const [x, dir] of [[9, -1], [54, 1]]) {
+      const lx = x + dir * Math.floor(i / 2);
+      for (const w of [0, 1]) for (const z of [-3, -4, -5, -6]) add(lx + w, ROWS + i, z, DARK);
+    }
+  }
+  // Rabbit ears from a little base on top, with orange tips.
+  for (let x = 28; x <= 35; x++) for (const y of [-1, -2]) for (let z = -2; z >= -7; z--) add(x, y, z, DARK);
+  for (let i = 0; i < 15; i++) {
+    add(30 - i, -3 - i, -4, CHROME);
+    add(33 + i, -3 - Math.round(i * 0.85), -4, CHROME);
+  }
+  for (const [bx, by] of [[30 - 15, -3 - 15], [33 + 15, -3 - Math.round(15 * 0.85)]]) {
+    for (const dx of [-1, 0]) for (const dy of [-1, 0]) for (const z of [-3, -4]) add(bx + dx, by + dy, z, SIGNAL);
+  }
+
+  const geometry = new RoundedBoxGeometry(0.96, 0.96, 0.96, 2, 0.12);
+  const material = new THREE.MeshStandardMaterial({ roughness: 0.45 });
+  const mesh = new THREE.InstancedMesh(geometry, material, cells.length);
+  const cx = (COLS - 1) / 2, cy = (ROWS - 1) / 2 - 6;
+  cells.forEach((cell, index) => {
+    mesh.setMatrixAt(index, new THREE.Matrix4().makeTranslation(cell.x - cx, cy - cell.y, cell.z + DEPTH / 2));
+    mesh.setColorAt(index, cell.colour);
+  });
+  const group = new THREE.Group();
+  group.add(mesh);
+  group.rotation.set(THREE.MathUtils.degToRad(7), THREE.MathUtils.degToRad(18), THREE.MathUtils.degToRad(-2));
+  scene.add(group);
+  scene.updateMatrixWorld(true);
+  camera.updateMatrixWorld(true);
+
+  // Where the front of the screen opening lands on the canvas, in pixels.
+  const zFront = 1.5 + DEPTH / 2;
+  const corners = [[HOLE.x0 - 0.5, HOLE.y0 - 0.5], [HOLE.x1 + 0.5, HOLE.y0 - 0.5], [HOLE.x1 + 0.5, HOLE.y1 + 0.5], [HOLE.x0 - 0.5, HOLE.y1 + 0.5]]
+    .map(([x, y]) => {
+      const v = new THREE.Vector3(x - cx, cy - y, zFront).applyMatrix4(group.matrixWorld).project(camera);
+      return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H];
+    });
+  window.renderFrame = () => renderer.render(scene, camera);
+  return { corners };
+}
+
 if (mode === 'glyph') window.setupInfo = await setupGlyph(params.get('char'));
 else if (mode === 'reel') setupReel();
 else if (mode === 'cells') window.setupInfo = await glyphCells(params.get('char'));
 else if (mode === 'warp') setupWarp();
 else if (mode === 'floaters') await setupFloaters();
 else if (mode === 'snack') await setupSnack(params.get('snack'));
+else if (mode === 'tv') window.setupInfo = setupTV();
 else setupRibbons();
 window.ready = true;
 </script>

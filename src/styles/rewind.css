@@ -409,36 +409,24 @@ button { font: inherit; }
 
 .rw-crt {
   position: relative;
-  padding: clamp(12px, 1.4vw, 18px) clamp(12px, 1.4vw, 18px) 0;
-  border-radius: 22px;
-  background: linear-gradient(180deg, #23262c, #121418);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 120px -20px rgba(252, 47, 4, .35);
+  width: 100%;
+  filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .6));
   rotate: -2deg;
 }
 
-/* Rabbit-ear antenna. */
-.rw-crt::before, .rw-crt::after {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 3px;
-  height: clamp(40px, 6vw, 80px);
-  border-radius: 2px;
-  background: linear-gradient(#8a8d93, #3a3d42);
-  transform-origin: bottom center;
-}
+/* The pre-rendered voxel set, over the screen. */
+.rw-crt-set { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.rw-crt::before { rotate: -28deg; }
-.rw-crt::after { rotate: 24deg; }
-
+/* The screen sits behind the set's cut-out, a touch larger so no edge shows. */
 .rw-crt-glass {
-  position: relative;
-  aspect-ratio: 4 / 3;
+  position: absolute;
+  left: calc(var(--hole-x) - .5%);
+  top: calc(var(--hole-y) - .5%);
+  width: calc(var(--hole-w) + 1%);
+  height: calc(var(--hole-h) + 1%);
   overflow: hidden;
-  border-radius: 14% / 11%;
   background: #050709;
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, .9);
+  box-shadow: 0 0 80px 10px rgba(143, 184, 255, .12);
 }
 
 .rw-crt-thumb, .rw-crt-tube, .rw-crt-tube .rw-tv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -449,9 +437,10 @@ button { font: inherit; }
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 120% 90% at 30% 20%, rgba(255, 255, 255, .12), transparent 40%),
-    repeating-linear-gradient(180deg, rgba(0, 0, 0, .25) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55));
+    linear-gradient(160deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 28%, transparent 29%),
+    radial-gradient(ellipse 120% 90% at 30% 20%, rgba(255, 255, 255, .1), transparent 45%),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, .6));
 }
 
 .rw-crt-caption {
@@ -470,13 +459,9 @@ button { font: inherit; }
 }
 
 .rw-crt-caption:empty { display: none; }
-.rw-crt .rw-crt-sound { top: 8%; font-size: .6875rem; padding: 7px 12px 7px 9px; }
+.rw-crt .rw-crt-sound { top: 8%; font-size: .6875rem; padding: 7px 12px 7px 9px; white-space: nowrap; }
 .rw-crt-tube { cursor: pointer; }
 
-.rw-crt-panel { display: flex; align-items: center; gap: 10px; height: clamp(34px, 4vw, 48px); padding: 0 6px; }
-.rw-crt-grille { flex: 1; height: 40%; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 2px, transparent 2px 6px); border-radius: 2px; }
-.rw-crt-knob { width: clamp(16px, 1.8vw, 22px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a4d53, #16181c); box-shadow: 0 0 0 2px #0b0d10; }
-.rw-crt-knob:last-child { background: radial-gradient(circle at 35% 35%, #ff6a3d, var(--signal) 55%, #7a1a06); }
 
 .rw-one-copy { display: grid; justify-items: start; gap: clamp(.5rem, 1.6vh, 1rem); text-align: left; }
 .rw-one-lead { margin: 0; font: 500 clamp(1.1rem, 1.8vw, 1.5rem)/1.2 var(--font-display); letter-spacing: -.02em; color: var(--chrome); }

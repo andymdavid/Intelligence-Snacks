@@ -5,6 +5,7 @@ import GuestCard from './GuestCard.astro';
 import SnackSprite from './SnackSprite.astro';
 // Each screen's source and period stay in the data file for checking; they aren't shown on screen.
 import { rewind, pad, guestById, type RewindScreen } from '@/lib/rewind-data';
+import tv from '../../../public/rewind/tv.json';
 
 interface Props { screen: RewindScreen; number: number }
 const { screen, number } = Astro.props;
@@ -100,7 +101,7 @@ const scatter = (index: number, count: number) => {
 
   {screen.kind === 'number-one' && (
     <div class="rw-one">
-      <div class="rw-crt" data-in="pop" data-at="300">
+      <div class="rw-crt" data-in="pop" data-at="300" style={`--hole-x:${tv.hole.x}%;--hole-y:${tv.hole.y}%;--hole-w:${tv.hole.w}%;--hole-h:${tv.hole.h}%;aspect-ratio:${tv.width}/${tv.height}`}>
         <div class="rw-crt-glass">
           <img class="rw-crt-thumb" src={screen.thumbnail} alt="" width="1280" height="720" />
           <div class="rw-crt-tube" data-in="tv" data-at="2200" data-seconds={screen.seconds} data-captions={JSON.stringify(screen.captions)}>
@@ -116,7 +117,8 @@ const scatter = (index: number, count: number) => {
           </div>
           <div class="rw-crt-scan" aria-hidden="true"></div>
         </div>
-        <div class="rw-crt-panel" aria-hidden="true"><span class="rw-crt-grille"></span><span class="rw-crt-knob"></span><span class="rw-crt-knob"></span></div>
+        {/* The voxel set sits over the clip; its screen is cut out (scripts/rewind/render-assets.mjs tv). */}
+        <img class="rw-crt-set" src="/rewind/tv.webp" alt="" width={tv.width} height={tv.height} />
       </div>
       <div class="rw-one-copy">
         <p class="rw-one-lead" data-in="rise" data-at="200">{screen.lead}</p>
