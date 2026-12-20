@@ -96,6 +96,9 @@ async function staticResponse(request: Request) {
     url.hostname = 'intelligencesnacks.com';
     return Response.redirect(url, 308);
   }
+  // TLS ends at the proxy, so the request arrives as http. Redirects must still point at https,
+  // or link previews (Signal, WhatsApp) refuse to follow them.
+  if (url.hostname === 'intelligencesnacks.com') url.protocol = 'https:';
   if (url.pathname.startsWith('/people/')) {
     url.pathname = url.pathname.replace(/^\/people\//, '/contributors/');
     return Response.redirect(url, 308);
@@ -127,6 +130,8 @@ async function staticResponse(request: Request) {
       const immutable = /\.(?:css|js|svg|png|jpe?g|webp|woff2?|otf|mp4|webm)$/i.test(candidate);
       return new Response(request.method === 'HEAD' ? null : file, {
         headers: {
+          // A HEAD has no body to infer these from; link-preview crawlers check them before fetching.
+          ...(request.method === 'HEAD' ? { 'Content-Type': file.type, 'Content-Length': String(file.size) } : {}),
           'Cache-Control': immutable ? 'public, max-age=2592000, immutable' : 'no-cache',
           ...(url.pathname.startsWith('/api/knowledge/v1/') ? {
             'Access-Control-Allow-Origin': '*', 'X-Robots-Tag': 'noindex',
