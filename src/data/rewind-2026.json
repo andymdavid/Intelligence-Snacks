@@ -1027,14 +1027,14 @@
         ]
       },
       {
-        "question": "Your browser, right now:",
+        "question": "Your browser tabs, right now:",
         "answers": [
           [
             "Fourteen AI tools, all on free trials.",
             "mystery-bag"
           ],
           [
-            "One tab. Everything else is automated.",
+            "One tab. Everything else runs on a schedule.",
             "meal-prepper"
           ],
           [
@@ -1042,7 +1042,7 @@
             "salted-pretzel"
           ],
           [
-            "Closed. Nice try.",
+            "Three AI tools, each one there for a reason.",
             "trail-mix"
           ]
         ]
@@ -1080,11 +1080,11 @@
             "meal-prepper"
           ],
           [
-            "Whatever's trending on Product Hunt.",
+            "Trying whatever's trending on Product Hunt.",
             "mystery-bag"
           ],
           [
-            "Nobody knows. That's the point.",
+            "A bit of everything. Somehow it all gets done.",
             "trail-mix"
           ]
         ]
@@ -1101,11 +1101,11 @@
             "slow-roast"
           ],
           [
-            "Most of it is slop.",
+            "The hype cools off and most of it fades.",
             "salted-pretzel"
           ],
           [
-            "The winners won't say how they did it.",
+            "The boring, everyday uses quietly win.",
             "trail-mix"
           ]
         ]
