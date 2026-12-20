@@ -1027,22 +1027,22 @@
         ]
       },
       {
-        "question": "Your browser, right now:",
+        "question": "How many AI subscriptions are you paying for?",
         "answers": [
           [
-            "Fourteen AI tools, all on free trials.",
+            "Too many to count. I use about one.",
             "mystery-bag"
           ],
           [
-            "One tab. Everything else is automated.",
+            "One, wired into everything I do.",
             "meal-prepper"
           ],
           [
-            "A thread about why everyone's wrong.",
+            "None. Nothing's earned it yet.",
             "salted-pretzel"
           ],
           [
-            "Closed. Nice try.",
+            "A few, each for a different job.",
             "trail-mix"
           ]
         ]
@@ -1072,19 +1072,19 @@
         "question": "A good Saturday looks like…",
         "answers": [
           [
-            "Building a side project from scratch.",
+            "Vibe-coding a new app before lunch.",
             "espresso-shot"
           ],
           [
-            "Rebuilding my home automations.",
+            "Teaching an agent to do my weekly chores.",
             "meal-prepper"
           ],
           [
-            "Whatever's trending on Product Hunt.",
+            "Trying every new AI app I saw this week.",
             "mystery-bag"
           ],
           [
-            "Nobody knows. That's the point.",
+            "Letting AI plan the day, then going outside.",
             "trail-mix"
           ]
         ]
@@ -1101,11 +1101,11 @@
             "slow-roast"
           ],
           [
-            "Most of it is slop.",
+            "The hype cools off and most of it fades.",
             "salted-pretzel"
           ],
           [
-            "The winners won't say how they did it.",
+            "The boring, everyday uses quietly win.",
             "trail-mix"
           ]
         ]
